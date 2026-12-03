@@ -2,7 +2,8 @@
 import { site } from '../data/site';
 import { serviceGroups } from '../data/services';
 import { technologyCatalogue } from '../data/catalogue';
-import { clients } from '../data/clients';
+import { affiliations } from '../data/affiliations';
+import { clientLogos } from '../data/client-logos';
 import { caseStudies } from '../data/case-studies';
 import { testimonials } from '../data/testimonials';
 import { whyCodeaxes } from '../data/why';
@@ -14,12 +15,34 @@ import Section from '../components/ui/Section.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
 import CoverDeck from '../components/ui/CoverDeck.astro';
 import CoverFace from '../components/ui/CoverFace.astro';
-import LogoStrip from '../components/ui/LogoStrip.astro';
+import AffiliationStrip from '../components/ui/AffiliationStrip.astro';
+import ClientLogoStrip from '../components/ui/ClientLogoStrip.astro';
 import ProcessTimeline from '../components/ui/ProcessTimeline.astro';
 import CaseStudyCard from '../components/ui/CaseStudyCard.astro';
 import ComplianceBand from '../components/ui/ComplianceBand.astro';
 import TestimonialSlider from '../components/ui/TestimonialSlider.astro';
 import ServiceVisual from '../components/visuals/ServiceVisual.astro';
+
+const engagementModels = [
+  {
+    name: 'Fixed-scope project',
+    detail: 'A defined scope, milestones, and acceptance criteria with a project fee agreed before delivery.',
+  },
+  {
+    name: 'Hourly engineering',
+    detail: 'Pay for approved engineering hours when priorities or requirements are expected to evolve.',
+  },
+  {
+    name: 'Monthly dedicated team',
+    detail: 'Reserved engineering capacity for a roadmap, ongoing product work, or maintenance.',
+  },
+  {
+    name: 'Discovery then delivery',
+    detail: 'A bounded discovery phase followed by a delivery plan based on what we learn.',
+  },
+];
+
+const engagementPhases = ['Discover', 'Define', 'Engineer', 'Deploy', 'Evolve'];
 ---
 
 <BaseLayout
@@ -28,7 +51,7 @@ import ServiceVisual from '../components/visuals/ServiceVisual.astro';
   path="/"
 >
   <section class="mission-hero" data-hero>
-    <div class="hero-enter relative mx-auto flex min-h-[calc(100svh-6rem)] max-w-5xl flex-col items-center justify-center px-4 py-16 text-center sm:px-5 md:px-8">
+    <div class="hero-enter relative mx-auto flex min-h-[calc(100svh-16rem)] max-w-5xl flex-col items-center justify-center px-4 py-8 text-center sm:px-5 md:px-8">
       <p class="kicker mb-6">{site.tagline}</p>
       <h1 class="headline-beam font-display text-[2.85rem] font-medium leading-[1.25] tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
         Build what the next decade runs on.
@@ -43,7 +66,8 @@ import ServiceVisual from '../components/visuals/ServiceVisual.astro';
     </div>
   </section>
 
-  <LogoStrip clients={clients} />
+  <AffiliationStrip affiliations={affiliations} />
+  <ClientLogoStrip clients={clientLogos} />
 
   <Section id="services" index="01" eyebrow="Services" title="Six disciplines. One engineering partner." kicker="From AI and enterprise platforms to connected products and autonomous systems. Explore the capabilities behind your next move." split>
     <CoverDeck label="Services" emphasis>
@@ -88,7 +112,84 @@ import ServiceVisual from '../components/visuals/ServiceVisual.astro';
     <ProcessTimeline />
   </Section>
 
-  <Section id="stack" index="05" tone="ink" eyebrow="Technology" title="An ecosystem we can actually operate." kicker="A connected technology ecosystem across 24 categories. Explore a few of the foundations, or browse the complete catalogue." split>
+  <Section id="engagement" index="05" tone="ink" eyebrow="Working together" title="Clear terms. A team built around the work." kicker="Choose a commercial model, understand the phases, and agree on support before the first sprint." split>
+    <div class="engagement-timeline">
+      <div class="timeline-intro">
+        <p class="kicker">Typical project timeline</p>
+        <p class="timeline-duration">3+ months</p>
+        <p class="timeline-copy">Most projects need at least three months. We confirm phase lengths after discovery, based on scope, integrations, and review needs.</p>
+      </div>
+      <ol class="phase-track" aria-label="Typical project phases">
+        {engagementPhases.map((phase, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <strong>{phase}</strong>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="engagement-grid">
+      <article class="engagement-panel engagement-models">
+        <h3>Engagement models</h3>
+        <dl>
+          {engagementModels.map((model) => (
+            <div>
+              <dt>{model.name}</dt>
+              <dd>{model.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </article>
+
+      <article class="engagement-panel">
+        <h3>Discovery and consulting</h3>
+        <p>We start by understanding your users, current systems, business constraints, and the outcome the product needs to enable.</p>
+        <p>Then we review integrations and risks, agree scope and success measures, and recommend an architecture, phased plan, and engagement model. Discovery is a bounded phase with its own deliverables, or can fold into the first increment for a well-defined scope.</p>
+      </article>
+
+      <article class="engagement-panel">
+        <h3>Dedicated engineering teams</h3>
+        <p>Choose an individual specialist or a cross-functional squad with engineering leadership, full-stack or specialist engineers, QA, and design collaboration as needed.</p>
+        <p>Team size and monthly capacity are matched to your roadmap and the skills already in-house.</p>
+      </article>
+
+      <article class="engagement-panel">
+        <h3>Support after launch</h3>
+        <p>Post-launch support and maintenance are scoped in the agreement, not assumed to be the same for every project. Options include initial stabilisation, ongoing maintenance, reliability work, and continued roadmap delivery.</p>
+      </article>
+
+      <article class="engagement-panel">
+        <h3>Security and quality</h3>
+        <p>Security and testing are part of delivery: least-privilege access, managed secrets, code review, dependency scanning, automated tests, and controlled environment promotion.</p>
+        <p>We use ML-KEM for post-quantum key encapsulation where the project’s threat model and platform support call for it.</p>
+      </article>
+
+      <article class="engagement-panel engagement-team">
+        <h3>People leading the work</h3>
+        <p>Your proposal identifies the delivery and engineering leads, with the wider squad assembled for the project. Typical roles include:</p>
+        <ul>
+          <li>Engineering leadership for architecture and technical decisions</li>
+          <li>Product and delivery coordination for scope and priorities</li>
+          <li>Specialist engineers, QA, and design as the work requires</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="portfolio-reference">
+      <div>
+        <p class="kicker">Selected work from our portfolio</p>
+        <p><strong>Astro Sri Guru</strong> · AI astrology platform</p>
+        <p><strong>Begin Quest</strong> · CA-firm workflow platform</p>
+        <p><strong>BMTC × TATA Motors</strong> · EV fleet operations and billing</p>
+      </div>
+      <a href={withBase('/Codeaxes%20Case-Studies%20(1).pdf')} target="_blank" rel="noopener noreferrer">
+        View portfolio, case studies, affiliations and brand associations
+      </a>
+    </div>
+  </Section>
+
+  <Section id="stack" index="06" tone="ink" eyebrow="Technology" title="An ecosystem we can actually operate." kicker="A connected technology ecosystem across 24 categories. Explore a few of the foundations, or browse the complete catalogue." split>
     <div class="tech-groups">
       {
         technologyCatalogue.filter((category) => ['frontend-web-technologies', 'generative-ai-llm-agentic-ai', 'data-engineering-analytics', 'cloud-computing-infrastructure', 'embedded-systems-firmware-engineering', 'digital-twins-simulation-spatial-computing'].includes(category.id)).map((category) => (
@@ -114,7 +215,7 @@ import ServiceVisual from '../components/visuals/ServiceVisual.astro';
   </Section>
 
   <div class="home-close">
-    <Section id="voices" index="06" padBottom="tight" eyebrow="Testimonials" title="How teams describe the work.">
+    <Section id="voices" index="07" padBottom="tight" eyebrow="Testimonials" title="How teams describe the work.">
       <TestimonialSlider items={testimonials} />
       <div class="mt-8 text-center">
         <Button href="/about/testimonials" variant="secondary">All testimonials</Button>
@@ -133,6 +234,171 @@ import ServiceVisual from '../components/visuals/ServiceVisual.astro';
 </BaseLayout>
 
 <style>
+  .engagement-timeline {
+    display: grid;
+    gap: 1.5rem;
+    border-block: 1px solid var(--line);
+    padding-block: 1.5rem;
+  }
+
+  .timeline-intro .kicker {
+    margin-bottom: 0.65rem;
+  }
+
+  .timeline-duration {
+    margin: 0;
+    color: var(--axis);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 650;
+    letter-spacing: -0.07em;
+    line-height: 1;
+  }
+
+  .timeline-copy {
+    max-width: 32rem;
+    margin: 0.85rem 0 0;
+    color: var(--mist);
+    line-height: 1.6;
+  }
+
+  .phase-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .phase-track li {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    border-top: 2px solid var(--line);
+    padding: 0.75rem 0.65rem 1rem 0;
+  }
+
+  .phase-track li:first-child {
+    border-color: var(--axis);
+  }
+
+  .phase-track li span {
+    color: var(--mist);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .phase-track li strong {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .engagement-grid {
+    display: grid;
+    gap: 1px;
+    margin-top: 2rem;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .engagement-panel {
+    min-width: 0;
+    background: var(--color-ink);
+    padding: 1.25rem;
+  }
+
+  .engagement-panel h3 {
+    margin: 0 0 0.8rem;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .engagement-panel p,
+  .engagement-panel li {
+    color: var(--mist);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .engagement-panel p {
+    margin: 0.65rem 0 0;
+  }
+
+  .engagement-panel ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.85rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .engagement-models dl {
+    margin: 0;
+  }
+
+  .engagement-models dl > div {
+    border-top: 1px solid var(--line);
+    padding: 0.8rem 0;
+  }
+
+  .engagement-models dt {
+    color: var(--paper);
+    font-weight: 650;
+  }
+
+  .engagement-models dd {
+    margin: 0.25rem 0 0;
+    color: var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .portfolio-reference {
+    display: grid;
+    gap: 1.25rem;
+    align-items: end;
+    margin-top: 1.5rem;
+    border-left: 3px solid var(--axis);
+    background: color-mix(in oklab, var(--color-ink) 88%, var(--color-axis));
+    padding: 1.25rem;
+  }
+
+  .portfolio-reference .kicker {
+    margin: 0 0 0.75rem;
+  }
+
+  .portfolio-reference p:not(.kicker) {
+    margin: 0.35rem 0 0;
+    color: var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .portfolio-reference strong {
+    color: var(--paper);
+  }
+
+  .portfolio-reference a {
+    width: fit-content;
+    color: var(--axis);
+    font-weight: 650;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .portfolio-reference a:focus-visible {
+    border-radius: 0.15rem;
+    outline: 2px solid var(--axis);
+    outline-offset: 4px;
+  }
+
   .tech-groups {
     display: grid;
     gap: 1rem;
@@ -214,6 +480,30 @@ import ServiceVisual from '../components/visuals/ServiceVisual.astro';
   }
 
   @media (min-width: 720px) {
+    .engagement-timeline {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: end;
+      gap: 2rem;
+      padding-block: 2rem;
+    }
+
+    .phase-track {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .engagement-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .engagement-panel {
+      padding: 1.5rem;
+    }
+
+    .portfolio-reference {
+      grid-template-columns: 1fr auto;
+      padding: 1.5rem;
+    }
+
     .tech-group {
       padding: 1.35rem;
     }
@@ -224,8 +514,17 @@ import ServiceVisual from '../components/visuals/ServiceVisual.astro';
   }
 
   @media (min-width: 1100px) {
+    .phase-track {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .engagement-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .tech-group ul {
       grid-template-columns: 1fr 1fr 1fr;
     }
   }
+
 </style>

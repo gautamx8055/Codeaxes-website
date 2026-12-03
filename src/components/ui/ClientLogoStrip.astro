@@ -1,0 +1,83 @@
+---
+import { withBase } from '../../lib/seo';
+
+type Props = {
+  clients: {
+    name: string;
+    logo: string;
+  }[];
+};
+
+const { clients } = Astro.props;
+---
+
+<section class="client-logo-strip" aria-labelledby="client-logo-title">
+  <div class="client-logo-inner">
+    <h2 id="client-logo-title">Clients</h2>
+    <ul aria-label="Codeaxes clients">
+      {clients.map((client) => (
+        <li>
+          <img src={withBase(client.logo)} alt={client.name} width="220" height="72" loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .client-logo-strip {
+    background: var(--slate);
+    padding: 2.25rem 1rem 2.75rem;
+  }
+
+  .client-logo-inner {
+    width: min(100%, 72rem);
+    margin-inline: auto;
+  }
+
+  .client-logo-inner h2 {
+    margin: 0 0 1rem;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .client-logo-inner ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .client-logo-inner li {
+    display: grid;
+    min-height: 5rem;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--ink);
+    padding: 0.8rem;
+  }
+
+  .client-logo-inner img {
+    display: block;
+    width: min(100%, 10rem);
+    height: 3.4rem;
+    object-fit: contain;
+  }
+
+  @media (min-width: 720px) {
+    .client-logo-strip {
+      padding-inline: 2rem;
+    }
+
+    .client-logo-inner ul {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+</style>

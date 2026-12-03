@@ -1,0 +1,83 @@
+---
+import { withBase } from '../../lib/seo';
+
+type Props = {
+  affiliations: {
+    name: string;
+    logo: string;
+  }[];
+};
+
+const { affiliations } = Astro.props;
+---
+
+<section class="affiliation-strip" aria-labelledby="affiliation-title">
+  <div class="affiliation-inner">
+    <h2 id="affiliation-title">Affiliated with</h2>
+    <ul aria-label="Companies Codeaxes is affiliated with">
+      {affiliations.map((affiliation) => (
+        <li>
+          <img src={withBase(affiliation.logo)} alt="" width="80" height="48" loading="eager" decoding="async" />
+          <span>{affiliation.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .affiliation-strip {
+    background: var(--axis);
+    padding: 0.85rem 1rem 1.1rem;
+  }
+
+  .affiliation-inner {
+    width: min(100%, 72rem);
+    margin-inline: auto;
+  }
+
+  .affiliation-inner h2 {
+    margin: 0 0 0.75rem;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .affiliation-inner ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .affiliation-inner li {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    color: #fff;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .affiliation-inner img {
+    display: block;
+    width: 3.75rem;
+    height: 2.25rem;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  @media (min-width: 720px) {
+    .affiliation-strip {
+      padding: 0.85rem 2rem 1rem;
+    }
+
+    .affiliation-inner ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+</style>
