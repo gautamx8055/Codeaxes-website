@@ -45,7 +45,7 @@ export function buildKnowledge(): KnowledgeDoc[] {
       url: '/contact',
       category: 'company',
       tags: ['contact', 'enquiry', 'project'],
-      body: `Start a project with Codeaxes. Email ${site.email}. Phone ${site.phone}. ${site.address.line1}, ${site.address.city}. After you submit an enquiry we confirm receipt, schedule a discovery conversation, and return with a scoped approach.`,
+      body: `Start a project with Codeaxes. Email ${site.email}. Phone ${site.phone}. ${site.address.line1}, ${site.address.city}, ${site.address.region} ${site.address.postal}, ${site.address.country}. After you submit an enquiry we confirm receipt, schedule a discovery conversation, and return with a scoped approach.`,
     },
     {
       id: 'process',

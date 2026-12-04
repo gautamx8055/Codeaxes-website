@@ -19,10 +19,11 @@ import { site } from '../data/site';
       <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-axis">Direct</p>
       <ul class="mt-4 space-y-2 text-mist">
         <li><a class="break-all text-paper hover:text-axis" href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li>{site.phone}</li>
+        <li><a class="text-paper hover:text-axis" href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></li>
         <li>
           {site.address.line1}<br />
-          {site.address.city}, {site.address.region} {site.address.postal}
+          {site.address.city}, {site.address.region} {site.address.postal}<br />
+          {site.address.country}
         </li>
         <li>{site.hours}</li>
       </ul>

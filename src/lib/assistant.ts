@@ -155,7 +155,7 @@ export function composeAssistantReply(
 
   if (/contact|email|phone|call|book a meeting|reach you|talk to (a |the )?human|start a project|hire you/i.test(lower)) {
     return {
-      answer: `Start at /contact. Email ${site.email}, phone ${site.phone}. ${site.address.line1}, ${site.address.city}. After you send an enquiry they confirm receipt, book a short discovery call, and return a scoped plan. Hours: ${site.hours}.`,
+      answer: `Start at /contact. Email ${site.email}, phone ${site.phone}. ${site.address.line1}, ${site.address.city}, ${site.address.region} ${site.address.postal}, ${site.address.country}. After you send an enquiry they confirm receipt, book a short discovery call, and return a scoped plan. Hours: ${site.hours}.`,
       sources: [{ title: 'Contact Codeaxes', url: '/contact' }],
     };
   }

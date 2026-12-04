@@ -1,9 +1,10 @@
 ---
 import { serviceGroups, getServicesByGroup } from '../../data/services';
+import { site } from '../../data/site';
 import { FORMSPREE_ENDPOINT } from '../../lib/formspree';
 ---
 
-<form class="grid gap-5" data-contact-form action={FORMSPREE_ENDPOINT} method="POST">
+<form class="grid gap-5" data-contact-form data-fallback-email={site.email} action={FORMSPREE_ENDPOINT} method="POST">
   <input type="hidden" name="brand" value="Codeaxes" />
   <input type="hidden" name="form_type" value="Project enquiry" />
   <input type="hidden" name="subject" value="Codeaxes project enquiry" />
@@ -130,10 +131,15 @@ import { FORMSPREE_ENDPOINT } from '../../lib/formspree';
       return;
     }
     if (!status) return;
+    const fallbackEmail = form.dataset.fallbackEmail;
+    if (!fallbackEmail) {
+      status.textContent = 'Contact details are unavailable. Please try again later.';
+      return;
+    }
     await submitFormspree(form, data, {
       status,
-      successMessage: 'Received. We will reply with a discovery slot. If you need us sooner, email hello@codeaxes.com.',
-      fallbackEmail: 'hello@codeaxes.com',
+      successMessage: `Received. We will reply with a discovery slot. If you need us sooner, email ${fallbackEmail}.`,
+      fallbackEmail,
       onFieldErrors: showErrors,
     });
   });

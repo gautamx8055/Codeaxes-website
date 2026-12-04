@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
         <span>ambitious products.</span>
       </h2>
       <p>Share the constraint. We’ll come back with a discovery plan.</p>
-      <form data-newsletter action={FORMSPREE_ENDPOINT} method="POST">
+      <form data-newsletter data-fallback-email={site.email} action={FORMSPREE_ENDPOINT} method="POST">
         <input type="hidden" name="brand" value="Codeaxes" />
         <input type="hidden" name="form_type" value="Product notes signup" />
         <input type="hidden" name="subject" value="Codeaxes product notes signup" />
@@ -46,7 +46,8 @@ const year = new Date().getFullYear();
     <address>
       <p>
         {site.address.line1}<br />
-        {site.address.city}, {site.address.region} {site.address.postal}
+        {site.address.city}, {site.address.region} {site.address.postal}<br />
+        {site.address.country}
       </p>
       <p>
         <a href={`mailto:${site.email}`}>{site.email}</a><br />
@@ -84,16 +85,21 @@ const year = new Date().getFullYear();
   const status = document.querySelector<HTMLElement>('[data-newsletter-status]');
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const fallbackEmail = form.dataset.fallbackEmail;
     const email = String(new FormData(form).get('email') ?? '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       status && (status.textContent = 'Enter a valid work email.');
       return;
     }
     if (!status) return;
+    if (!fallbackEmail) {
+      status.textContent = 'Contact details are unavailable. Please try again later.';
+      return;
+    }
     await submitFormspree(form, new FormData(form), {
       status,
       successMessage: 'Thank you. Your request for product notes has been received.',
-      fallbackEmail: 'hello@codeaxes.com',
+      fallbackEmail,
     });
   });
 </script>

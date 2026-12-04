@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { site } from '../../data/site';
 import { allowSubmission, clientKey, enquiryFromBody, saveEnquiry } from '../../lib/inbox';
 
 export const prerender = false;
@@ -11,7 +12,7 @@ const json = (body: unknown, status = 200) =>
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!allowSubmission(`contact:${clientKey(request, clientAddress)}`)) {
-    return json({ error: 'Too many enquiries from this network. Email hello@codeaxes.com.' }, 429);
+    return json({ error: `Too many enquiries from this network. Email ${site.email}.` }, 429);
   }
   try {
     const body = (await request.json()) as Record<string, unknown>;
