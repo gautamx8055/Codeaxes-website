@@ -1,0 +1,268 @@
+---
+import type { CaseStudy } from '../../types';
+
+type Props = {
+  study: Pick<CaseStudy, 'title' | 'client' | 'industry' | 'technicalDetails' | 'visual'>;
+};
+
+const { study } = Astro.props;
+const modules = study.technicalDetails.slice(0, 3);
+---
+
+<figure
+  class:list={['case-artwork', `is-${study.visual}`]}
+  role="img"
+  aria-label={`Illustrative demo artwork for ${study.title}; this is not an actual product screenshot.`}
+>
+  <div class="artwork-window" aria-hidden="true">
+    <div class="artwork-bar">
+      <span class="artwork-mark">C</span>
+      <span class="artwork-client">{study.client}</span>
+      <span class="artwork-demo">Demo artwork</span>
+    </div>
+    <div class="artwork-layout">
+      <div class="artwork-sidebar">
+        <span class="sidebar-dot is-active"></span>
+        <span class="sidebar-dot"></span>
+        <span class="sidebar-dot"></span>
+        <span class="sidebar-dot"></span>
+      </div>
+      <div class="artwork-main">
+        <p class="artwork-industry">{study.industry}</p>
+        <h2>{study.title}</h2>
+        <div class="artwork-modules">
+          {
+            modules.map((module, index) => (
+              <div class:list={['artwork-module', `module-${index + 1}`]}>
+                <span class="module-index">0{index + 1}</span>
+                <span>{module.title}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="artwork-activity">
+          <div class="activity-head">
+            <span>Platform activity</span>
+            <span>Illustrative</span>
+          </div>
+          <div class="activity-bars">
+            {[42, 68, 51, 82, 61, 93, 72, 55, 76, 48, 88, 63].map((height, index) => (
+              <span style={`--bar-height:${height}%;--bar-index:${index}`}></span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Illustrative demo artwork · project image pending</figcaption>
+</figure>
+
+<style>
+  .case-artwork {
+    --art-accent: #3569b3;
+    --art-highlight: #84a9dd;
+    overflow: hidden;
+    margin: 0;
+    border: 1px solid color-mix(in oklab, var(--art-accent) 24%, var(--line));
+    border-radius: 1.1rem;
+    background:
+      radial-gradient(ellipse at 82% 0%, color-mix(in oklab, var(--art-accent) 18%, transparent), transparent 58%),
+      #edf2f8;
+    padding: clamp(0.7rem, 3vw, 1.35rem);
+  }
+
+  .case-artwork.is-devices,
+  .case-artwork.is-workflow {
+    --art-accent: #268b76;
+    --art-highlight: #71baa7;
+  }
+
+  .case-artwork.is-architecture {
+    --art-accent: #875cad;
+    --art-highlight: #b89ad4;
+  }
+
+  .case-artwork.is-dashboard {
+    --art-accent: #3569b3;
+    --art-highlight: #84a9dd;
+  }
+
+  .case-artwork.is-pipeline {
+    --art-accent: #bf7136;
+    --art-highlight: #dfa36f;
+  }
+
+  .artwork-window {
+    min-height: 15rem;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 88%);
+    border-radius: 0.8rem;
+    background: #fff;
+    box-shadow: 0 16px 40px rgb(26 39 61 / 12%);
+  }
+
+  .artwork-bar {
+    display: flex;
+    min-height: 2.7rem;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 1px solid #e8edf4;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .artwork-mark {
+    display: grid;
+    width: 1.35rem;
+    height: 1.35rem;
+    place-items: center;
+    border-radius: 0.4rem;
+    background: var(--art-accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 750;
+  }
+
+  .artwork-client {
+    overflow: hidden;
+    color: #263248;
+    font-size: 0.7rem;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .artwork-demo {
+    margin-left: auto;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--art-accent) 10%, white);
+    padding: 0.2rem 0.5rem;
+    color: var(--art-accent);
+    font-size: 0.58rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .artwork-layout {
+    display: grid;
+    min-height: 12.3rem;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .artwork-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    border-right: 1px solid #e8edf4;
+    background: #f8fafd;
+    padding-top: 1rem;
+  }
+
+  .sidebar-dot {
+    width: 0.65rem;
+    height: 0.42rem;
+    border-radius: 0.2rem;
+    background: #d9e1eb;
+  }
+
+  .sidebar-dot.is-active {
+    background: var(--art-accent);
+    box-shadow: 0 0 0 0.2rem color-mix(in oklab, var(--art-accent) 12%, white);
+  }
+
+  .artwork-main {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+
+  .artwork-industry {
+    overflow: hidden;
+    margin: 0;
+    color: var(--art-accent);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .artwork-main h2 {
+    overflow: hidden;
+    margin: 0;
+    color: #172235;
+    font-size: clamp(0.9rem, 2.8vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .artwork-modules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .artwork-module {
+    display: grid;
+    min-width: 0;
+    gap: 0.3rem;
+    border: 1px solid #e8edf4;
+    border-radius: 0.4rem;
+    background: #fbfcfe;
+    padding: 0.4rem;
+    color: #4a5870;
+    font-size: clamp(0.48rem, 1.4vw, 0.62rem);
+    line-height: 1.3;
+  }
+
+  .module-index {
+    color: var(--art-accent);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+  }
+
+  .artwork-activity {
+    border: 1px solid #e8edf4;
+    border-radius: 0.45rem;
+    padding: 0.45rem 0.55rem 0.35rem;
+  }
+
+  .activity-head {
+    display: flex;
+    justify-content: space-between;
+    color: #59667a;
+    font-size: 0.52rem;
+  }
+
+  .activity-head span:last-child {
+    color: #8994a4;
+  }
+
+  .activity-bars {
+    display: flex;
+    height: 2.1rem;
+    align-items: end;
+    gap: 0.25rem;
+    padding-top: 0.4rem;
+  }
+
+  .activity-bars span {
+    height: var(--bar-height);
+    flex: 1;
+    border-radius: 0.15rem 0.15rem 0 0;
+    background: color-mix(in oklab, var(--art-accent) calc(36% + var(--bar-index) * 3%), white);
+  }
+
+  .case-artwork figcaption {
+    margin-top: 0.55rem;
+    color: #5e6880;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    text-align: right;
+  }
+</style>

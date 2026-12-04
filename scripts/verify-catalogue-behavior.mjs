@@ -34,6 +34,15 @@ try {
     assert.equal(references.length, new Set(references).size, `Duplicate services for ${item.slug}`);
     for (const slug of references) assert.ok(slugs.has(slug), `Unknown service ${slug}`);
   }
+  const caseStudySlugs = new Set(caseStudies.map((study) => study.slug));
+  assert.equal(caseStudySlugs.size, caseStudies.length, 'Case-study slugs must be unique');
+  for (const study of caseStudies) {
+    assert.ok(study.context.length >= 100, `Case study needs context: ${study.slug}`);
+    assert.ok(study.contribution.length >= 100, `Case study needs contribution details: ${study.slug}`);
+    assert.ok(study.technicalDetails.length >= 3, `Case study needs technical sections: ${study.slug}`);
+    assert.ok(study.stack.length > 0, `Case study needs a technology stack: ${study.slug}`);
+    for (const slug of study.related) assert.ok(caseStudySlugs.has(slug), `Unknown related case study ${slug}`);
+  }
   assert.equal(findTechnology('React.js')?.slug, 'react');
   assert.equal(findTechnology('OpenAI Models & APIs')?.slug, 'openai');
   assert.equal(findTechnology('Google Cloud Platform (GCP)')?.slug, 'google-cloud');

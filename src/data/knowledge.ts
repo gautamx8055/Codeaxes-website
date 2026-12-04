@@ -148,12 +148,11 @@ export function buildKnowledge(): KnowledgeDoc[] {
       tags: [study.industry, study.client, ...study.services, ...study.stack],
       body: join([
         study.summary,
-        study.challenge,
-        study.strategy,
-        study.solution,
-        study.features.join(' '),
-        study.outcomes.map((item) => `${item.label} ${item.value}`).join(' '),
-        study.quote,
+        study.context,
+        study.contribution,
+        study.technicalDetails.map((item) => `${item.title} ${item.body}`).join(' '),
+        study.stack.join(' '),
+        study.scale,
       ]),
     });
   }

@@ -99,7 +99,7 @@ const engagementPhases = ['Discover', 'Define', 'Engineer', 'Deploy', 'Evolve'];
     </div>
   </Section>
 
-  <Section id="work" index="03" tone="ink" eyebrow="Case studies" title="Featured product work." kicker="Illustrative engagements used to show how we structure delivery. Outcomes describe the operating change the work targeted." split>
+  <Section id="work" index="03" tone="ink" eyebrow="Case studies" title="Selected work from the portfolio." kicker="Explore the context, contribution, and engineering behind selected projects." split>
     <div class="grid gap-5 md:grid-cols-2" data-reveal-stagger>
       {caseStudies.slice(0, 4).map((study) => <CaseStudyCard study={study} />)}
     </div>
@@ -185,8 +185,8 @@ const engagementPhases = ['Discover', 'Define', 'Engineer', 'Deploy', 'Evolve'];
         <p><strong>Begin Quest</strong> · CA-firm workflow platform</p>
         <p><strong>BMTC × TATA Motors</strong> · EV fleet operations and billing</p>
       </div>
-      <a href={withBase('/Codeaxes%20Case-Studies%20(1).pdf')} target="_blank" rel="noopener noreferrer">
-        View portfolio, case studies, affiliations and brand associations
+      <a href={withBase('/about/case-studies')}>
+        Browse the portfolio, case studies and affiliations
       </a>
     </div>
   </Section>

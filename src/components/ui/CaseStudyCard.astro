@@ -1,6 +1,6 @@
 ---
 import type { CaseStudy } from '../../types';
-import ServiceVisual from '../visuals/ServiceVisual.astro';
+import CaseStudyArtwork from './CaseStudyArtwork.astro';
 import { withBase } from '../../lib/seo';
 
 type Props = {
@@ -8,18 +8,7 @@ type Props = {
 };
 
 const { study } = Astro.props;
-const visual =
-  study.visual === 'dashboard'
-    ? 'dashboard'
-    : study.visual === 'devices'
-      ? 'devices'
-      : study.visual === 'architecture'
-        ? 'architecture'
-        : 'workflow';
-
-const tone =
-  visual === 'devices' || visual === 'workflow' ? 'signal' : 'axis';
-const outcome = study.outcomes[0];
+const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal' : 'axis';
 ---
 
 <a
@@ -28,8 +17,8 @@ const outcome = study.outcomes[0];
   data-industry={study.industry}
   data-services={study.services.join(',')}
 >
-  <div class="study-card-preview" aria-hidden="true">
-    <ServiceVisual kind={visual} />
+  <div class="study-card-preview">
+    <CaseStudyArtwork study={study} />
   </div>
   <div class="study-card-body">
     <p class="study-card-industry">{study.industry}</p>
@@ -38,12 +27,7 @@ const outcome = study.outcomes[0];
     <ul class="study-card-stack">
       {study.stack.slice(0, 3).map((item) => <li>{item}</li>)}
     </ul>
-    {outcome && (
-      <p class="study-card-outcome">
-        <span>{outcome.label}</span>
-        {outcome.value}
-      </p>
-    )}
+    <p class="study-card-detail">{study.technicalDetails.length} technical areas{study.scale ? ` · ${study.scale}` : ''}</p>
     <p class="study-card-open">Open study</p>
   </div>
 </a>
@@ -89,27 +73,37 @@ const outcome = study.outcomes[0];
   }
 
   .study-card-preview {
-    max-height: 9.5rem;
+    max-height: 14rem;
     overflow: hidden;
     border-bottom: 1px solid var(--color-line);
-    background:
-      radial-gradient(ellipse 80% 80% at 100% 0%, color-mix(in oklab, var(--color-axis) 16%, transparent), transparent 70%),
-      var(--color-slate);
+    background: var(--color-slate);
   }
 
-  .study-card-preview :global(> div) {
+  .study-card-preview :global(.case-artwork) {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .study-card-preview :global(.artwork-window) {
+    min-height: 11rem;
+  }
+
+  .study-card-preview :global(.case-artwork figcaption) {
+    margin-top: 0.3rem;
+    font-size: 0.6rem;
+  }
+
+  .study-card-preview :global(.artwork-layout) {
+    min-height: 8.5rem;
+  }
+
+  .study-card-preview :global(.artwork-activity) {
     transition: transform 0.45s ease;
   }
 
-  .study-card:hover .study-card-preview :global(> div),
-  .study-card:focus-visible .study-card-preview :global(> div) {
+  .study-card:hover .study-card-preview :global(.artwork-activity),
+  .study-card:focus-visible .study-card-preview :global(.artwork-activity) {
     transform: scale(1.06);
-  }
-
-  .study-card.is-signal .study-card-preview {
-    background:
-      radial-gradient(ellipse 80% 80% at 0% 0%, color-mix(in oklab, var(--color-signal) 18%, transparent), transparent 70%),
-      var(--color-slate);
   }
 
   .study-card-body {
@@ -171,28 +165,11 @@ const outcome = study.outcomes[0];
     color: var(--color-mist);
   }
 
-  .study-card-outcome {
-    margin: 1rem 0 0;
-    border-radius: 0.9rem;
-    background: color-mix(in oklab, var(--color-axis) 8%, var(--color-slate));
-    padding: 0.7rem 0.8rem;
-    font-size: 0.88rem;
-    line-height: 1.4;
-    color: var(--color-paper);
-  }
-
-  .study-card.is-signal .study-card-outcome {
-    background: color-mix(in oklab, var(--color-signal) 10%, var(--color-slate));
-  }
-
-  .study-card-outcome span {
-    display: block;
-    margin-bottom: 0.15rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .study-card-detail {
+    margin: 0.9rem 0 0;
     color: var(--color-mist);
+    font-size: 0.76rem;
+    line-height: 1.4;
   }
 
   .study-card-open {
@@ -217,15 +194,15 @@ const outcome = study.outcomes[0];
 
   @media (prefers-reduced-motion: reduce) {
     .study-card,
-    .study-card-preview :global(> div),
+    .study-card-preview :global(.artwork-activity),
     .study-card-open::after {
       transition: none;
     }
 
     .study-card:hover,
     .study-card:focus-visible,
-    .study-card:hover .study-card-preview :global(> div),
-    .study-card:focus-visible .study-card-preview :global(> div),
+    .study-card:hover .study-card-preview :global(.artwork-activity),
+    .study-card:focus-visible .study-card-preview :global(.artwork-activity),
     .study-card:hover .study-card-open::after,
     .study-card:focus-visible .study-card-open::after {
       transform: none;
