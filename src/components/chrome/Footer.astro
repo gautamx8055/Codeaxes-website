@@ -229,7 +229,8 @@ const year = new Date().getFullYear();
   }
 
   .footer-word {
-    height: calc(0.46 * clamp(5.4rem, 20.5vw, 22rem));
+    /* Reveal about 85% of the letterforms while retaining the cropped edge. */
+    height: calc(0.675 * clamp(5.4rem, 20.5vw, 22rem));
     margin-top: 1.5rem;
     overflow: hidden;
     pointer-events: none;

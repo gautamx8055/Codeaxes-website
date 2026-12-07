@@ -9,11 +9,11 @@ type Props = {
 const { compact = false } = Astro.props;
 ---
 
-<a href={withBase('/')} class:list={['group inline-flex items-center gap-3', Astro.props.class]} aria-label="CodeAxes home">
+<a href={withBase('/')} class:list={['group inline-flex items-center gap-3', Astro.props.class]} aria-label="Codeaxes home">
   <img src={withBase('/favicon.svg')} width="36" height="32" alt="" class="brand-mark h-8 w-auto" />
   {
     !compact && (
-      <span class="brand-name font-display text-[1.35rem] leading-none tracking-tight text-paper">CodeAxes</span>
+      <span class="brand-name font-display text-[1.35rem] leading-none tracking-tight text-paper">Codeaxes</span>
     )
   }
 </a>

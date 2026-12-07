@@ -1,0 +1,499 @@
+---
+import { withBase } from '../../lib/seo';
+
+const phases = ['Discover', 'Define', 'Engineer', 'Deploy', 'Evolve'];
+const models = [
+  {
+    name: 'Fixed-scope project',
+    detail: 'A defined scope, milestones, and acceptance criteria with a project fee agreed before delivery.',
+    icon: 'M8 3h8l4 4v14H4V3h4Zm7 0v5h5M8 13h8M8 17h5',
+  },
+  {
+    name: 'Hourly engineering',
+    detail: 'Pay for approved engineering hours when priorities or requirements are expected to evolve.',
+    icon: 'M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+  },
+  {
+    name: 'Monthly dedicated team',
+    detail: 'Reserved engineering capacity for a roadmap, ongoing product work, or maintenance.',
+    icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  },
+  {
+    name: 'Discovery then delivery',
+    detail: 'A bounded discovery phase followed by a delivery plan based on what we learn.',
+    icon: 'M10 18a8 8 0 1 1 8-8M10 6v4l3 2M14 18h8m-3-3 3 3-3 3',
+  },
+];
+
+const deliveryDetails = [
+  {
+    title: 'Discovery and consulting',
+    preview: 'Understand the problem. Agree the plan.',
+    paragraphs: [
+      'We start by understanding your users, current systems, business constraints, and the outcome the product needs to enable.',
+      'Then we review integrations and risks, agree scope and success measures, and recommend an architecture, phased plan, and engagement model. Discovery is a bounded phase with its own deliverables, or can fold into the first increment for a well-defined scope.',
+    ],
+  },
+  {
+    title: 'Dedicated engineering teams',
+    preview: 'Specialists or a squad, built around your roadmap.',
+    paragraphs: [
+      'Choose an individual specialist or a cross-functional squad with engineering leadership, full-stack or specialist engineers, QA, and design collaboration as needed.',
+      'Team size and monthly capacity are matched to your roadmap and the skills already in-house.',
+    ],
+  },
+  {
+    title: 'Support after launch',
+    preview: 'A clear agreement for what comes next.',
+    paragraphs: [
+      'Post-launch support and maintenance are scoped in the agreement, not assumed to be the same for every project. Options include initial stabilisation, ongoing maintenance, reliability work, and continued roadmap delivery.',
+    ],
+  },
+  {
+    title: 'Security and quality',
+    preview: 'Controls and testing throughout delivery.',
+    paragraphs: [
+      'Security and testing are part of delivery: least-privilege access, managed secrets, code review, dependency scanning, automated tests, and controlled environment promotion.',
+      'We use ML-KEM for post-quantum key encapsulation where the project’s threat model and platform support call for it.',
+    ],
+  },
+  {
+    title: 'People leading the work',
+    preview: 'Named leads. Clear ownership.',
+    paragraphs: [
+      'Your proposal identifies the delivery and engineering leads, with the wider squad assembled for the project. Typical roles include:',
+    ],
+    roles: [
+      'Engineering leadership for architecture and technical decisions',
+      'Product and delivery coordination for scope and priorities',
+      'Specialist engineers, QA, and design as the work requires',
+    ],
+  },
+];
+
+const projects = [
+  { name: 'Astro Sri Guru', detail: 'AI astrology platform', slug: 'astro-sri-guru' },
+  { name: 'Begin Quest', detail: 'CA-firm workflow platform', slug: 'begin-quest' },
+  { name: 'BMTC × TATA Motors', detail: 'EV fleet operations and billing', slug: 'bmtc-tata-ev-fleet' },
+];
+---
+
+<div class="engagement-overview">
+  <div class="project-timeline">
+    <div class="timeline-intro">
+      <p>Typical project timeline</p>
+      <p class="timeline-duration"><strong>3+</strong> months</p>
+    </div>
+    <div class="timeline-plan">
+      <ol class="phase-track" aria-label="Typical project phases">
+        {phases.map((phase, index) => (
+          <li>
+            <span class="phase-node" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="phase-name">{phase}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="timeline-copy">Most projects need at least three months. We confirm phase lengths after discovery, based on scope, integrations, and review needs.</p>
+    </div>
+  </div>
+
+  <div class="engagement-layout">
+    <article class="models-panel" aria-labelledby="engagement-models-title">
+      <header>
+        <h3 id="engagement-models-title">Engagement models</h3>
+        <p>A commitment that fits your scope, pace, and priorities.</p>
+      </header>
+      <dl class="model-list">
+        {models.map((model) => (
+          <div class="model">
+            <dt>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={model.icon} /></svg>
+              <span>{model.name}</span>
+            </dt>
+            <dd>{model.detail}</dd>
+          </div>
+        ))}
+      </dl>
+      <a class="project-link" href={withBase('/contact')}>
+        Discuss your project
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+      </a>
+    </article>
+
+    <div class="delivery-details">
+      <h3>What working together looks like</h3>
+      <p class="delivery-intro">From the first decision to the next release.</p>
+      <div class="delivery-accordion">
+        {deliveryDetails.map((detail, index) => (
+          <details class="delivery-item" name="engagement-delivery" open={index === 0}>
+            <summary>
+              <span>
+                <span class="detail-title">{detail.title}</span>
+                <span class="detail-preview">{detail.preview}</span>
+              </span>
+              <svg class="detail-toggle" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path class="toggle-vertical" d="M12 5v14" />
+              </svg>
+            </summary>
+            <div class="detail-body">
+              {detail.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {detail.roles && <ul>{detail.roles.map((role) => <li>{role}</li>)}</ul>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="engagement-portfolio">
+    <div class="portfolio-heading">
+      <h3>In practice</h3>
+      <a href={withBase('/about/case-studies')}>Explore the portfolio</a>
+    </div>
+    <ul>
+      {projects.map((project) => (
+        <li>
+          <a href={withBase(`/about/case-studies/${project.slug}`)}>
+            <strong>{project.name}</strong>
+            <span>{project.detail}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .engagement-overview {
+    --engagement-blue: #234e85;
+    --engagement-pale: #f0f5fb;
+  }
+
+  .project-timeline {
+    display: grid;
+    gap: 1.75rem;
+    border-block: 1px solid var(--line);
+    padding-block: 1.75rem;
+  }
+
+  .timeline-intro > p:first-child {
+    margin: 0 0 0.35rem;
+    color: var(--mist);
+    font-size: 0.9rem;
+  }
+
+  .timeline-duration {
+    margin: 0;
+    color: var(--paper);
+    font-size: 1.25rem;
+    letter-spacing: -0.04em;
+  }
+
+  .timeline-duration strong {
+    color: var(--axis);
+    font-size: 3.25rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .phase-track {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .phase-track li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .phase-track li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    bottom: -1rem;
+    left: calc(1rem - 0.5px);
+    width: 1px;
+    background: var(--line);
+  }
+
+  .phase-node {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid color-mix(in oklab, var(--axis) 28%, white);
+    border-radius: 50%;
+    background: var(--engagement-pale);
+    color: var(--axis);
+    font-size: 0.7rem;
+    font-weight: 650;
+  }
+
+  .phase-track li:last-child .phase-node {
+    border-color: color-mix(in oklab, var(--signal) 28%, white);
+    background: color-mix(in oklab, var(--signal) 7%, white);
+    color: var(--signal);
+  }
+
+  .phase-name {
+    color: var(--paper);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .timeline-copy {
+    max-width: 48rem;
+    margin: 1.15rem 0 0;
+    color: var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .engagement-layout {
+    display: grid;
+    align-items: start;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .models-panel {
+    min-width: 0;
+    border-radius: 1.5rem;
+    background: var(--engagement-blue);
+    padding: clamp(1.4rem, 3vw, 2.25rem);
+    color: #ffffff;
+  }
+
+  .models-panel h3,
+  .delivery-details > h3 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.6vw, 2rem);
+    font-weight: 550;
+    letter-spacing: -0.045em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .models-panel header > p {
+    max-width: 29ch;
+    margin: 0.75rem 0 0;
+    color: #dce8f6;
+    line-height: 1.6;
+  }
+
+  .model-list {
+    margin: 1.75rem 0 0;
+  }
+
+  .model {
+    border-top: 1px solid rgb(255 255 255 / 22%);
+    padding-block: 1.15rem;
+  }
+
+  .model dt {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .model svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    flex-shrink: 0;
+    color: #b8d5fa;
+  }
+
+  .model dd {
+    margin: 0.55rem 0 0 2.2rem;
+    color: #dce8f6;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .project-link {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    padding: 0.75rem 1rem;
+    color: var(--engagement-blue);
+    font-size: 0.95rem;
+    font-weight: 650;
+    transition: background-color 180ms ease;
+  }
+
+  .project-link:hover { background: #e4eefb; }
+  .project-link:focus-visible { outline-color: #ffffff; }
+
+  .project-link svg,
+  .detail-toggle {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .delivery-details { min-width: 0; }
+  .delivery-details > h3 { color: var(--paper); }
+
+  .delivery-intro {
+    margin: 0.75rem 0 1.5rem;
+    color: var(--mist);
+    line-height: 1.6;
+  }
+
+  .delivery-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .delivery-item summary {
+    display: flex;
+    min-height: 5.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-radius: 0.25rem;
+    padding-block: 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .delivery-item summary::-webkit-details-marker { display: none; }
+  .detail-title, .detail-preview { display: block; }
+
+  .detail-title {
+    color: var(--paper);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+  }
+
+  .detail-preview {
+    margin-top: 0.3rem;
+    color: var(--mist);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .detail-toggle { color: var(--axis); }
+  .delivery-item summary:hover .detail-title,
+  .delivery-item[open] .detail-title { color: var(--axis); }
+  .delivery-item[open] .toggle-vertical { display: none; }
+
+  .detail-body {
+    padding: 0 1.75rem 1.5rem 0;
+    color: var(--mist);
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .detail-body p { margin: 0; }
+  .detail-body p + p { margin-top: 0.85rem; }
+  .detail-body ul { margin: 0.85rem 0 0; padding-left: 1.2rem; list-style: disc; }
+  .detail-body li + li { margin-top: 0.5rem; }
+
+  .engagement-portfolio {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    border-radius: 1rem;
+    background: var(--engagement-pale);
+    padding: 1.5rem;
+  }
+
+  .portfolio-heading h3 {
+    margin: 0;
+    color: var(--paper);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .portfolio-heading > a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--axis);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .engagement-portfolio ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .engagement-portfolio li a {
+    display: block;
+    min-height: 2.75rem;
+    border-radius: 0.25rem;
+  }
+
+  .engagement-portfolio li strong {
+    display: block;
+    color: var(--paper);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .engagement-portfolio li span {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--mist);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .engagement-portfolio li a:hover strong { color: var(--axis); }
+
+  @media (min-width: 600px) {
+    .phase-track { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+    .phase-track li { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+    .phase-track li:not(:last-child)::after {
+      top: 1rem;
+      right: 0;
+      bottom: auto;
+      left: 2rem;
+      width: auto;
+      height: 1px;
+    }
+    .engagement-portfolio ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  }
+
+  @media (min-width: 960px) {
+    .project-timeline { grid-template-columns: 0.65fr 2fr; align-items: center; gap: 3rem; padding-block: 2rem; }
+    .engagement-layout { grid-template-columns: 0.95fr 1.05fr; gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .delivery-details { padding-top: 0.5rem; }
+    .engagement-portfolio { grid-template-columns: 0.65fr 2fr; align-items: center; gap: 3rem; padding: 1.75rem 2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-link { transition: none; }
+  }
+</style>
