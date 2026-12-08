@@ -8,6 +8,7 @@ import { findTechnology, getTechnologiesByCategory, getTechnology, techCategorie
 import { getService } from '../../../data/services';
 import { site } from '../../../data/site';
 import { withBase } from '../../../lib/seo';
+import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
 
 export function getStaticPaths() {
   return technologies.map((tech) => ({ params: { slug: tech.slug } }));
@@ -23,6 +24,7 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
 
 <BaseLayout title={tech.name} description={tech.summary} path={`/about/technologies/${tech.slug}`}>
   <PageHero eyebrow={category?.name ?? tech.category} title={tech.name} body={tech.summary} layout="rail">
+    <TechnologyLogo slot="logo" name={tech.name} size="large" />
     <Button slot="actions" href={site.cta.primary.href}>{site.cta.primary.label}</Button>
     <Button slot="actions" href="/about/technologies" variant="secondary">All technologies</Button>
   </PageHero>
@@ -72,9 +74,9 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
           return (
             <li>
               {match && match.slug !== tech.slug ? (
-                <a href={withBase(`/about/technologies/${match.slug}`)}>{item}</a>
+                <a href={withBase(`/about/technologies/${match.slug}`)}><TechnologyLogo name={item} /><span>{item}</span></a>
               ) : (
-                <span>{item}</span>
+                <span><TechnologyLogo name={item} /><span>{item}</span></span>
               )}
             </li>
           );
@@ -110,7 +112,7 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
         <ul class="tech-siblings">
           {siblings.map((item) => (
             <li>
-              <a href={withBase(`/about/technologies/${item.slug}`)}>{item.name}</a>
+              <a href={withBase(`/about/technologies/${item.slug}`)}><TechnologyLogo name={item.name} /><span>{item.name}</span></a>
             </li>
           ))}
         </ul>
@@ -219,10 +221,11 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
     gap: 0.5rem;
   }
 
-  .tech-chips a,
-  .tech-chips span {
+  .tech-chips li > a,
+  .tech-chips li > span {
     display: inline-flex;
     align-items: center;
+    gap: 0.55rem;
     min-height: 2.5rem;
     border-radius: 999px;
     background: #e7f1fb;
@@ -288,6 +291,7 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
   .tech-siblings a {
     display: inline-flex;
     align-items: center;
+    gap: 0.55rem;
     min-height: 2.6rem;
     border: 1px solid var(--line);
     border-radius: 999px;

@@ -11,13 +11,13 @@ type Props = {
 const { affiliations } = Astro.props;
 ---
 
-<section class="affiliation-strip" aria-labelledby="affiliation-title">
+<section id="partners" class="affiliation-strip" aria-labelledby="affiliation-title">
   <div class="affiliation-inner">
-    <h2 id="affiliation-title">Affiliated with</h2>
-    <ul aria-label="Companies Codeaxes is affiliated with">
+    <h2 id="affiliation-title">Partners & platforms</h2>
+    <ul aria-label="Technology partners and platforms">
       {affiliations.map((affiliation) => (
         <li>
-          <img src={withBase(affiliation.logo)} alt="" width="80" height="48" loading="lazy" decoding="async" />
+          <span class="affiliation-mark"><img src={withBase(affiliation.logo)} alt="" width="80" height="48" loading="lazy" decoding="async" /></span>
           <span>{affiliation.name}</span>
         </li>
       ))}
@@ -28,7 +28,8 @@ const { affiliations } = Astro.props;
 <style>
   .affiliation-strip {
     background: var(--axis);
-    padding: 0.85rem 1rem 1.1rem;
+    padding: 1.5rem 1rem;
+    scroll-margin-top: 6rem;
   }
 
   .affiliation-inner {
@@ -37,7 +38,7 @@ const { affiliations } = Astro.props;
   }
 
   .affiliation-inner h2 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 1.15rem;
     color: #fff;
     font-family: var(--font-display);
     font-size: 0.95rem;
@@ -47,7 +48,7 @@ const { affiliations } = Astro.props;
   .affiliation-inner ul {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
+    gap: 1rem;
     align-items: center;
     margin: 0;
     padding: 0;
@@ -59,21 +60,31 @@ const { affiliations } = Astro.props;
     justify-items: center;
     gap: 0.35rem;
     color: #fff;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     text-align: center;
+  }
+
+  .affiliation-mark {
+    display: grid;
+    width: 100%;
+    height: 4.5rem;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 0.8rem;
+    background: #fff;
   }
 
   .affiliation-inner img {
     display: block;
-    width: 3.75rem;
-    height: 2.25rem;
+    width: 5rem;
+    max-width: 80%;
+    height: 2.75rem;
     object-fit: contain;
-    filter: brightness(0) invert(1);
   }
 
   @media (min-width: 720px) {
     .affiliation-strip {
-      padding: 0.85rem 2rem 1rem;
+      padding: 1.75rem 2rem;
     }
 
     .affiliation-inner ul {

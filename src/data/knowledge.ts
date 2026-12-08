@@ -174,8 +174,8 @@ export function buildKnowledge(): KnowledgeDoc[] {
       title: client.name,
       url: '/about/clients',
       category: 'client',
-      tags: [client.sector, client.category],
-      body: `${client.name} ${client.sector} ${client.engagement} ${client.outcome}`,
+      tags: [client.sector],
+      body: `${client.name} is listed in the Codeaxes client showcase. Sector: ${client.sector}.`,
     });
   }
 

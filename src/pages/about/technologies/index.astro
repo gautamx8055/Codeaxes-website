@@ -8,6 +8,7 @@ import { technologyCatalogue, catalogueCounts } from '../../../data/catalogue';
 import { withBase } from '../../../lib/seo';
 import CtaBand from '../../../components/ui/CtaBand.astro';
 import { site } from '../../../data/site';
+import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
 
 const legacyAnchors: Record<string, string> = {
   frontend: 'frontend-web-technologies', backend: 'backend-application-frameworks',
@@ -34,7 +35,7 @@ const legacyAnchors: Record<string, string> = {
             <ul class="catalogue-chips">
               {section.items.map((name) => {
                 const tech = findTechnology(name);
-                return <li>{tech ? <a href={withBase(`/about/technologies/${tech.slug}`)}>{name}<span aria-hidden="true"> ↗</span></a> : <span>{name}</span>}</li>;
+                return <li>{tech ? <a href={withBase(`/about/technologies/${tech.slug}`)} class="catalogue-tech"><TechnologyLogo name={name} /><span>{name}<span aria-hidden="true"> ↗</span></span></a> : <span class="catalogue-tech"><TechnologyLogo name={name} /><span>{name}</span></span>}</li>;
               })}
             </ul>
           </div>
@@ -44,7 +45,7 @@ const legacyAnchors: Record<string, string> = {
   </div>
   <Section id="engineering-notes" eyebrow="Engineering notes" title="A closer look at the stack." kicker="Read our existing technology guides for architecture choices, use cases, benefits, and trade-offs." tone="muted" split>
     <ul class="catalogue-chips">
-      {technologies.map((tech) => <li><a href={withBase(`/about/technologies/${tech.slug}`)}>{tech.name}<span aria-hidden="true"> ↗</span></a></li>)}
+      {technologies.map((tech) => <li><a href={withBase(`/about/technologies/${tech.slug}`)} class="catalogue-tech"><TechnologyLogo name={tech.name} /><span>{tech.name}<span aria-hidden="true"> ↗</span></span></a></li>)}
     </ul>
   </Section>
   <CtaBand title="Choose the stack around the problem." primary={site.cta.primary} />

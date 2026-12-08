@@ -151,6 +151,8 @@ h2.font-display,
   overflow-wrap: anywhere;
 }
 .catalogue-chips li > a:hover { border-color: var(--axis); color: var(--axis); }
+.catalogue-chips li > .catalogue-tech { display: inline-flex; align-items: center; gap: 0.6rem; }
+.catalogue-tech > span:last-child { min-width: 0; }
 @media (min-width: 768px) { .catalogue-jump { padding-inline: 2rem; } }
 
 .font-mono {

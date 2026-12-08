@@ -109,10 +109,6 @@ export type Technology = {
 export type Client = {
   name: string;
   sector: string;
-  category: string;
-  engagement: string;
-  outcome: string;
-  mark: string;
 };
 
 export type Testimonial = {

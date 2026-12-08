@@ -2,13 +2,14 @@
 import { withBase } from '../../lib/seo';
 
 type Props = {
+  index?: string;
   clients: {
     name: string;
     logo: string;
   }[];
 };
 
-const { clients } = Astro.props;
+const { clients, index = '06' } = Astro.props;
 const logoWidths: Record<string, string> = {
   DLF: '8.5rem',
   Disney: '8.5rem',
@@ -28,7 +29,7 @@ const logoWidths: Record<string, string> = {
     <div class="client-stage">
       <header class="client-header">
         <div>
-          <p class="client-label"><span>06</span> Our clients</p>
+          <p class="client-label"><span>{index}</span> Our clients</p>
           <h2 id="client-logo-title">Different industries. Shared ambition.</h2>
         </div>
         <div class="client-intro">
@@ -46,6 +47,7 @@ const logoWidths: Record<string, string> = {
         {clients.map((client) => (
           <li style={`--logo-width: ${logoWidths[client.name] ?? '9rem'}`}>
             <img src={withBase(client.logo)} alt={client.name} width="220" height="80" loading="lazy" decoding="async" />
+            <span class="client-name" aria-hidden="true">{client.name}</span>
           </li>
         ))}
       </ul>
@@ -167,6 +169,8 @@ const logoWidths: Record<string, string> = {
     min-width: 0;
     min-height: 7rem;
     place-items: center;
+    align-content: center;
+    gap: 0.75rem;
     border-bottom: 1px solid var(--client-rule);
     padding: 1.5rem 0.8rem;
   }
@@ -182,6 +186,13 @@ const logoWidths: Record<string, string> = {
     object-fit: contain;
     filter: brightness(0) invert(1);
     opacity: 0.9;
+  }
+
+  .client-name {
+    color: var(--client-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: center;
   }
 
   .client-caption {

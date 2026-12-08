@@ -24,6 +24,7 @@ import ComplianceBand from '../components/ui/ComplianceBand.astro';
 import TestimonialSlider from '../components/ui/TestimonialSlider.astro';
 import ServiceVisual from '../components/visuals/ServiceVisual.astro';
 import HeroScroll from '../components/islands/HeroScroll.astro';
+import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
 ---
 
 <BaseLayout
@@ -100,7 +101,7 @@ import HeroScroll from '../components/islands/HeroScroll.astro';
             <ul>
               {category.sections.flatMap((section) => section.items).slice(0, 4).map((name) => {
                 const tech = findTechnology(name);
-                return <li><a href={withBase(tech ? `/about/technologies/${tech.slug}` : `/about/technologies#${category.id}`)}><strong>{name}</strong></a></li>;
+                return <li><a href={withBase(tech ? `/about/technologies/${tech.slug}` : `/about/technologies#${category.id}`)}><TechnologyLogo name={name} /><strong>{name}</strong></a></li>;
               })}
             </ul>
           </article>
@@ -189,8 +190,8 @@ import HeroScroll from '../components/islands/HeroScroll.astro';
   .tech-group li a {
     display: flex;
     min-height: 100%;
-    flex-direction: column;
-    gap: 0.3rem;
+    align-items: center;
+    gap: 0.75rem;
     border-radius: 0.9rem;
     background: #f4f8fc;
     padding: 0.85rem 0.95rem;
@@ -204,16 +205,6 @@ import HeroScroll from '../components/islands/HeroScroll.astro';
     color: var(--paper);
     font-size: 0.98rem;
     font-weight: 650;
-  }
-
-  .tech-group li span {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--mist);
-    font-size: 0.86rem;
-    line-height: 1.45;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
 
   @media (min-width: 720px) {
