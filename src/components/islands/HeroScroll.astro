@@ -1,6 +1,7 @@
 ---
 import { site } from '../../data/site';
 import Button from '../ui/Button.astro';
+import ConsultationDialog from './ConsultationDialog.astro';
 ---
 
 <section class="hero-sequence" data-hero-sequence aria-label="Introduction">
@@ -14,12 +15,14 @@ import Button from '../ui/Button.astro';
         Codeaxes connects AI, product engineering, enterprise solutions, and advanced engineering to build the products, platforms, and intelligent systems your business runs on.
       </p>
       <div class="hero-actions" data-hero-step="actions">
-        <Button href={site.cta.primary.href} class="w-full sm:w-auto">{site.cta.primary.label}</Button>
+        <Button href={site.cta.primary.href} class="w-full sm:w-auto" data-consultation-open data-astro-prefetch="false" aria-haspopup="dialog" aria-controls="consultation-dialog">{site.cta.primary.label}</Button>
         <Button href={site.cta.secondary.href} variant="secondary" class="w-full sm:w-auto">{site.cta.secondary.label}</Button>
       </div>
     </div>
   </div>
 </section>
+
+<ConsultationDialog />
 
 <script>
   import { initHeroScroll } from './hero-scroll';
