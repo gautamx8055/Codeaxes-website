@@ -204,6 +204,13 @@ const year = new Date().getFullYear();
     color: var(--paper);
   }
 
+  .site-footer address a[href^='mailto:'],
+  .site-footer address a[href^='tel:'] {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+
   .footer-social {
     display: flex;
     flex-wrap: wrap;

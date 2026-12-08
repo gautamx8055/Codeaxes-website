@@ -64,7 +64,7 @@ const total = String(plates.length).padStart(2, "0");
 
         {
           plates.map((plate, index) => (
-            <article
+            <div
               class="lookbook-copy"
               id={`lookbook-panel-${plate.id}`}
               role="tabpanel"
@@ -85,13 +85,13 @@ const total = String(plates.length).padStart(2, "0");
                 </div>
                 <div>
                   <dt class="kicker-ink">{plate.metricLabel}</dt>
-                  <dd class="mt-2 font-display text-4xl font-extrabold text-orange" data-count={plate.metric}>
+                  <dd class="mt-2 font-display text-4xl font-extrabold text-orange-copy" data-count={plate.metric}>
                     {plate.metric}
                   </dd>
                 </div>
               </dl>
               <p class="mt-6 text-sm text-ink/75">{plate.outcome}</p>
-            </article>
+            </div>
           ))
         }
 
@@ -106,7 +106,7 @@ const total = String(plates.length).padStart(2, "0");
               <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
           </button>
-          <p class="ml-2 text-xs font-display font-semibold uppercase tracking-[0.14em] text-ink/45">
+          <p class="ml-2 text-xs font-display font-semibold uppercase tracking-[0.14em] text-ink/65">
             Click a plate on the table
           </p>
         </div>

@@ -39,11 +39,13 @@ const { title, description, path, type, jsonLd, heroIntro = false } = Astro.prop
             navigation?.type === 'back_forward'
           ) return;
           document.documentElement.dataset.heroIntro = 'pending';
-          setTimeout(() => {
+          // Module scripts finish before load. A fixed timer can expose the full
+          // hero before its scroll setup arrives on a slower connection.
+          addEventListener('load', () => {
             if (document.documentElement.dataset.heroIntro === 'pending') {
               document.documentElement.dataset.heroIntro = 'bypassed';
             }
-          }, 2000);
+          }, { once: true });
         })();
       </script>
     )}

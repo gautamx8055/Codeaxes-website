@@ -1,5 +1,5 @@
 import logoMap from './technology-logo-map.json';
-import openaiLogo from '../assets/logos/OpenAI.webp?url&no-inline';
+import openaiLogo from '../assets/logos/OpenAI-88.webp?url&no-inline';
 
 const assets = import.meta.glob<string>('../assets/technology-logos/*.{svg,webp}', {
   eager: true,

@@ -5,6 +5,7 @@ type Props = {
   affiliations: {
     name: string;
     logo: string;
+    srcset?: string;
   }[];
 };
 
@@ -17,7 +18,7 @@ const { affiliations } = Astro.props;
     <ul aria-label="Technology partners and platforms">
       {affiliations.map((affiliation) => (
         <li>
-          <span class="affiliation-mark"><img src={withBase(affiliation.logo)} alt="" width="80" height="48" loading="lazy" decoding="async" /></span>
+          <span class="affiliation-mark"><img src={withBase(affiliation.logo)} srcset={affiliation.srcset} alt="" width="80" height="48" loading="lazy" decoding="async" /></span>
           <span>{affiliation.name}</span>
         </li>
       ))}

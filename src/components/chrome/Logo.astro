@@ -1,6 +1,8 @@
 ---
 import { withBase } from '../../lib/seo';
-import brandMark from '../../assets/brand/codeaxes.webp?url';
+import brandMark from '../../assets/brand/codeaxes-48.webp?url&no-inline';
+import brandMark2x from '../../assets/brand/codeaxes-96.webp?url&no-inline';
+import brandMark3x from '../../assets/brand/codeaxes-144.webp?url&no-inline';
 
 type Props = {
   class?: string;
@@ -11,7 +13,7 @@ const { compact = false } = Astro.props;
 ---
 
 <a href={withBase('/')} class:list={['group inline-flex items-center gap-3', Astro.props.class]} aria-label="Codeaxes home">
-  <img src={brandMark} width="36" height="32" alt="" class="brand-mark h-8 w-auto" />
+  <img src={brandMark} srcset={`${brandMark} 1x, ${brandMark2x} 2x, ${brandMark3x} 3x`} width="36" height="32" alt="" class="brand-mark h-8 w-auto" />
   {
     !compact && (
       <span class="brand-name font-display text-[1.35rem] leading-none tracking-tight text-paper">Codeaxes</span>

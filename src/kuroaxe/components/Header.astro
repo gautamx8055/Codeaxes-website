@@ -5,7 +5,9 @@ import { site } from '../content/site';
 import { services } from '../content/services';
 import { codeaxesPath, kx } from '../lib/paths';
 import Mark from './Mark.astro';
-import codeaxesMark from '../../assets/brand/codeaxes.webp?url';
+import codeaxesMark from '../../assets/brand/codeaxes-48.webp?url&no-inline';
+import codeaxesMark2x from '../../assets/brand/codeaxes-96.webp?url&no-inline';
+import codeaxesMark3x from '../../assets/brand/codeaxes-144.webp?url&no-inline';
 
 const disciplines = [
   { id: 'growth', label: 'Growth & strategy', description: 'Search, social, and performance working toward the same commercial outcome.', slugs: ['seo', 'smm', 'performance-marketing'] },
@@ -29,5 +31,5 @@ const nav: HeaderNavItem[] = [
 
 <BrandHeader brand="kuroaxe" nav={nav} contactHref={kx('/contact')} partner={{ name: 'Codeaxes', href: site.codeaxes.url }}>
   <a slot="logo" href={kx('/')} aria-label="Kuroaxe home"><Mark /><span data-brand-name>Kuroaxe</span></a>
-  <img slot="partner-mark" src={codeaxesMark} alt="" width="32" height="32" />
+  <img slot="partner-mark" src={codeaxesMark} srcset={`${codeaxesMark} 1x, ${codeaxesMark2x} 2x, ${codeaxesMark3x} 3x`} alt="" width="32" height="32" />
 </BrandHeader>

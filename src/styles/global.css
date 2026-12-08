@@ -7,8 +7,8 @@
 @source not "../pages/kuroaxe";
 
 @theme {
-  --font-sans: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope Fallback', Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Manrope Fallback', Manrope, ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
   --color-void: var(--void);
@@ -36,8 +36,8 @@ html[data-theme='light'] {
   --mist: #5e6880;
   --paper: #12141c;
   --axis: #2f62a8;
-  --signal: #3d944c;
-  --pulse: #50a0d8;
+  --signal: #2c713a;
+  --pulse: #256da1;
   --warn: #b45309;
   --danger: #b91c1c;
   --flame: #2563eb;
@@ -267,11 +267,6 @@ footer {
 
 .skip-link:focus {
   top: 1rem;
-}
-
-.page-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 48rem;
 }
 
 .page-section[data-tone='muted'] {

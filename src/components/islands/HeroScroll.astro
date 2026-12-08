@@ -2,14 +2,16 @@
 import { site } from '../../data/site';
 import Button from '../ui/Button.astro';
 import ConsultationDialog from './ConsultationDialog.astro';
+
+const heading = 'Build what the next decade runs on.';
 ---
 
 <section class="hero-sequence" data-hero-sequence aria-label="Introduction">
   <div class="hero-stage mission-hero" data-hero data-hero-stage>
-    <div class="hero-content" data-hero-content>
+    <div class="hero-content" data-hero-content data-heading-text={heading}>
       <p class="hero-tagline kicker" data-hero-step="tagline">{site.tagline}</p>
       <h1 class="hero-heading headline-beam font-display" data-hero-heading>
-        Build what the next decade runs on.
+        {heading}
       </h1>
       <p class="hero-description" data-hero-step="description">
         Codeaxes connects AI, product engineering, enterprise solutions, and advanced engineering to build the products, platforms, and intelligent systems your business runs on.
@@ -38,10 +40,11 @@ import ConsultationDialog from './ConsultationDialog.astro';
   .hero-sequence { position: relative; }
 
   .hero-stage {
+    --hero-gutter: 1rem;
     display: grid;
     min-height: 100svh;
     align-items: center;
-    padding: calc(var(--brand-header-height) + 1.5rem) 1rem 3rem;
+    padding: calc(var(--brand-header-height) + 1.5rem) var(--hero-gutter) 3rem;
   }
 
   .hero-content {
@@ -56,16 +59,20 @@ import ConsultationDialog from './ConsultationDialog.astro';
     line-height: 1.6;
   }
 
-  .hero-heading {
+  .hero-heading,
+  .hero-content::before {
     margin: 0;
+    padding-bottom: 0.14em;
+    font-family: var(--font-display);
     color: var(--paper);
     font-size: clamp(2.7rem, 6.2vw, 5.5rem);
     font-weight: 500;
     letter-spacing: -0.05em;
     line-height: 1.2;
     text-wrap: balance;
-    transform: translate3d(0, var(--hero-heading-shift, 0px), 0);
   }
+
+  .hero-heading { transform: translate3d(0, var(--hero-heading-shift, 0px), 0); }
 
   .hero-description {
     max-width: 36rem;
@@ -103,7 +110,7 @@ import ConsultationDialog from './ConsultationDialog.astro';
   }
 
   @media (min-width: 640px) {
-    .hero-stage { padding-inline: 2rem; }
+    .hero-stage { --hero-gutter: 2rem; }
     .hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
     .hero-description { font-size: 1.125rem; }
   }
@@ -111,7 +118,7 @@ import ConsultationDialog from './ConsultationDialog.astro';
   @media (max-width: 479px) {
     .hero-stage { padding-top: calc(var(--brand-header-height) + 1rem); padding-bottom: 2rem; }
     .hero-tagline { margin-bottom: 1rem; font-size: 0.65rem; }
-    .hero-heading { font-size: clamp(2.4rem, 10.8vw, 2.85rem); }
+    .hero-heading, .hero-content::before { font-size: clamp(2.4rem, 10.8vw, 2.85rem); }
     .hero-description { margin-top: 1.25rem; font-size: 0.95rem; line-height: 1.65; }
     .hero-actions { margin-top: 1.5rem; }
   }
@@ -166,11 +173,18 @@ import ConsultationDialog from './ConsultationDialog.astro';
 
   html[data-hero-intro='pending'] [data-hero-content] { position: static; }
 
+  /* Keep the complete content box in place while the title is centered. */
+  html[data-hero-intro='pending'] [data-hero-content]::before {
+    content: attr(data-heading-text);
+    display: block;
+    visibility: hidden;
+  }
+
   html[data-hero-intro='pending'] [data-hero-heading] {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: min(calc(100% - 2rem), 64rem);
+    width: min(calc(100% - var(--hero-gutter) - var(--hero-gutter)), 64rem);
     transform: translate(-50%, -50%);
   }
 

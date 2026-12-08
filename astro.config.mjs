@@ -38,6 +38,8 @@ export default defineConfig({
   site: siteUrl,
   base: basePath,
   output: 'static',
+  // The first screen should not wait for separate component stylesheet requests.
+  build: { inlineStylesheets: 'always' },
   redirects: Object.fromEntries(Object.entries(serviceRedirects).map(([oldSlug, target]) => [
     `/services/${oldSlug}`,
     { status: 301, destination: `${basePath === '/' ? '' : basePath.replace(/\/$/, '')}/services${target ? `/${target}` : ''}` },

@@ -1,3 +1,12 @@
+/* Metrics match the self-hosted Manrope font while its file is loading. */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 99.95%;
+  ascent-override: 106.65%;
+  descent-override: 30.014%;
+  line-gap-override: 0%;
+}
 :root { --brand-header-height: 5rem; }
 html { scroll-padding-top: calc(var(--brand-header-height) + 1rem); }
 .bh-offset { height: var(--brand-header-height); }
@@ -17,7 +26,7 @@ html { scroll-padding-top: calc(var(--brand-header-height) + 1rem); }
   color: var(--bh-text);
   border-bottom: 1px solid var(--bh-line);
   border-radius: 0 0 0.65rem 0.65rem;
-  font-family: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Manrope Variable', 'Manrope Fallback', Manrope, ui-sans-serif, system-ui, sans-serif;
   line-height: 1.5;
   letter-spacing: -0.02em;
   isolation: isolate;
@@ -44,7 +53,7 @@ html { scroll-padding-top: calc(var(--brand-header-height) + 1rem); }
 .bh-logo a { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--bh-text); }
 .bh-logo img, .bh-logo svg { width: 36px; height: 36px; flex-shrink: 0; object-fit: contain; }
 .bh-logo svg { color: var(--bh-accent); }
-.bh-logo .brand-name, .bh-logo [data-brand-name] { font: 700 1.6rem/1 'Manrope Variable', Manrope, sans-serif; letter-spacing: -0.045em; color: var(--bh-text); }
+.bh-logo .brand-name, .bh-logo [data-brand-name] { font: 700 1.6rem/1 'Manrope Variable', 'Manrope Fallback', Manrope, sans-serif; letter-spacing: -0.045em; color: var(--bh-text); }
 .bh-desktop-nav { display: flex; align-items: stretch; align-self: stretch; gap: clamp(0.65rem, 1.6vw, 1.75rem); }
 .bh-nav-link { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 44px; padding: 0.5rem 0.15rem; border: 0; background: none; color: var(--bh-text); font-size: 15px !important; font-weight: 600 !important; white-space: nowrap; }
 .bh-nav-link::after { content: ''; position: absolute; inset: auto 0 14px; height: 2px; background: linear-gradient(90deg, var(--bh-accent), var(--bh-secondary)); transform: scaleX(0); transform-origin: left; transition: transform 220ms ease; }

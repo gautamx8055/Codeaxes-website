@@ -22,7 +22,7 @@ import { site } from '../../../data/site';
   />
   <Section tone="ink">
     <CaseStudyFilters>
-      {caseStudies.map((study) => <CaseStudyCard study={study} />)}
+      {caseStudies.map((study) => <CaseStudyCard study={study} headingLevel={2} />)}
     </CaseStudyFilters>
   </Section>
   <CtaBand title="Want a study that looks like your problem?" primary={site.cta.primary} />

@@ -40,6 +40,8 @@
   --color-burgundy: #20d9c2;
   --color-antique: #20d9c2;
   --color-tealink: #20d9c2;
+  --color-teal-copy: #0d7568;
+  --color-orange-copy: #bb4318;
   --color-crimson: #ff6b35;
 
   --ease-jazz: cubic-bezier(0.22, 1, 0.36, 1);
@@ -115,7 +117,7 @@
 
   .kicker-ink {
     @apply font-display text-[0.7rem] font-bold uppercase tracking-[0.16em];
-    color: var(--color-turquoise);
+    color: var(--color-teal-copy);
   }
 
   .kicker-dark {

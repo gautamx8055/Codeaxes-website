@@ -5,9 +5,11 @@ import { withBase } from '../../lib/seo';
 
 type Props = {
   study: CaseStudy;
+  headingLevel?: 2 | 3;
 };
 
-const { study } = Astro.props;
+const { study, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal' : 'axis';
 ---
 
@@ -22,7 +24,7 @@ const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal
   </div>
   <div class="study-card-body">
     <p class="study-card-industry">{study.industry}</p>
-    <h3>{study.client}</h3>
+    <Heading class="study-card-title">{study.client}</Heading>
     <p class="study-card-summary">{study.summary}</p>
     <ul class="study-card-stack">
       {study.stack.slice(0, 3).map((item) => <li>{item}</li>)}
@@ -127,7 +129,7 @@ const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal
     color: var(--color-signal);
   }
 
-  .study-card h3 {
+  .study-card-title {
     margin: 0.45rem 0 0;
     font-family: var(--font-display);
     font-size: 1.55rem;

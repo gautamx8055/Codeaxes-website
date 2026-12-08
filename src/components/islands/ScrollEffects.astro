@@ -18,7 +18,9 @@
   const onScroll = () => {
     if (!frame) frame = requestAnimationFrame(paint);
   };
-  paint();
+  // Observe the completed layout instead of forcing a full-page layout at startup.
+  const resize = new ResizeObserver(onScroll);
+  resize.observe(document.body);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
 
