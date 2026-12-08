@@ -1,10 +1,11 @@
 ---
 import BrandHeader from '../../components/chrome/BrandHeader.astro';
-import type { HeaderNavItem, HeaderSearchEntry } from '../../components/chrome/header-types';
+import type { HeaderNavItem } from '../../components/chrome/header-types';
 import { site } from '../content/site';
 import { services } from '../content/services';
 import { codeaxesPath, kx } from '../lib/paths';
 import Mark from './Mark.astro';
+import codeaxesMark from '../../assets/brand/codeaxes.webp?url';
 
 const disciplines = [
   { id: 'growth', label: 'Growth & strategy', description: 'Search, social, and performance working toward the same commercial outcome.', slugs: ['seo', 'smm', 'performance-marketing'] },
@@ -23,16 +24,10 @@ const nav: HeaderNavItem[] = [
   { id: 'about', label: 'About', href: kx('/about') },
   { id: 'careers', label: 'Careers', href: codeaxesPath('/careers') },
 ];
-const searchEntries: HeaderSearchEntry[] = [
-  ...nav.map((item) => ({ label: item.label, href: item.href, category: 'Explore Kuroaxe' })),
-  { label: 'Contact Kuroaxe', href: kx('/contact'), category: 'Start a conversation' },
-  { label: 'Codeaxes', href: site.codeaxes.url, category: 'Technology & engineering' },
-  ...services.map((service) => ({ label: service.shortTitle, href: service.href, category: 'Services', keywords: `${service.title} ${service.description}` })),
-  ...nav.flatMap((item) => item.groups?.flatMap((group) => group.links.map((link) => ({ ...link, category: group.label }))) ?? []),
-];
+
 ---
 
-<BrandHeader brand="kuroaxe" name="Kuroaxe" nav={nav} contactHref={kx('/contact')} partner={{ name: 'Codeaxes', href: site.codeaxes.url }} searchEntries={searchEntries} searchPlaceholder="Search services, creative, growth…">
+<BrandHeader brand="kuroaxe" nav={nav} contactHref={kx('/contact')} partner={{ name: 'Codeaxes', href: site.codeaxes.url }}>
   <a slot="logo" href={kx('/')} aria-label="Kuroaxe home"><Mark /><span data-brand-name>Kuroaxe</span></a>
-  <img slot="partner-mark" src={codeaxesPath('/favicon.svg')} alt="" width="32" height="32" />
+  <img slot="partner-mark" src={codeaxesMark} alt="" width="32" height="32" />
 </BrandHeader>

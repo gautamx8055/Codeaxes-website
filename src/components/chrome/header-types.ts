@@ -16,8 +16,3 @@ export type HeaderNavItem = HeaderLink & {
   id: string;
   groups?: HeaderGroup[];
 };
-
-export type HeaderSearchEntry = HeaderLink & {
-  category: string;
-  keywords?: string;
-};

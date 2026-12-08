@@ -5,7 +5,8 @@ import Header from '../components/chrome/Header.astro';
 import Footer from '../components/chrome/Footer.astro';
 import ChatWidget from '../components/islands/ChatWidget.astro';
 import ScrollEffects from '../components/islands/ScrollEffects.astro';
-import { withBase } from '../lib/seo';
+import brandIcon from '../assets/brand/codeaxes-icon.png';
+import manropeFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 
 type Props = {
   title: string;
@@ -13,27 +14,45 @@ type Props = {
   path: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  heroIntro?: boolean;
 };
 
-const { title, description, path, type, jsonLd } = Astro.props;
+const { title, description, path, type, jsonLd, heroIntro = false } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-hero-home={heroIntro || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" type="image/png" href={brandIcon.src} />
+    <link rel="preload" href={manropeFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="generator" content={Astro.generator} />
     <Seo title={title} description={description} path={path} type={type} jsonLd={jsonLd} />
+    {heroIntro && (
+      <script is:inline>
+        (() => {
+          const navigation = performance.getEntriesByType('navigation')[0];
+          if (
+            matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            innerHeight < 560 || location.hash || scrollY > 0 ||
+            navigation?.type === 'back_forward'
+          ) return;
+          document.documentElement.dataset.heroIntro = 'pending';
+          setTimeout(() => {
+            if (document.documentElement.dataset.heroIntro === 'pending') {
+              document.documentElement.dataset.heroIntro = 'bypassed';
+            }
+          }, 2000);
+        })();
+      </script>
+    )}
   </head>
   <body class="atmosphere min-h-screen antialiased">
     <a class="skip-link" href="#main">Skip to main content</a>
     <ScrollEffects />
     <Header />
-    <main id="main">
-      <slot />
-    </main>
+    <main id="main"><slot /></main>
     <Footer />
     <ChatWidget />
   </body>

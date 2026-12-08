@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import Seo from "../components/Seo.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { kx } from "../lib/paths";
+import soraFont from "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url";
 
 interface Props {
   title: string;
@@ -32,6 +33,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href={kx("/favicon.svg")} />
+    <link rel="preload" href={soraFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <Seo title={title} description={description} path={path} index={index} />
     {jsonLd && <JsonLd data={jsonLd} />}
   </head>
@@ -49,8 +51,10 @@ const {
     </main>
     <Footer />
     <script>
-      import { initAtelierMotion } from "../scripts/atelier-motion";
-      initAtelierMotion();
+      // Static pages do not need to download the animation engine.
+      if (document.querySelector("[data-lookbook], [data-parallax], [data-process-step], [data-process-fill], [data-page-progress], [data-ticker], [data-chapter], [data-count]")) {
+        void import("../scripts/atelier-motion").then(({ initAtelierMotion }) => initAtelierMotion());
+      }
     </script>
   </body>
 </html>

@@ -17,7 +17,7 @@ const { affiliations } = Astro.props;
     <ul aria-label="Companies Codeaxes is affiliated with">
       {affiliations.map((affiliation) => (
         <li>
-          <img src={withBase(affiliation.logo)} alt="" width="80" height="48" loading="eager" decoding="async" />
+          <img src={withBase(affiliation.logo)} alt="" width="80" height="48" loading="lazy" decoding="async" />
           <span>{affiliation.name}</span>
         </li>
       ))}

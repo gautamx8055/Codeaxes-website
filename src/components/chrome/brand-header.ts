@@ -1,5 +1,3 @@
-import type { HeaderSearchEntry } from './header-types';
-
 const running = new WeakMap<HTMLElement, Animation>();
 
 type TransitionOptions = { reduced: boolean; expand?: boolean; lift?: boolean; duration?: number };
@@ -56,11 +54,8 @@ export function initBrandHeader(root: HTMLElement) {
   const backdrop = document.querySelector<HTMLElement>('[data-header-backdrop]');
   const panels = [...root.querySelectorAll<HTMLElement>('[data-header-panel]')];
   const menuTriggers = [...root.querySelectorAll<HTMLButtonElement>('[data-mega-trigger]')];
-  const searchToggle = root.querySelector<HTMLButtonElement>('[data-header-search-toggle]');
   const mobileToggle = root.querySelector<HTMLButtonElement>('[data-header-mobile-toggle]');
-  const searchPanel = root.querySelector<HTMLElement>('[data-header-search-panel]');
   const mobilePanel = root.querySelector<HTMLElement>('[data-header-mobile-panel]');
-  const query = root.querySelector<HTMLInputElement>('[data-header-query]');
   let current: { panel: HTMLElement; trigger: HTMLButtonElement } | null = null;
   let hoverTimer: number | undefined;
   let closeTimer: number | undefined;
@@ -90,7 +85,7 @@ export function initBrandHeader(root: HTMLElement) {
     });
   };
   const updateTriggers = (trigger?: HTMLButtonElement) => {
-    [...menuTriggers, searchToggle, mobileToggle].forEach((button) => button?.setAttribute('aria-expanded', String(button === trigger)));
+    [...menuTriggers, mobileToggle].forEach((button) => button?.setAttribute('aria-expanded', String(button === trigger)));
     mobileToggle?.setAttribute('aria-label', mobileToggle === trigger ? 'Close menu' : 'Open menu');
   };
   const closeAll = (restoreFocus = false) => {
@@ -203,12 +198,6 @@ export function initBrandHeader(root: HTMLElement) {
     if (current?.panel === mobilePanel) closeAll();
     else openPanel(mobilePanel, mobileToggle);
   });
-  searchToggle?.addEventListener('click', () => {
-    if (!searchPanel) return;
-    if (current?.panel === searchPanel) closeAll(true);
-    else openPanel(searchPanel, searchToggle, true);
-  });
-  root.querySelectorAll('[data-header-close]').forEach((button) => button.addEventListener('click', () => closeAll(true)));
   backdrop?.addEventListener('click', () => closeAll());
   document.addEventListener('pointerdown', (event) => {
     if (current && event.target instanceof Node && !root.contains(event.target) && event.target !== backdrop) closeAll();
@@ -233,33 +222,4 @@ export function initBrandHeader(root: HTMLElement) {
   window.addEventListener('scroll', () => root.classList.toggle('is-scrolled', window.scrollY > 12), { passive: true });
   sync();
 
-  const indexElement = root.querySelector('[data-header-search-index]');
-  const index = JSON.parse(indexElement?.textContent || '[]') as HeaderSearchEntry[];
-  const results = root.querySelector<HTMLElement>('[data-header-search-results]');
-  const status = root.querySelector<HTMLElement>('[data-header-search-status]');
-  const normalize = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const searchable = index.map((entry) => ({ entry, label: normalize(entry.label), text: normalize(`${entry.label} ${entry.category} ${entry.keywords ?? ''}`) }));
-  const search = () => {
-    if (!query || !results || !status) return;
-    const q = normalize(query.value);
-    const terms = q.split(/\s+/).filter(Boolean);
-    const matches = q ? searchable.filter((item) => terms.every((term) => item.text.includes(term))).sort((a, b) => Number(b.label.includes(q)) - Number(a.label.includes(q))) : searchable.slice(0, 6);
-    const visible = matches.slice(0, 10);
-    results.replaceChildren();
-    visible.forEach(({ entry }) => {
-      const li = document.createElement('li');
-      const link = document.createElement('a');
-      const title = document.createElement('span');
-      const category = document.createElement('small');
-      link.href = entry.href;
-      title.textContent = entry.label;
-      category.textContent = entry.category;
-      link.append(title, category);
-      li.append(link);
-      results.append(li);
-    });
-    status.textContent = !q ? 'Popular pages' : !matches.length ? 'No matches. Try another service, industry, or technology.' : `${matches.length > visible.length ? `${visible.length} of ` : ''}${matches.length} ${matches.length === 1 ? 'match' : 'matches'}`;
-  };
-  query?.addEventListener('input', search);
-  search();
 }

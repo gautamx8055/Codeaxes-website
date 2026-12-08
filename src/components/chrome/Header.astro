@@ -2,14 +2,13 @@
 import BrandHeader from './BrandHeader.astro';
 import Logo from './Logo.astro';
 import KuroaxeMark from '../../kuroaxe/components/Mark.astro';
-import { serviceGroups, getServicesByGroup, services } from '../../data/services';
+import { serviceGroups, getServicesByGroup } from '../../data/services';
 import { industries } from '../../data/industries';
 import { engineeringPractices, technologyCatalogue } from '../../data/catalogue';
 import { primaryNav } from '../../data/navigation';
-import { findTechnology } from '../../data/technologies';
 import { site } from '../../data/site';
 import { withBase } from '../../lib/seo';
-import type { HeaderNavItem, HeaderSearchEntry } from './header-types';
+import type { HeaderNavItem } from './header-types';
 
 const technologyLinks = technologyCatalogue.map((category) => ({ label: category.name, href: withBase(`/about/technologies#${category.id}`) }));
 const nav: HeaderNavItem[] = [
@@ -38,20 +37,10 @@ const nav: HeaderNavItem[] = [
   },
   { id: 'careers', label: 'Careers', href: withBase('/careers') },
 ];
-const searchEntries: HeaderSearchEntry[] = [
-  ...nav.map((item) => ({ label: item.label, href: item.href, category: 'Explore Codeaxes' })),
-  { label: 'Contact Codeaxes', href: withBase('/contact'), category: 'Start a conversation' },
-  ...services.map((service) => ({ label: service.name, href: withBase(`/services/${service.slug}`), category: 'Services', keywords: service.stack.join(' ') })),
-  ...industries.map((industry) => ({ label: industry.name, href: withBase(`/about/industries#${industry.slug}`), category: 'Industries', keywords: industry.solutions.join(' ') })),
-  ...technologyCatalogue.flatMap((category) => category.sections.flatMap((section) => section.items.map((label) => {
-    const tech = findTechnology(label);
-    return { label, href: withBase(tech ? `/about/technologies/${tech.slug}` : `/about/technologies#${category.id}`), category: category.name };
-  }))),
-  ...nav.flatMap((item) => item.groups?.flatMap((group) => group.links.map((link) => ({ ...link, category: group.label }))) ?? []),
-];
+
 ---
 
-<BrandHeader brand="codeaxes" name="Codeaxes" nav={nav} contactHref={withBase('/contact')} partner={{ name: 'Kuroaxe', href: site.kuroaxe.url }} searchEntries={searchEntries} searchPlaceholder="Search services, industries, technologies…">
+<BrandHeader brand="codeaxes" nav={nav} contactHref={withBase('/contact')} partner={{ name: 'Kuroaxe', href: site.kuroaxe.url }}>
   <Logo slot="logo" />
   <KuroaxeMark slot="partner-mark" />
 </BrandHeader>
