@@ -68,10 +68,6 @@ export function initConsultationDialog(dialog: HTMLDialogElement) {
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     if (!status) return;
-    if (!form.dataset.endpoint) {
-      status.textContent = `Online requests are coming soon. Please email ${site.email} to book.`;
-      return;
-    }
     if (!form.reportValidity()) return;
     try {
       const { submitFormspree } = await import('../../lib/formspree');
@@ -82,6 +78,11 @@ export function initConsultationDialog(dialog: HTMLDialogElement) {
       });
     } catch {
       status.textContent = `Could not connect. Your details are still here. Please try again or email ${site.email}.`;
+    } finally {
+      // Disabling the focused submit button can leave focus on the page body.
+      if (dialog.open && document.hasFocus() && document.activeElement === document.body) {
+        form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus({ preventScroll: true });
+      }
     }
   });
 }

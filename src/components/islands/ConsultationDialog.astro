@@ -1,9 +1,6 @@
 ---
 import { serviceGroups } from '../../data/services';
-import { site } from '../../data/site';
-import { CONSULTATION_FORMSPREE_ENDPOINT } from '../../data/consultation';
-
-const endpoint = CONSULTATION_FORMSPREE_ENDPOINT.trim();
+import { FORMSPREE_ENDPOINT } from '../../lib/formspree';
 ---
 
 <dialog id="consultation-dialog" class="consultation-dialog" aria-labelledby="consultation-title" aria-describedby="consultation-description">
@@ -17,17 +14,11 @@ const endpoint = CONSULTATION_FORMSPREE_ENDPOINT.trim();
   </header>
 
   <div class="consultation-body">
-    <form data-consultation-form data-endpoint={endpoint} action={endpoint || undefined} method={endpoint ? 'POST' : 'dialog'}>
+    <form data-consultation-form action={FORMSPREE_ENDPOINT} method="POST">
       <input type="hidden" name="brand" value="Codeaxes" />
       <input type="hidden" name="form_type" value="Consultation request" />
       <input type="hidden" name="subject" value="Codeaxes consultation request" />
       <input type="hidden" name="source" value="Homepage hero" />
-
-      {!endpoint && (
-        <p class="consultation-availability" id="consultation-availability">
-          Online requests are coming soon. For now, <a href={`mailto:${site.email}`}>email us to book a consultation</a>.
-        </p>
-      )}
 
       <div class="consultation-fields">
         <div class="consultation-field">
@@ -67,7 +58,7 @@ const endpoint = CONSULTATION_FORMSPREE_ENDPOINT.trim();
 
       <input class="consultation-honeypot" tabindex="-1" autocomplete="off" name="_gotcha" aria-hidden="true" />
 
-      <button type="submit" class="btn-sheen consultation-submit" disabled={!endpoint} aria-describedby={!endpoint ? 'consultation-availability' : undefined}>
+      <button type="submit" class="btn-sheen consultation-submit">
         Request consultation
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
       </button>
@@ -190,19 +181,6 @@ const endpoint = CONSULTATION_FORMSPREE_ENDPOINT.trim();
   .consultation-field input::placeholder,
   .consultation-field textarea::placeholder { color: var(--mist); opacity: 0.8; }
   .consultation-honeypot { display: none; }
-
-  .consultation-availability {
-    margin: 0;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--void);
-    padding: 0.8rem 1rem;
-    color: var(--mist);
-    font-size: 0.8rem;
-    line-height: 1.6;
-  }
-
-  .consultation-availability a { color: var(--axis); text-decoration: underline; text-underline-offset: 3px; }
 
   .consultation-submit {
     display: inline-flex;
