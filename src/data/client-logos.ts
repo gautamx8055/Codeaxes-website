@@ -1,4 +1,4 @@
-import dlfLogo from '../assets/logos/DLF.webp?url&no-inline';
+import dlfLogo from '../assets/logos/DLF.svg?url&no-inline';
 import disneyLogo from '../assets/logos/Disnep.webp?url&no-inline';
 import miniLogo from '../assets/logos/MINI.webp?url&no-inline';
 import primeVideosLogo from '../assets/logos/PrimeVideos.webp?url&no-inline';
