@@ -26,14 +26,21 @@ import { organizationGraph } from "../../kuroaxe/lib/schema";
 
       <dl class="mt-8 space-y-6 text-sm">
         <div>
-          <dt class="kicker">Studio</dt>
+          <dt class="kicker">Contact</dt>
           <dd class="mt-2">
             <a class="link-gilt scribble-slash" href={`mailto:${site.email}`}>{site.email}</a>
           </dd>
           <dd class="mt-1">
             <a class="text-ivory/80 hover:text-yellow" href={site.phoneHref}>{site.phone}</a>
           </dd>
-          <dd class="mt-3 text-bone">{site.studios}</dd>
+          <dd class="mt-3 text-bone">
+            <address class="not-italic">
+              {site.address.line1}<br />
+              {site.address.city}, {site.address.region} {site.address.postal}<br />
+              {site.address.country}
+            </address>
+          </dd>
+          <dd class="mt-2 text-bone">{site.hours}</dd>
         </div>
       </dl>
 

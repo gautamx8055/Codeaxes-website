@@ -14,7 +14,12 @@ import { kx } from "../lib/paths";
           <span class="font-display text-[1.25rem] font-extrabold tracking-tight text-ivory">Kuroaxe</span>
         </a>
         <p class="mt-8 max-w-sm font-display text-3xl font-extrabold leading-tight text-ivory">{site.tagline}</p>
-        <p class="mt-6 text-sm text-bone">{site.studios}</p>
+        <address class="mt-6 text-sm not-italic text-bone">
+          {site.address.line1}<br />
+          {site.address.city}, {site.address.region} {site.address.postal}<br />
+          {site.address.country}
+        </address>
+        <p class="mt-2 text-sm text-bone">{site.hours}</p>
       </div>
 
       <div class="grid gap-10 sm:grid-cols-3 lg:col-span-7">
@@ -61,7 +66,7 @@ import { kx } from "../lib/paths";
           <p class="kicker">Atelier</p>
           <ul class="mt-5 space-y-3 text-sm text-ivory/85">
             <li>
-              <a class="transition-colors hover:text-turquoise" href={`mailto:${site.email}`}>{site.email}</a>
+              <a class="break-words transition-colors hover:text-turquoise" href={`mailto:${site.email}`}>{site.email}</a>
             </li>
             <li>
               <a class="transition-colors hover:text-yellow" href={site.phoneHref}>{site.phone}</a>

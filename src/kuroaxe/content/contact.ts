@@ -1,3 +1,5 @@
+import { site } from "./site";
+
 export const contact = {
   kicker: "Enquiry",
   headline: "Let’s create the next thing people talk about.",
@@ -23,7 +25,7 @@ export const contact = {
     "We use your details to respond to this enquiry. We do not sell them, and we do not add you to a newsletter unless you ask.",
   meeting: {
     label: "Request a strategy session",
-    href: "mailto:studio@kuroaxe.com?subject=Strategy%20session",
+    href: `mailto:${site.email}?subject=Strategy%20session`,
   },
   budgets: [
     { value: "discuss", label: "Let us discuss" },

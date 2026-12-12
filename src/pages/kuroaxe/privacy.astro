@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../kuroaxe/layouts/BaseLayout.astro";
+import { site } from "../../kuroaxe/content/site";
 ---
 
 <BaseLayout
@@ -25,7 +26,7 @@ import BaseLayout from "../../kuroaxe/layouts/BaseLayout.astro";
       </p>
       <p>
         Placeholder policy for launch. Replace with counsel-reviewed terms before collecting live client data.
-        Questions: <a class="link-gilt scribble-wave" href="mailto:studio@kuroaxe.com">studio@kuroaxe.com</a>.
+        Questions: <a class="link-gilt scribble-wave" href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
     </div>
   </article>

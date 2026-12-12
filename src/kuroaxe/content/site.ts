@@ -1,4 +1,5 @@
 import { ORIGIN, codeaxesPath, kx } from "../lib/paths";
+import { site as codeaxesSite } from "../../data/site";
 
 export const site = {
   name: "Kuroaxe",
@@ -6,10 +7,11 @@ export const site = {
   tagline: "Make your brand impossible to ignore.",
   url: ORIGIN,
   locale: "en",
-  email: "studio@kuroaxe.com",
-  phone: "+1 (212) 555-0148",
-  phoneHref: "tel:+12125550148",
-  studios: "New York · London · Atelier by appointment",
+  email: codeaxesSite.email,
+  phone: codeaxesSite.phone,
+  phoneHref: `tel:${codeaxesSite.phone.replace(/[^\d+]/g, "")}`,
+  address: codeaxesSite.address,
+  hours: codeaxesSite.hours,
   codeaxes: {
     name: "Codeaxes",
     url: codeaxesPath("/"),

@@ -120,6 +120,7 @@ import { FORMSPREE_ENDPOINT } from "../../lib/formspree";
 
 <script>
   import { submitFormspree } from "../../lib/formspree";
+  import { site } from "../content/site";
 
   const form = document.getElementById("enquiry");
   const status = document.getElementById("form-status");
@@ -189,7 +190,7 @@ import { FORMSPREE_ENDPOINT } from "../../lib/formspree";
       await submitFormspree(form, data, {
         status,
         successMessage: "Thank you. Your enquiry has been received. A partner will reply within two business days.",
-        fallbackEmail: form.dataset.enquiryTo ?? "studio@kuroaxe.com",
+        fallbackEmail: form.dataset.enquiryTo ?? site.email,
         onFieldErrors: (errors) => {
           for (const [key] of checks) setError(key, errors[key] ?? "");
         },
