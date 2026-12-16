@@ -49,7 +49,7 @@ You do not need to hunt through page templates for copy. Change these modules:
 | `src/data/site.ts` | Brand, contact, social, Kuroaxe URL |
 | `src/data/navigation.ts` | Footer navigation |
 | `src/components/chrome/Header.astro` | Codeaxes navigation and distinct practice destinations |
-| `src/kuroaxe/components/Header.astro` | Kuroaxe header categories and search index |
+| `src/kuroaxe/components/Header.astro` | Kuroaxe navigation groups and partner link |
 | `src/data/client-catalogue.json` | Client's six service groups, 31 services, 23 industry profiles, ten practices, and 24 technology categories |
 | `src/data/service-content.ts` | Descriptions, capabilities, and stacks for all service landing pages |
 | `src/data/services.ts` | Service groups and shared catalogue helpers |

@@ -65,3 +65,11 @@ Agentic-browsing scores were 100 in the template runs. TBT was 0–10ms; TBT is 
 3. Select the CRM, configure authenticated delivery/notifications/status mapping, and supply analytics/Search Console identifiers. The integration points exist; no CRM destination or account identifier was guessed.
 4. Verify office/Google Business Profile, preferred-domain settings in Vercel/Cloudflare, hosting measurement settings, legal/retention details, and Google structured-data interpretation.
 5. Regional content, business profiles, outreach/social sharing, search visibility monitoring, monthly reporting and quarterly refreshes need approved business information and the relevant accounts. They have not been performed by this code release.
+
+## Production release verification
+
+Implementation commit **be0e66f** was pushed to `main`; Vercel and GitHub Pages report successful deployment. The new footer, Gmail contact details, and industry route are visible at [codeaxes.com](https://www.codeaxes.com/).
+
+Live homepage Lighthouse results: **94 desktop / 99 mobile performance**, with **100 accessibility, best practices, SEO and agentic browsing** on both runs. Desktop LCP was 1.2s and CLS 0.009; mobile LCP was 1.6s and CLS 0; both had 0ms TBT. The preceding production desktop baseline was 93; a one-point difference is not evidence of a durable performance gain.
+
+Phone and desktop production checks confirmed the consultation popup and new industry canonical. The guarded chat request returned 200 using the local grounded answer, invalid enquiry data returned 400 without saving a record, and an unknown route returned 404. The HTTPS apex redirects once with 308 to the preferred www host. The live response includes the new security headers. No real enquiry notification or CRM delivery was sent or verified.

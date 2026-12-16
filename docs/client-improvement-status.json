@@ -88,5 +88,7 @@
     "Formspree landing_page identifies the page containing the submitted form; full acquisition/session attribution depends on consented analytics."
   ],
   "verificationEvidence": "evidence/client-review-2026-12-16/verification-summary.json",
-  "releaseReadiness": "Code implementation verified; client proof, real inbox delivery, CRM, analytics ownership, and account work remain required for final client approval."
+  "releaseReadiness": "Code implementation verified; client proof, real inbox delivery, CRM, analytics ownership, and account work remain required for final client approval.",
+  "implementationCommit": "be0e66f",
+  "productionDeployment": "Verified live; Vercel and GitHub Pages report success"
 }

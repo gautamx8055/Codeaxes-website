@@ -449,5 +449,70 @@
         "cumulative-layout-shift": 0
       }
     }
-  ]
+  ],
+  "production": {
+    "implementationCommit": "be0e66f",
+    "vercelStatus": "success",
+    "githubPagesStatus": "success",
+    "liveUrl": "https://www.codeaxes.com/",
+    "apexRedirect": {
+      "status": 308,
+      "location": "https://www.codeaxes.com/"
+    },
+    "smoke": [
+      {
+        "width": 390,
+        "homepage": true,
+        "popup": true,
+        "industry": true
+      },
+      {
+        "width": 1440,
+        "homepage": true,
+        "popup": true,
+        "industry": true
+      },
+      {
+        "chatApiStatus": 200,
+        "mode": "local"
+      },
+      {
+        "invalidEnquiryStatus": 400,
+        "recordsSaved": false
+      },
+      {
+        "unknownRouteStatus": 404
+      }
+    ],
+    "lighthouse": {
+      "desktop": {
+        "scores": {
+          "performance": 94,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "largest-contentful-paint": 1194.275,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.009323050163769385
+        }
+      },
+      "mobile": {
+        "scores": {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 100
+        },
+        "metrics": {
+          "largest-contentful-paint": 1569.212,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0
+        }
+      }
+    }
+  }
 }
