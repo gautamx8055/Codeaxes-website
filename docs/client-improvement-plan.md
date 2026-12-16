@@ -30,3 +30,7 @@ After account activation, compare Search Console indexed pages, impressions, cli
 ## Dependency maintenance
 
 Compatible Astro/adapter updates plus targeted patched transitive overrides remove the audited vulnerabilities without downgrading adapters. Overrides for `css-what`, `path-to-regexp`, `tar`, `glob`, and `minimatch` must be rechecked when upstream dependency ranges catch up. Validate Node, Vercel, Netlify and base-path builds after changes.
+
+## Client-logo clarification — 16 December 2026
+
+The owner identified the ten supplied non-affiliation marks as clients and requested their restoration. The confirmed names are now recorded in `src/data/publication-approvals.json`. The homepage gallery appears directly above Technologies, and the Our Clients page is indexable and included in the sitemap. Affiliation/platform logos remain separate. The original files remain in `public`; the galleries use their existing optimized assets and the corrected DLF SVG. Other evidence-dependent sections remain unchanged.

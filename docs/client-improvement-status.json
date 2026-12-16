@@ -64,7 +64,7 @@
     }
   ],
   "publicationDependencies": [
-    "Written client/logo and testimonial approvals",
+    "Approved testimonial wording and contributor identities",
     "Confirmed leadership identities, company timeline and awards",
     "Approved case-study screenshots, results and quotes",
     "Confirmation of certifications actually held",
@@ -85,10 +85,11 @@
     "The footer reference supplies structure, not permission to use the reference company's clients or business units",
     "Kuroaxe fictional biographies, endorsements, and numerical campaign results were removed; its original lookbook is explicitly presented as concept studies.",
     "OAI-SearchBot and PerplexityBot are explicitly allowed on public content. GPTBot and ClaudeBot inherit the public wildcard policy, with the same private/API exclusions.",
-    "Formspree landing_page identifies the page containing the submitted form; full acquisition/session attribution depends on consented analytics."
+    "Formspree landing_page identifies the page containing the submitted form; full acquisition/session attribution depends on consented analytics.",
+    "Owner confirmed the ten supplied non-affiliation logos as clients on 16 December 2026. Their gallery is restored on the homepage above Technologies, on Our Clients, and in the existing About portfolio section. The Clients sitemap entry follows publication status."
   ],
   "verificationEvidence": "evidence/client-review-2026-12-16/verification-summary.json",
-  "releaseReadiness": "Code implementation verified; client proof, real inbox delivery, CRM, analytics ownership, and account work remain required for final client approval.",
+  "releaseReadiness": "Code implementation verified; remaining company/testimonial/case-study proof, real inbox delivery, CRM, analytics ownership, and account work remain required for final client approval.",
   "implementationCommit": "be0e66f",
   "productionDeployment": "Verified live; Vercel and GitHub Pages report success"
 }

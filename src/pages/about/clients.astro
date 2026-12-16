@@ -8,8 +8,8 @@ import AffiliationStrip from '../../components/ui/AffiliationStrip.astro';
 import { clientLogos } from '../../data/client-logos';
 import { affiliations } from '../../data/affiliations';
 ---
-<BaseLayout title="Client engagements and project fit" description="Explore how Codeaxes scopes engineering engagements, connects technical disciplines, and discusses project requirements with client teams." path="/about/clients" index={clientLogos.length > 0}>
-  <PageHero eyebrow="Working together" title="Find the right fit for the work." body="Start with the business problem, the people who will use the system, and the team that will operate it. We’ll work through the engineering requirements with you." layout="rail" />
+<BaseLayout title="Our clients and brand engagements" description="Meet Codeaxes clients across media, commerce, real estate, mobility, and consumer technology. Explore client brands and engineering project profiles." path="/about/clients" index={clientLogos.length > 0}>
+  <PageHero eyebrow="Our clients" title="Different businesses. Connected by ambition." body="Meet the client brands behind work spanning media, commerce, real estate, mobility, and consumer technology." layout="rail" />
   {clientLogos.length > 0 && <ClientLogoStrip clients={clientLogos} index="01" />}
   <Section title="A clear basis for an engagement." tone="muted"><div class="grid gap-8 md:grid-cols-3">{[
     ['The operating context', 'Map the users, existing systems, integration constraints, data owners, and operational risks.'],

@@ -73,3 +73,9 @@ Implementation commit **be0e66f** was pushed to `main`; Vercel and GitHub Pages 
 Live homepage Lighthouse results: **94 desktop / 99 mobile performance**, with **100 accessibility, best practices, SEO and agentic browsing** on both runs. Desktop LCP was 1.2s and CLS 0.009; mobile LCP was 1.6s and CLS 0; both had 0ms TBT. The preceding production desktop baseline was 93; a one-point difference is not evidence of a durable performance gain.
 
 Phone and desktop production checks confirmed the consultation popup and new industry canonical. The guarded chat request returned 200 using the local grounded answer, invalid enquiry data returned 400 without saving a record, and an unknown route returned 404. The HTTPS apex redirects once with 308 to the preferred www host. The live response includes the new security headers. No real enquiry notification or CRM delivery was sent or verified.
+
+## Client-logo restoration following owner clarification
+
+The owner confirmed the ten supplied non-affiliation marks as clients and asked for their restoration. DLF, Disney, MINI, Prime Video, Skullcandy, Spotify, Swiggy, Tata Motors, WD and Zepto now appear directly above Technologies on the homepage and on the Our Clients page; the existing About portfolio gallery also uses the confirmed registry. The original public files are retained, with optimized gallery assets and the corrected DLF mark. Six affiliation/platform logos remain separate.
+
+The Clients page is indexable again, bringing the current sitemap to 142 URLs. Build, type, catalogue/link checks and phone/desktop image-loading and placement checks passed. The earlier audit figures above describe the preceding release. Company identities, testimonials, case metrics and account activation remain separate outstanding items.

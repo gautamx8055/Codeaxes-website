@@ -6,6 +6,7 @@ import netlify from '@astrojs/netlify';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import serviceRedirects from './src/data/service-redirects.json' with { type: 'json' };
+import publicationApprovals from './src/data/publication-approvals.json' with { type: 'json' };
 
 // Production serves Codeaxes at the domain root and Kuroaxe at /kuroaxe:
 //   https://www.codeaxes.com/          -> Codeaxes
@@ -17,10 +18,10 @@ const basePrefix = basePath === '/' ? '' : basePath.replace(/\/$/, '');
 const sitemapExcludedPaths = new Set([
   `${basePrefix}/404`,
   `${basePrefix}/about/testimonials`,
-  `${basePrefix}/about/clients`,
   `${basePrefix}/careers/role`,
   `${basePrefix}/kuroaxe/404`,
 ]);
+if (publicationApprovals.approvedClientNames.length === 0) sitemapExcludedPaths.add(`${basePrefix}/about/clients`);
 const isVercel = process.env.VERCEL === '1';
 const isNetlify = !isVercel && process.env.NETLIFY === 'true';
 

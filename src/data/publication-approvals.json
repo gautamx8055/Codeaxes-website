@@ -1,9 +1,25 @@
 {
-  "approvedClientNames": [],
+  "approvedClientNames": [
+    "DLF",
+    "Disney",
+    "MINI",
+    "Prime Video",
+    "Skullcandy",
+    "Spotify",
+    "Swiggy",
+    "Tata Motors",
+    "WD",
+    "Zepto"
+  ],
   "approvedTestimonialIds": [],
   "approvedCaseMetricSlugs": [],
   "approvedVendorPartnerships": [],
   "leadership": [],
   "companyMilestones": [],
-  "awards": []
+  "awards": [],
+  "clientLogoPublication": {
+    "confirmedBy": "Website owner",
+    "confirmedOn": "2026-12-16",
+    "source": "Owner identified the supplied non-affiliation logos as clients and requested restoration above Technologies and on the Clients page."
+  }
 }

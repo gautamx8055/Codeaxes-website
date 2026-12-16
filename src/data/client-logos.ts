@@ -23,5 +23,5 @@ const suppliedClientLogos = [
   { name: 'Zepto', logo: zeptoLogo },
 ];
 
-// Add a name only after relationship and logo-publication approval is recorded.
+// Publish the client names confirmed by the website owner; affiliation logos are separate.
 export const clientLogos = suppliedClientLogos.filter(client => (approvals.approvedClientNames as string[]).includes(client.name));
