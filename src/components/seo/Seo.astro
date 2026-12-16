@@ -1,6 +1,7 @@
 ---
 import { site, organizationJsonLd } from '../../data/site';
-import { absoluteUrl, titleTemplate } from '../../lib/seo';
+import { absoluteUrl, titleTemplate, breadcrumbsFor, safeJson } from '../../lib/seo';
+import brandLogo from '../../assets/brand/codeaxes-96.webp?url&no-inline';
 
 type Props = {
   title: string;
@@ -8,18 +9,28 @@ type Props = {
   path: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  index?: boolean;
 };
 
-const { title, description, path, type = 'website', jsonLd } = Astro.props;
+const { title, description, path, type = 'website', jsonLd, index = true } = Astro.props;
 const canonical = absoluteUrl(path);
 const pageTitle = titleTemplate(title);
 const graph = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const organization = { ...organizationJsonLd, '@id': `${absoluteUrl('/')}#organization`, logo: new URL(brandLogo, new URL(site.url).origin).href };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${absoluteUrl('/')}#website`, url: absoluteUrl('/'), name: site.name, publisher: { '@id': organization['@id'] }, inLanguage: 'en' };
+const page = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: pageTitle, description, inLanguage: 'en', isPartOf: { '@id': website['@id'] }, about: { '@id': organization['@id'] } };
+const breadcrumbs = path !== '/' && path !== '/404' ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumbsFor(path, title).map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.label, item: absoluteUrl(item.href) })) } : null;
+const structuredData = [organization, website, page, ...(breadcrumbs ? [breadcrumbs] : []), ...graph];
 ---
 
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
+{import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
+{import.meta.env.PUBLIC_BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_SITE_VERIFICATION} />}
+{!index && <meta name="robots" content="noindex, follow" />}
 <link rel="canonical" href={canonical} />
 <meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={type} />
@@ -28,9 +39,8 @@ const graph = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
-<script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
 {
-  graph.map((node) => (
-    <script type="application/ld+json" set:html={JSON.stringify(node)} />
+  structuredData.map((node) => (
+    <script type="application/ld+json" set:html={safeJson(node)} />
   ))
 }

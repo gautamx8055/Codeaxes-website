@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import { services } from '../data/services';
+import { industries } from '../data/industries';
+import { caseStudies } from '../data/case-studies';
+import { technologies } from '../data/technologies';
+import { insights } from '../data/insights';
+import { withBase } from '../lib/seo';
+const groups = [
+  { title: 'Company and resources', links: [['About', '/about'], ['Contact', '/contact'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Technology ecosystem', '/about/technologies'], ['Kuroaxe marketing services', '/kuroaxe']] },
+  { title: 'Engineering services', links: services.map(item => [item.name, `/services/${item.slug}`]) },
+  { title: 'Industry applications', links: industries.map(item => [item.name, `/about/industries/${item.slug}`]) },
+  { title: 'Project profiles', links: caseStudies.map(item => [item.title, `/about/case-studies/${item.slug}`]) },
+  { title: 'Technology guides', links: technologies.map(item => [item.name, `/about/technologies/${item.slug}`]) },
+  { title: 'Engineering insights', links: insights.map(item => [item.title, `/insights/${item.slug}`]) },
+];
+---
+<BaseLayout title="Website sitemap and page directory" description="Find Codeaxes engineering services, industry applications, project profiles, technology guides, insights, and company information." path="/sitemap">
+  <PageHero eyebrow="Page directory" title="Find your next starting point." body="Browse the website by service, industry, project context, and technical topic." layout="rail" />
+  {groups.map(group => <Section title={group.title}><ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">{group.links.map(([label, href]) => <li><a class="inline-flex min-h-11 items-center py-2 text-axis underline underline-offset-4" href={withBase(href)}>{label}</a></li>)}</ul></Section>)}
+</BaseLayout>

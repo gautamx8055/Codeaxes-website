@@ -5,10 +5,12 @@ import PageHero from '../../../components/ui/PageHero.astro';
 import Section from '../../../components/ui/Section.astro';
 import CtaBand from '../../../components/ui/CtaBand.astro';
 import Button from '../../../components/ui/Button.astro';
-import CaseStudyArtwork from '../../../components/ui/CaseStudyArtwork.astro';
+import CaseStudySystemMap from '../../../components/ui/CaseStudySystemMap.astro';
 import { caseStudies, getCaseStudy, getCaseStudiesBySlug } from '../../../data/case-studies';
 import { site } from '../../../data/site';
-import { withBase } from '../../../lib/seo';
+import { withBase, absoluteUrl } from '../../../lib/seo';
+import { getService } from '../../../data/services';
+import { industryCaseStudies } from '../../../data/industries';
 
 export function getStaticPaths() {
   return caseStudies.map((study) => ({ params: { slug: study.slug } }));
@@ -17,6 +19,8 @@ export function getStaticPaths() {
 const study = getCaseStudy(Astro.params.slug ?? '');
 if (!study) throw new Error('Unknown case study');
 const related = getCaseStudiesBySlug(study.related);
+const industrySlug = Object.entries(industryCaseStudies).find(([, slugs]) => slugs.includes(study.slug))?.[0];
+const enquiryHref = `/contact?project=${encodeURIComponent(study.title)}&service=${study.services[0]}${industrySlug ? `&industry=${industrySlug}` : ''}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -25,16 +29,27 @@ const jsonLd = {
   description: study.summary,
   author: { '@type': 'Organization', name: site.name },
   about: study.industry,
+  url: absoluteUrl(`/about/case-studies/${study.slug}`),
+  mainEntityOfPage: absoluteUrl(`/about/case-studies/${study.slug}`),
+  publisher: { '@id': `${absoluteUrl('/')}#organization` },
 };
 ---
 
 <BaseLayout title={study.title} description={study.summary} path={`/about/case-studies/${study.slug}`} type="article" jsonLd={jsonLd}>
   <PageHero eyebrow={study.industry} title={study.title} body={study.summary}>
-    <CaseStudyArtwork study={study} />
-    <Button slot="actions" href="/contact">Start a similar project</Button>
+    <CaseStudySystemMap study={study} />
+    <Button slot="actions" href={enquiryHref}>Discuss a similar project</Button>
   </PageHero>
 
-  <Section index="01" tone="muted" eyebrow="Context" title="The situation behind the work.">
+  <Section eyebrow="Project overview" title="The scope at a glance.">
+    <dl class="grid gap-6 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div><dt class="text-sm text-mist">Project</dt><dd class="mt-2 text-paper">{study.title}</dd></div>
+      <div><dt class="text-sm text-mist">Industry context</dt><dd class="mt-2 text-paper">{study.industry}</dd></div>
+      <div><dt class="text-sm text-mist">Engineering services</dt><dd class="mt-2 text-paper">{study.services.map(slug => getService(slug)?.name).join(', ')}</dd></div>
+    </dl>
+    {study.scale && <p class="mt-6 border-l-2 border-axis pl-4 text-lg text-paper">{study.scale}</p>}
+  </Section>
+  <Section index="01" tone="muted" eyebrow="Project challenge" title="The operational problem behind the build.">
     <p class="max-w-3xl text-lg leading-relaxed text-mist">{study.context}</p>
   </Section>
   <Section index="02" tone="ink" eyebrow="The contribution" title="What Codeaxes delivered.">
@@ -54,7 +69,15 @@ const jsonLd = {
     <ul class="flex flex-wrap gap-2">
       {study.stack.map((item) => <li class="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-1 text-sm text-mist"><TechnologyLogo name={item} /><span>{item}</span></li>)}
     </ul>
-    {study.scale && <p class="mt-8 border-l-2 border-axis pl-4 text-lg font-semibold text-paper">{study.scale}</p>}
+  </Section>
+  <Section eyebrow="Planning a comparable project" title="A delivery approach to discuss.">
+    <p class="mb-8 max-w-3xl text-mist">A similar project would need a plan for the operating context, the system boundaries, implementation, and handover. The exact milestones and acceptance criteria are agreed during discovery.</p>
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{[
+      ['Discover', 'Map users, records, operational exceptions, and the systems involved in the workflow.'],
+      ['Design', 'Define roles, data ownership, integration contracts, and review the highest-risk assumptions.'],
+      ['Engineer and verify', 'Build reviewable increments and test business rules, failure paths, security, and integration behaviour.'],
+      ['Prepare for operation', 'Agree rollout checks, monitoring, documentation, support responsibilities, and the next improvement cycle.'],
+    ].map(([title, body], index) => <li class="border-t border-line pt-5"><p class="mb-3 text-sm text-axis">{String(index + 1).padStart(2, '0')}</p><h3 class="font-display text-xl text-paper">{title}</h3><p class="mt-3 text-sm leading-relaxed text-mist">{body}</p></li>)}</ol>
   </Section>
   {
     related.length > 0 && (
@@ -72,5 +95,5 @@ const jsonLd = {
       </Section>
     )
   }
-  <CtaBand title="If this resembles your constraint, start a project." primary={site.cta.primary} secondary={{ label: 'All studies', href: '/about/case-studies' }} />
+  <CtaBand title="Build the next step around your operating reality." primary={{ label: 'Discuss a similar project', href: enquiryHref }} secondary={{ label: 'All project profiles', href: '/about/case-studies' }} />
 </BaseLayout>

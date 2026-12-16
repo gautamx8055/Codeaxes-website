@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 import KuroaxeMark from '../../kuroaxe/components/Mark.astro';
 import { serviceGroups, getServicesByGroup } from '../../data/services';
 import { industries } from '../../data/industries';
-import { engineeringPractices, technologyCatalogue } from '../../data/catalogue';
+import { engineeringPracticeLinks, technologyCatalogue } from '../../data/catalogue';
 import { primaryNav } from '../../data/navigation';
 import { site } from '../../data/site';
 import { withBase } from '../../lib/seo';
@@ -23,8 +23,8 @@ const nav: HeaderNavItem[] = [
   {
     id: 'industries', label: 'Industries', href: withBase('/about/industries'),
     groups: [
-      { id: 'industries', label: 'Industries', description: 'Enterprise engineering shaped around your operating environment.', href: withBase('/about/industries'), links: industries.map((industry) => ({ label: industry.name, href: withBase(`/about/industries#${industry.slug}`) })) },
-      { id: 'practices', label: 'Engineering practices', description: 'Connected expertise that supports delivery across industries.', href: withBase('/about/industries#cross-industry-practices'), links: engineeringPractices.map((label) => ({ label, href: withBase('/about/industries#cross-industry-practices') })) },
+      { id: 'industries', label: 'Industries', description: 'Enterprise engineering shaped around your operating environment.', href: withBase('/about/industries'), links: industries.map((industry) => ({ label: industry.name, href: withBase(`/about/industries/${industry.slug}`) })) },
+      { id: 'practices', label: 'Engineering practices', description: 'Connected expertise that supports delivery across industries.', href: withBase('/about/industries#cross-industry-practices'), links: engineeringPracticeLinks.map(link => ({ ...link, href: withBase(link.href) })) },
       { id: 'technology', label: 'Technology ecosystem', description: 'The languages, tools, and platforms behind our engineering work.', href: withBase('/about/technologies'), links: technologyLinks },
     ],
   },

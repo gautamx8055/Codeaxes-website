@@ -1,0 +1,23 @@
+---
+import type { CaseStudy } from '../../types';
+type Props = { study: CaseStudy };
+const { study } = Astro.props;
+---
+<figure class="system-map" aria-label={`System overview for ${study.title}`}>
+  <p class="system-map-label">System overview</p>
+  <p class="system-map-title">{study.title}</p>
+  <ul>{study.technicalDetails.slice(0, 3).map(detail => <li><span aria-hidden="true"></span><strong>{detail.title}</strong></li>)}</ul>
+  <p class="system-map-stack">{study.stack.slice(0, 4).join(' / ')}</p>
+  <figcaption>Diagram of the documented project scope.</figcaption>
+</figure>
+<style>
+  .system-map { margin: 0; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 1.1rem; background: var(--void); color: var(--paper); overflow: hidden; }
+  .system-map-label { margin: 0; color: var(--axis); font-size: 0.7rem; font-weight: 650; }
+  .system-map-title { max-width: 30ch; margin: 0.75rem 0 0; font-size: clamp(1.1rem, 2.1vw, 1.7rem); font-weight: 550; letter-spacing: -0.04em; line-height: 1.3; }
+  .system-map ul { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin: 1.7rem 0 1.2rem; border-top: 1px solid var(--axis); padding: 1rem 0 0; list-style: none; }
+  .system-map li { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--ink); padding: 0.8rem 0.6rem; }
+  .system-map li > span { position: absolute; top: -1rem; left: 50%; width: 1px; height: 1rem; background: var(--axis); }
+  .system-map li strong { display: block; font-size: 0.7rem; font-weight: 550; line-height: 1.5; overflow-wrap: anywhere; }
+  .system-map-stack { margin: 0; color: var(--mist); font-size: 0.75rem; line-height: 1.7; }
+  .system-map figcaption { margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); color: var(--mist); font-size: 0.7rem; line-height: 1.6; }
+</style>

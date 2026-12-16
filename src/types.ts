@@ -63,6 +63,12 @@ export type Industry = {
   name: string;
   summary: string;
   solutions: string[];
+  problem: string;
+  workflows: { title: string; body: string }[];
+  integrations: string[];
+  features: string[];
+  stack: string[];
+  services: ServiceSlug[];
 };
 
 export type TechCategory =

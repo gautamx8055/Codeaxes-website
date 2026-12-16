@@ -6,6 +6,7 @@ import Seo from "../components/Seo.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { kx } from "../lib/paths";
 import soraFont from "@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url";
+import PrivacyChoices from "../../components/islands/PrivacyChoices.astro";
 
 interface Props {
   title: string;
@@ -22,7 +23,7 @@ const {
   path,
   jsonLd,
   theme = "ink",
-  index = true,
+  index = path !== '/404',
 } = Astro.props;
 ---
 
@@ -50,6 +51,7 @@ const {
       <slot />
     </main>
     <Footer />
+    <PrivacyChoices />
     <script>
       // Static pages do not need to download the animation engine.
       if (document.querySelector("[data-lookbook], [data-parallax], [data-process-step], [data-process-fill], [data-page-progress], [data-ticker], [data-chapter], [data-count]")) {

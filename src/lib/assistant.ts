@@ -146,6 +146,14 @@ export function composeAssistantReply(
     };
   }
 
+  if (/certif|\bsoc\s*2\b|iso\s*27001|awards?|headcount|team size|years of experience|leadership/i.test(lower)) {
+    return { answer: 'The site describes engineering scope and design considerations. It does not establish certifications, awards, leadership credentials, headcount, or years of experience unless approved evidence is published. Ask the team for the specific evidence you need at /contact.', sources: [{ title: 'About Codeaxes', url: '/about' }, { title: 'Contact Codeaxes', url: '/contact' }] };
+  }
+  if (/testimon|your clients|customer references|client references|your partners|vendor partners|have you worked|Disney|Spotify|Swiggy|Tata Motors|Zepto|Skullcandy|Prime Video|\bDLF\b|\bMINI\b/i.test(lower)) {
+    const approved = docs.filter(doc => doc.category === 'client');
+    return { answer: approved.length ? `The published client showcase includes ${approved.map(doc => doc.title).join(', ')}. Reference availability and permission to share further details must be confirmed with the team at /contact.` : 'I do not have an approved client endorsement or vendor-partnership reference for that request in the published site. Technology names and project topics are not evidence of a certified partnership. Ask the team about reference availability at /contact.', sources: [{ title: 'Project references', url: '/about/testimonials' }, { title: 'Contact Codeaxes', url: '/contact' }] };
+  }
+
   if (/price|pricing|cost|rate|budget|how much|quote|retainer|hourly/i.test(lower)) {
     return {
       answer: `The site doesn't publish rates. Scope comes from a discovery conversation: constraint, team shape, and a timeline range, not a generic price list. Email ${site.email} or use /contact and the team will come back with an approach.`,
@@ -197,7 +205,10 @@ export function composeAssistantReply(
     };
   }
 
-  const askingIfWeBuild = /do you (build|do|offer|make|ship|handle)|can you (build|do|make)|have you (built|done)/i.test(
+  if (/have you (built|done|delivered|worked)|past (work|projects)|previous (clients|projects)/i.test(lower)) {
+    return { answer: 'The service catalogue describes potential project scope; it does not establish past delivery for a specific client. See the published project profiles, or ask the team for an approved reference relevant to your project.', sources: [{ title: 'Project profiles', url: '/about/case-studies' }] };
+  }
+  const askingIfWeBuild = /do you (build|do|offer|make|ship|handle)|can you (build|do|make)/i.test(
     lower,
   );
   const whichService = /which service|what service|right for|best (service|fit)|where (do|should) i start|need help with/i.test(
@@ -206,7 +217,7 @@ export function composeAssistantReply(
 
   if (askingIfWeBuild && mentioned) {
     return {
-      answer: `Yes. ${mentioned.summary}\n\nDetails and delivery model: /services/${mentioned.slug}. I can also surface a related case study if you tell me the industry.`,
+      answer: `${mentioned.groupId === 'advanced-engineering' ? 'This is a specialist scope requiring a feasibility, skills, equipment, and assurance review before any delivery commitment.' : 'Yes.'} ${mentioned.summary}\n\nDetails and delivery model: /services/${mentioned.slug}. I can also surface a related case study if you tell me the industry.`,
       sources: [{ title: mentioned.name, url: `/services/${mentioned.slug}` }],
     };
   }
@@ -250,7 +261,7 @@ export function composeAssistantReply(
     const pool = studies.length ? studies : searchKnowledge('case study saas healthcare fintech', docs, 3);
     const lines = pool.map((hit) => `${hit.doc.title}: ${firstSentence(hit.doc.body, 140)} ${hit.doc.url}`).join('\n');
     return {
-      answer: `Case studies are illustrative engagements used to show how delivery is structured.\n\n${lines}\n\nThe full index is /about/case-studies.`,
+    answer: `The published project profiles describe their documented scope. Quantitative results and endorsements are shared only when approved.\n\n${lines}\n\nThe full index is /about/case-studies.`,
       sources: pool.map((hit) => ({ title: hit.doc.title, url: hit.doc.url })),
     };
   }

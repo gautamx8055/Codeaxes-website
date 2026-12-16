@@ -15,6 +15,9 @@ const siteUrl = (process.env.SITE_URL || 'https://www.codeaxes.com').replace(/\/
 const basePath = process.env.BASE_PATH || '/';
 const basePrefix = basePath === '/' ? '' : basePath.replace(/\/$/, '');
 const sitemapExcludedPaths = new Set([
+  `${basePrefix}/404`,
+  `${basePrefix}/about/testimonials`,
+  `${basePrefix}/about/clients`,
   `${basePrefix}/careers/role`,
   `${basePrefix}/kuroaxe/404`,
 ]);
@@ -37,6 +40,7 @@ const staticPreviewRedirects = {
 export default defineConfig({
   site: siteUrl,
   base: basePath,
+  trailingSlash: 'never',
   output: 'static',
   // The first screen should not wait for separate component stylesheet requests.
   build: { inlineStylesheets: 'always' },

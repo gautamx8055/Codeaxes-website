@@ -5,10 +5,11 @@ import { withBase } from '../../lib/seo';
 ---
 
 <BaseLayout title="Open role" description="A role published from the hiring workspace." path="/careers/role">
-  <main class="mx-auto max-w-3xl px-4 py-16 sm:px-5 md:px-8" data-role-page data-email={site.email} data-base={withBase('/careers')}>
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-5 md:px-8" data-role-page data-email={site.email} data-base={withBase('/careers')}>
+    <h1 class="font-display mb-6 text-4xl text-paper" data-role-title>Open role</h1>
     <p class="text-mist" data-role-status>Loading this role…</p>
     <article class="hidden" data-role-body></article>
-  </main>
+  </div>
 </BaseLayout>
 
 <script>
@@ -45,9 +46,10 @@ import { withBase } from '../../lib/seo';
     if (!body) return;
     body.classList.remove('hidden');
     document.title = `${job.title} | ${job.brand === 'kuroaxe' ? 'Kuroaxe' : 'Codeaxes'}`;
+    const heading = root?.querySelector('[data-role-title]');
+    if (heading) heading.textContent = job.title;
     body.innerHTML = `
       <p class="text-sm uppercase tracking-[0.14em] text-axis">${escapeHtml(job.brand)} · ${escapeHtml(job.department)}</p>
-      <h1 class="font-display mt-4 text-4xl font-medium tracking-tight text-paper sm:text-5xl">${escapeHtml(job.title)}</h1>
       <p class="mt-4 text-lg text-mist">${escapeHtml(job.summary)}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn-sheen inline-flex min-h-11 items-center rounded-xl px-5 text-[15px] font-medium text-white" href="${escapeHtml(apply)}">Apply</a>

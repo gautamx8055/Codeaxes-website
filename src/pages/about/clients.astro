@@ -1,26 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import ClientLogoStrip from '../../components/ui/ClientLogoStrip.astro';
 import AffiliationStrip from '../../components/ui/AffiliationStrip.astro';
 import { clientLogos } from '../../data/client-logos';
 import { affiliations } from '../../data/affiliations';
-import { site } from '../../data/site';
 ---
-
-<BaseLayout
-  title="Our Clients"
-  description="A showcase of Codeaxes client engagements across SaaS, healthcare, fintech, commerce, logistics, and operations."
-  path="/about/clients"
->
-  <PageHero
-    eyebrow="Clients"
-    title="The brands behind the work."
-    body="Meet a selection of the brands we work with, and the technology partners and platforms behind our delivery."
-    layout="rail"
-  />
-  <ClientLogoStrip clients={clientLogos} index="01" />
+<BaseLayout title="Client engagements and project fit" description="Explore how Codeaxes scopes engineering engagements, connects technical disciplines, and discusses project requirements with client teams." path="/about/clients" index={clientLogos.length > 0}>
+  <PageHero eyebrow="Working together" title="Find the right fit for the work." body="Start with the business problem, the people who will use the system, and the team that will operate it. We’ll work through the engineering requirements with you." layout="rail" />
+  {clientLogos.length > 0 && <ClientLogoStrip clients={clientLogos} index="01" />}
+  <Section title="A clear basis for an engagement." tone="muted"><div class="grid gap-8 md:grid-cols-3">{[
+    ['The operating context', 'Map the users, existing systems, integration constraints, data owners, and operational risks.'],
+    ['The delivery scope', 'Agree the first useful release, acceptance criteria, responsibilities, and review process before implementation.'],
+    ['The evidence to review', 'Discuss relevant architecture, project context, and references that can be shared with the necessary permissions.'],
+  ].map(([title, body]) => <article><h3 class="font-display text-xl text-paper">{title}</h3><p class="mt-3 text-mist">{body}</p></article>)}</div></Section>
   <AffiliationStrip affiliations={affiliations} />
-  <CtaBand title="Become the next operating story." primary={site.cta.primary} />
+  <CtaBand title="Bring the requirement you want to explore." primary={{ label: 'Discuss your project', href: '/contact' }} secondary={{ label: 'Project profiles', href: '/about/case-studies' }} />
 </BaseLayout>

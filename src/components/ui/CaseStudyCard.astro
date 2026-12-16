@@ -1,6 +1,6 @@
 ---
 import type { CaseStudy } from '../../types';
-import CaseStudyArtwork from './CaseStudyArtwork.astro';
+import CaseStudySystemMap from './CaseStudySystemMap.astro';
 import { withBase } from '../../lib/seo';
 
 type Props = {
@@ -20,7 +20,7 @@ const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal
   data-services={study.services.join(',')}
 >
   <div class="study-card-preview">
-    <CaseStudyArtwork study={study} />
+    <CaseStudySystemMap study={study} />
   </div>
   <div class="study-card-body">
     <p class="study-card-industry">{study.industry}</p>
@@ -81,32 +81,7 @@ const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal
     background: var(--color-slate);
   }
 
-  .study-card-preview :global(.case-artwork) {
-    border: 0;
-    border-radius: 0;
-  }
-
-  .study-card-preview :global(.artwork-window) {
-    min-height: 11rem;
-  }
-
-  .study-card-preview :global(.case-artwork figcaption) {
-    margin-top: 0.3rem;
-    font-size: 0.6rem;
-  }
-
-  .study-card-preview :global(.artwork-layout) {
-    min-height: 8.5rem;
-  }
-
-  .study-card-preview :global(.artwork-activity) {
-    transition: transform 0.45s ease;
-  }
-
-  .study-card:hover .study-card-preview :global(.artwork-activity),
-  .study-card:focus-visible .study-card-preview :global(.artwork-activity) {
-    transform: scale(1.06);
-  }
+  .study-card-preview :global(.system-map) { border: 0; border-radius: 0; }
 
   .study-card-body {
     display: flex;
@@ -196,15 +171,12 @@ const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal
 
   @media (prefers-reduced-motion: reduce) {
     .study-card,
-    .study-card-preview :global(.artwork-activity),
     .study-card-open::after {
       transition: none;
     }
 
     .study-card:hover,
     .study-card:focus-visible,
-    .study-card:hover .study-card-preview :global(.artwork-activity),
-    .study-card:focus-visible .study-card-preview :global(.artwork-activity),
     .study-card:hover .study-card-open::after,
     .study-card:focus-visible .study-card-open::after {
       transform: none;

@@ -23,10 +23,23 @@ export function withoutBase(pathname: string) {
 
 export function absoluteUrl(path: string) {
   if (path.startsWith('http')) return path;
-  const origin = site.url.replace(/\/$/, '');
-  const suffix = path.startsWith('/') ? path : `/${path}`;
-  return `${origin}${suffix}`;
+  return new URL(withBase(path), new URL(site.url).origin).href;
 }
+
+export type Breadcrumb = { label: string; href: string };
+export function breadcrumbsFor(path: string, title: string): Breadcrumb[] {
+  const parts = path.split('/').filter(Boolean);
+  const labels: Record<string, string> = { about: 'About', services: 'Services', industries: 'Industries', technologies: 'Technologies', 'case-studies': 'Case studies', insights: 'Insights', careers: 'Careers' };
+  const items: Breadcrumb[] = [{ label: 'Home', href: '/' }];
+  parts.forEach((part, index) => items.push({ label: index === parts.length - 1 ? title : labels[part] || part.replace(/-/g, ' '), href: `/${parts.slice(0, index + 1).join('/')}` }));
+  return items;
+}
+
+export function faqSchema(items: { question: string; answer: string }[]) {
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) };
+}
+
+export const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 export function titleTemplate(page: string) {
   if (page === site.name) return `${site.name} | ${site.tagline}`;

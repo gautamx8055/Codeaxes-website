@@ -1,4 +1,6 @@
 ---
+import { randomUUID } from "node:crypto";
+const glowId = `atelier-glow-${randomUUID()}`;
 import type { Plate } from "../content/work";
 import type { Service } from "../content/services";
 
@@ -36,7 +38,7 @@ const { variant = "hero", caption, class: className = "", parallax = true } = As
       {
         variant === "lumen" && (
           <>
-            <ellipse cx="400" cy="360" rx="150" ry="210" fill="url(#glow)" />
+            <ellipse cx="400" cy="360" rx="150" ry="210" fill={`url(#${glowId})`} />
             <path d="M120 820 C240 700, 420 760, 660 620" fill="none" stroke="#EBFF3D" stroke-width="9" stroke-linecap="round" />
             <circle cx="160" cy="180" r="18" fill="#EBFF3D" />
           </>
@@ -120,7 +122,7 @@ const { variant = "hero", caption, class: className = "", parallax = true } = As
         )
       }
       <defs>
-        <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+        <radialGradient id={glowId} cx="50%" cy="40%" r="50%">
           <stop offset="0%" stop-color="#EBFF3D" stop-opacity="0.7" />
           <stop offset="70%" stop-color="#FF6B35" stop-opacity="0.15" />
           <stop offset="100%" stop-color="#111111" stop-opacity="0" />

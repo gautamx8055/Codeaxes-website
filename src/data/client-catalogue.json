@@ -163,231 +163,279 @@
   ],
   "industries": [
     {
-      "slug": "aerospace-defence",
-      "name": "Aerospace & Defence",
+      "slug": "education",
+      "name": "Education",
+      "summary": "Custom learning platforms, student management systems, virtual classrooms, analytics dashboards, and secure digital infrastructure supporting modern educational institutions globally.",
       "solutions": [
-        "Aircraft Systems & Avionics Engineering",
-        "Model-Based Systems Engineering (MBSE)",
-        "Digital Engineering & Digital Thread",
-        "Mission-Critical Command & Control Systems",
-        "Predictive Fleet Readiness",
-        "Autonomous Aerial Systems"
+        "Learner and instructor roles",
+        "Course and cohort management",
+        "Assessment workflows",
+        "Progress dashboards",
+        "Accessible mobile experiences"
       ]
     },
     {
-      "slug": "appliances-consumer-goods",
-      "name": "Appliances & Consumer Goods",
+      "slug": "games-sports",
+      "name": "Games & Sports",
+      "summary": "Scalable gaming platforms, sports management systems, fan engagement apps, streaming analytics, and performance tracking solutions for sports organizations.",
       "solutions": [
-        "Connected Product Engineering",
-        "Smart Appliance Ecosystems",
-        "Product Lifecycle Engineering",
-        "Firmware & Over-the-Air (OTA) Engineering",
-        "Intelligent Product Experience",
-        "Manufacturing & Quality Intelligence"
+        "Participant profiles",
+        "Tournament and fixture management",
+        "Live event updates",
+        "Moderation tools",
+        "Engagement analytics"
       ]
     },
     {
-      "slug": "automotive-mobility",
-      "name": "Automotive & Mobility",
+      "slug": "it-security-cybersecurity",
+      "name": "IT Security & Cybersecurity",
+      "summary": "Cyber risk management, compliance platforms, incident monitoring, secure architectures, and data protection systems aligned with global security standards.",
       "solutions": [
-        "Software-Defined Vehicle (SDV) Engineering",
-        "ADAS & Autonomous Driving Engineering",
-        "Vehicle Electrification Engineering",
-        "Connected Vehicle Ecosystems",
-        "Digital Cockpit & Human-Machine Interface Engineering",
-        "Virtual Validation & Vehicle Simulation",
-        "Vehicle Lifecycle & Engineering Data Platforms"
+        "Asset ownership",
+        "Incident case management",
+        "Evidence collection",
+        "Remediation tracking",
+        "Role-based reporting"
       ]
     },
     {
-      "slug": "banking-financial-services",
-      "name": "Banking & Financial Services",
+      "slug": "real-estate",
+      "name": "Real Estate",
+      "summary": "Property management platforms, CRM for brokers, asset tracking, lease automation, and data-driven insights for real estate businesses.",
       "solutions": [
-        "Core Banking Modernisation",
-        "Enterprise Lending & Credit Platforms",
-        "Intelligent Financial Crime & Fraud Systems",
-        "Enterprise Payments Engineering",
-        "Financial Data Platforms",
-        "Digital Identity & Trust Infrastructure",
-        "AI-Driven Financial Operations"
+        "Property and unit registers",
+        "Broker lead routing",
+        "Lease milestones",
+        "Maintenance requests",
+        "Portfolio reporting"
       ]
     },
     {
-      "slug": "communications-telecom",
-      "name": "Communications & Telecom",
+      "slug": "entertainment-media",
+      "name": "Entertainment & Media",
+      "summary": "Content management systems, OTT platforms, audience analytics, monetization tools, and scalable digital media infrastructure.",
       "solutions": [
-        "5G & Advanced Network Engineering",
-        "Telecom Cloud Transformation",
-        "Autonomous Network Operations",
-        "Network Digital Twins",
-        "OSS/BSS Transformation",
-        "Telecom Cybersecurity & Resilience"
+        "Content and rights metadata",
+        "Search and recommendations",
+        "Playback and watchlists",
+        "Subscription access",
+        "Editorial publishing controls"
       ]
     },
     {
-      "slug": "construction-infrastructure",
-      "name": "Construction & Infrastructure",
+      "slug": "travel-tourism",
+      "name": "Travel & Tourism",
+      "summary": "Booking engines, travel management platforms, experience marketplaces, partner integrations, and analytics-driven travel operations systems.",
       "solutions": [
-        "Digital Engineering & BIM Integration",
-        "Infrastructure Digital Twins",
-        "Smart Infrastructure Operations",
-        "Capital Project Intelligence",
-        "Connected Asset Lifecycle Management",
-        "Reality Capture & Spatial Engineering"
+        "Availability search",
+        "Booking state and confirmations",
+        "Itinerary management",
+        "Cancellation workflows",
+        "Supplier reconciliation"
       ]
     },
     {
-      "slug": "education-edtech",
-      "name": "Education & EdTech",
+      "slug": "aviation",
+      "name": "Aviation",
+      "summary": "Flight operations support, crew scheduling, compliance documentation systems, passenger experience platforms, and aviation data analytics.",
       "solutions": [
-        "Enterprise Learning Ecosystems",
-        "AI-Powered Adaptive Learning",
-        "Workforce Skills Intelligence",
-        "Immersive Training & Simulation",
-        "Enterprise Assessment & Credential Infrastructure",
-        "Learning Data & Intelligence Platforms"
+        "Scheduling workspaces",
+        "Document control",
+        "Exception routing",
+        "Passenger communications",
+        "Operational dashboards"
       ]
     },
     {
-      "slug": "energy-utilities",
-      "name": "Energy & Utilities",
+      "slug": "government-public-sector",
+      "name": "Government & Public Sector",
+      "summary": "Citizen service portals, secure communication platforms, workflow automation, compliance systems, and digital governance solutions.",
       "solutions": [
-        "Smart Grid & Grid Modernisation",
-        "Renewable Energy Systems Engineering",
-        "Battery Energy Storage Systems (BESS)",
-        "Energy Digital Twins",
-        "Predictive Asset Performance",
-        "Energy Trading & Forecasting Intelligence",
-        "Industrial Energy Management"
+        "Accessible citizen portals",
+        "Case tracking",
+        "Document workflows",
+        "Approval routing",
+        "Department reporting"
+      ]
+    },
+    {
+      "slug": "manufacturing",
+      "name": "Manufacturing",
+      "summary": "ERP-lite systems, production planning, inventory control, procurement platforms, automation tools, and operational analytics.",
+      "solutions": [
+        "Digital work orders",
+        "Inspection records",
+        "Asset telemetry",
+        "Inventory visibility",
+        "Shift and production dashboards"
       ]
     },
     {
       "slug": "healthcare-life-sciences",
       "name": "Healthcare & Life Sciences",
+      "summary": "Healthcare operations platforms, scheduling systems, compliance tools, care management software, and secure patient data workflows.",
       "solutions": [
-        "Medical Device Product Engineering",
-        "Digital Health Platform Engineering",
-        "Clinical Data & Research Intelligence",
-        "Pharmaceutical Manufacturing Intelligence",
-        "Laboratory & Diagnostics Systems Engineering",
-        "Healthcare AI & Clinical Workflow Intelligence",
-        "Healthcare Cybersecurity & Data Governance"
+        "Scheduling and work queues",
+        "Role-based access",
+        "Consent records",
+        "Integration exception handling",
+        "Operational reporting"
       ]
     },
     {
-      "slug": "insurance",
-      "name": "Insurance",
+      "slug": "finance-accounting",
+      "name": "Finance & Accounting",
+      "summary": "Financial operations software, reconciliation systems, expense automation, reporting dashboards, and audit-ready accounting platforms.",
       "solutions": [
-        "Insurance Core Platform Modernisation",
-        "Intelligent Claims Transformation",
-        "Advanced Underwriting & Risk Intelligence",
-        "Insurance Fraud & Anomaly Intelligence",
-        "Actuarial & Enterprise Data Platforms",
-        "Digital Insurance Ecosystems"
+        "Matching and exception queues",
+        "Approval controls",
+        "Supporting evidence",
+        "Period reporting",
+        "Audit history"
       ]
     },
     {
-      "slug": "industrial-manufacturing",
-      "name": "Industrial & Manufacturing",
+      "slug": "banking-fintech",
+      "name": "Banking & FinTech",
+      "summary": "Digital banking platforms, compliance systems, transaction processing, customer onboarding, and secure financial technology solutions.",
       "solutions": [
-        "Smart Factory Transformation",
-        "Manufacturing Execution & Operations Intelligence",
-        "Industrial Digital Twins",
-        "Industrial AI & Computer Vision",
-        "OT/IT Convergence & Industrial Connectivity",
-        "Autonomous & Robotic Manufacturing",
-        "Asset Performance & Reliability Engineering",
-        "Industrial Cybersecurity"
+        "Application state tracking",
+        "Verification review",
+        "Transaction history",
+        "Reconciliation queues",
+        "Controlled operational access"
+      ]
+    },
+    {
+      "slug": "retail-e-commerce",
+      "name": "Retail & eCommerce",
+      "summary": "Order management, inventory systems, POS platforms, omnichannel commerce tools, and customer analytics solutions.",
+      "solutions": [
+        "Product and catalogue management",
+        "Inventory availability",
+        "Order tracking",
+        "Returns workflows",
+        "Customer and sales reporting"
       ]
     },
     {
       "slug": "logistics-supply-chain",
       "name": "Logistics & Supply Chain",
+      "summary": "Supply chain visibility platforms, fleet tracking, warehouse management, risk analytics, and logistics optimization software.",
       "solutions": [
-        "Digital Supply Chain Transformation",
-        "Intelligent Logistics Control Towers",
-        "Smart Warehouse & Intralogistics Engineering",
-        "Fleet & Transportation Intelligence",
-        "Port & Intermodal Operations Engineering",
-        "Supply Chain Digital Twins",
-        "Supplier & Procurement Intelligence"
+        "Shipment event timelines",
+        "Dispatch workspaces",
+        "Proof of delivery",
+        "Warehouse task flows",
+        "Exception alerts"
       ]
     },
     {
-      "slug": "media-entertainment",
-      "name": "Media & Entertainment",
+      "slug": "automotive-mobility",
+      "name": "Automotive & Mobility",
+      "summary": "Connected vehicle systems, manufacturing optimization platforms, dealer management tools, and mobility analytics solutions.",
       "solutions": [
-        "Next-Generation Media Platforms",
-        "Media Supply Chain Automation",
-        "Cloud-Native Broadcast Engineering",
-        "AI-Driven Content Intelligence",
-        "Immersive Media & Virtual Production",
-        "Media Quality & Experience Engineering"
+        "Vehicle and asset registers",
+        "Trip and event histories",
+        "Maintenance workflows",
+        "Dealer service tools",
+        "Mobility reporting"
       ]
     },
     {
-      "slug": "mining-oil-gas",
-      "name": "Mining, Oil & Gas",
+      "slug": "energy-ev-mobility",
+      "name": "Energy & EV Mobility",
+      "summary": "EV fleet management, charging infrastructure platforms, energy analytics, maintenance systems, and sustainability reporting tools.",
       "solutions": [
-        "Digital Oilfield Engineering",
-        "Mining Automation & Autonomous Operations",
-        "Industrial Asset Digital Twins",
-        "Predictive Reliability & Maintenance Engineering",
-        "Industrial Process Intelligence",
-        "Remote Operations & Control Systems",
-        "Industrial OT Cybersecurity"
+        "Charging event records",
+        "Fleet utilisation views",
+        "Energy data reconciliation",
+        "Maintenance queues",
+        "Operational reporting"
       ]
     },
     {
-      "slug": "rail-transportation",
-      "name": "Rail & Transportation",
+      "slug": "esg-sustainability",
+      "name": "ESG & Sustainability",
+      "summary": "Carbon accounting platforms, ESG data collection, regulatory reporting systems, audit-ready dashboards, and sustainability analytics.",
       "solutions": [
-        "Rail Systems & Signalling Engineering",
-        "Railway Safety & Train Protection Systems",
-        "Digital Railway & Infrastructure Twins",
-        "Rolling Stock Engineering",
-        "Predictive Railway Asset Maintenance",
-        "Rail Operations Intelligence",
-        "Autonomous Inspection & Monitoring"
+        "Data-owner assignments",
+        "Evidence repositories",
+        "Calculation versioning",
+        "Review and approval flows",
+        "Disclosure dashboards"
       ]
     },
     {
-      "slug": "retail-e-commerce",
-      "name": "Retail & E-commerce",
+      "slug": "legal-compliance-tech",
+      "name": "Legal & Compliance Tech",
+      "summary": "Contract lifecycle management, document automation, compliance tracking, risk management, and regulatory workflow platforms.",
       "solutions": [
-        "Enterprise Commerce Platform Engineering",
-        "Retail Enterprise Architecture Transformation",
-        "Intelligent Retail Operations",
-        "Retail AI & Customer Intelligence",
-        "Computer Vision & Smart Store Engineering",
-        "Retail Supply Chain Intelligence",
-        "Customer Data & Loyalty Platforms"
+        "Document version control",
+        "Approval routing",
+        "Obligation calendars",
+        "Evidence tracking",
+        "Access and activity records"
       ]
     },
     {
-      "slug": "semiconductor-electronics",
-      "name": "Semiconductor & Electronics",
+      "slug": "hr-workforce-management",
+      "name": "HR & Workforce Management",
+      "summary": "Employee onboarding systems, payroll platforms, workforce scheduling, compliance reporting, and HR analytics tools.",
       "solutions": [
-        "Silicon & Semiconductor Engineering",
-        "Embedded Product & Electronics Engineering",
-        "Electronic Design & Verification Automation",
-        "Semiconductor Manufacturing Intelligence",
-        "Industrial Test & Validation Systems",
-        "Edge AI & Intelligent Devices",
-        "Product Lifecycle & Engineering Data Management"
+        "Employee self-service",
+        "Onboarding checklists",
+        "Scheduling and attendance",
+        "Leave approvals",
+        "Workforce reporting"
       ]
     },
     {
-      "slug": "agriculture-food",
-      "name": "Agriculture & Food",
+      "slug": "events-ticketing",
+      "name": "Events & Ticketing",
+      "summary": "Event discovery platforms, ticketing systems, seat management, QR validation, and organizer analytics dashboards.",
       "solutions": [
-        "Precision Agriculture Engineering",
-        "Autonomous Agricultural Machinery",
-        "Digital Agriculture Ecosystems",
-        "Food Manufacturing Transformation",
-        "Food Safety & Traceability Infrastructure",
-        "Agricultural & Food Supply Chain Intelligence",
-        "AI-Driven Crop & Production Intelligence"
+        "Seat and capacity management",
+        "Ticket delivery",
+        "QR validation",
+        "Organiser workspaces",
+        "Attendance analytics"
+      ]
+    },
+    {
+      "slug": "marketplace-subscription-platforms",
+      "name": "Marketplace & Subscription Platforms",
+      "summary": "Consultation marketplaces, creator platforms, subscription billing systems, wallet integrations, and revenue analytics solutions.",
+      "solutions": [
+        "Participant onboarding",
+        "Listing and booking flows",
+        "Subscription entitlements",
+        "Payment event reconciliation",
+        "Operator administration"
+      ]
+    },
+    {
+      "slug": "restaurants-food-tech",
+      "name": "Restaurants & Food Tech",
+      "summary": "Reservation systems, order management, POS integrations, inventory control, and customer engagement platforms.",
+      "solutions": [
+        "Menu and availability controls",
+        "Reservations",
+        "Order status",
+        "Kitchen workspaces",
+        "Inventory reporting"
+      ]
+    },
+    {
+      "slug": "agriculture-agritech",
+      "name": "Agriculture & AgriTech",
+      "summary": "Farm management systems, yield tracking, resource optimization, supply chain tools, and agricultural analytics platforms.",
+      "solutions": [
+        "Field and plot records",
+        "Mobile data collection",
+        "Resource tracking",
+        "Harvest traceability",
+        "Operational dashboards"
       ]
     }
   ],

@@ -1,5 +1,6 @@
 ---
 import { suggestedPrompts } from '../../lib/search';
+import { withBase } from '../../lib/seo';
 ---
 
 <div data-site-chat class="pointer-events-none fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[60] flex flex-col items-end gap-3">
@@ -9,7 +10,7 @@ import { suggestedPrompts } from '../../lib/search';
     data-chat-panel
     role="dialog"
     aria-labelledby="chat-title"
-    aria-modal="true"
+    aria-modal="false"
     hidden
   >
     <div class="flex items-center justify-between border-b border-line px-4 py-3">
@@ -40,12 +41,14 @@ import { suggestedPrompts } from '../../lib/search';
         ))
       }
     </div>
+    <div class="border-t border-line px-4 py-2"><a href={withBase('/contact')} class="inline-flex min-h-11 items-center text-sm font-semibold text-axis underline underline-offset-4" data-chat-lead data-consultation-open data-consultation-source="AI assistant enquiry" aria-haspopup="dialog" aria-controls="consultation-dialog">Share a project brief</a><p class="pb-2 text-xs leading-relaxed text-mist">Review your details in the form before sending. Avoid sensitive information in chat. <a class="underline" href={withBase('/privacy')}>Privacy notice</a>.</p></div>
     <form class="flex gap-2 border-t border-line p-3" data-chat-form>
       <label class="sr-only" for="chat-input">Message Codeaxes AI</label>
       <input
         id="chat-input"
         name="message"
         autocomplete="off"
+        maxlength="2000"
         class="min-w-0 w-full border border-line bg-void px-3 py-2 text-base text-paper"
         placeholder="Ask a real question, like a colleague"
       />

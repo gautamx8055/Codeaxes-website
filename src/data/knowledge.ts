@@ -1,3 +1,4 @@
+import { technologyReadiness } from './technology-readiness';
 import { site } from './site';
 import { services, serviceGroups } from './services';
 import { technologyCatalogue, engineeringPractices, catalogueCounts } from './catalogue';
@@ -9,6 +10,8 @@ import { testimonials } from './testimonials';
 import { clients } from './clients';
 import { whyCodeaxes } from './why';
 import { deliveryProcess } from './process';
+import { serviceDelivery } from './service-delivery';
+import { insights } from './insights';
 import type { KnowledgeDoc } from '../types';
 
 function join(parts: Array<string | undefined>) {
@@ -67,6 +70,8 @@ export function buildKnowledge(): KnowledgeDoc[] {
       body: join([
         service.summary,
         service.capabilities.map((item) => `${item.title}: ${item.body}`).join(' '),
+        serviceDelivery[service.slug].design,
+        serviceDelivery[service.slug].useCases.join(' '),
       ]),
     });
   }
@@ -75,11 +80,14 @@ export function buildKnowledge(): KnowledgeDoc[] {
     docs.push({
       id: `industry-${industry.slug}`,
       title: industry.name,
-      url: `/about/industries#${industry.slug}`,
+      url: `/about/industries/${industry.slug}`,
       category: 'industry',
       tags: [industry.name, industry.slug],
       body: join([
         industry.summary,
+        industry.problem,
+        industry.workflows.map(workflow => `${workflow.title}: ${workflow.body}`).join(' '),
+        `Integration options: ${industry.integrations.join(', ')}.`,
         industry.solutions.join(' '),
       ]),
     });
@@ -103,7 +111,7 @@ export function buildKnowledge(): KnowledgeDoc[] {
     docs.push({
       id: `technology-category-${category.id}`, title: category.name,
       url: `/about/technologies#${category.id}`, category: 'technology', tags: [category.name],
-      body: category.sections.map((section) => `${section.name ? `${section.name}: ` : ''}${section.items.join(', ')}.`).join(' '),
+      body: `${technologyReadiness.find(tier => tier.categories.some(item => item.id === category.id))?.description || ''} ` + category.sections.map((section) => `${section.name ? `${section.name}: ` : ''}${section.items.join(', ')}.`).join(' '),
     });
   }
 
@@ -167,6 +175,8 @@ export function buildKnowledge(): KnowledgeDoc[] {
       body: `${item.quote} ${item.role} ${item.company} ${item.projectType}`,
     });
   }
+
+  for (const insight of insights) docs.push({ id: `insight-${insight.slug}`, title: insight.title, url: `/insights/${insight.slug}`, category: 'insight', tags: insight.services, body: [insight.summary, ...insight.sections.flatMap(section => [section.title, ...section.paragraphs])].join(' ') });
 
   for (const client of clients) {
     docs.push({

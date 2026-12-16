@@ -41,43 +41,6 @@ export const about = {
     "A sibling technology studio, Codeaxes, when the experience must be built, not merely advertised.",
     "Confidentiality as a default. Public plates are published only when the client wants the work seen.",
   ],
-  team: [
-    {
-      name: "Elena March",
-      role: "Creative Director",
-      initials: "EM",
-      bio: "Sets the world: image, type, and the line we will not cross. Previously led campaigns for fragrance and cultural houses.",
-    },
-    {
-      name: "Rafael Okoye",
-      role: "Head of Strategy",
-      initials: "RO",
-      bio: "Writes the brief the work can actually spend. Audience, offer, and the commercial spine of every season.",
-    },
-    {
-      name: "Mina Cho",
-      role: "Performance Lead",
-      initials: "MC",
-      bio: "Media, measurement, and the discipline of killing what is merely cheap. Paid with manners.",
-    },
-    {
-      name: "Hugo Bell",
-      role: "Design Director",
-      initials: "HB",
-      bio: "Identity systems, campaign worlds, and collateral that can survive a printer and a six-second cut.",
-    },
-    {
-      name: "Priya Raman",
-      role: "Film Lead",
-      initials: "PR",
-      bio: "Picture, sound, and the social lengths that still belong to the hero. If it cannot play in a dark room, it does not ship.",
-    },
-    {
-      name: "Thomas Adler",
-      role: "Growth Partner",
-      initials: "TA",
-      bio: "The commercial relationship. Scope, seasons, and the conversation with the client’s board when the work must be explained.",
-    },
-  ],
-  note: "Portraits and biographies are placeholders for the founding roster and will be replaced with live profiles before public launch.",
+  team: [] as { name: string; role: string; initials: string; bio: string }[],
+  note: "",
 } as const;

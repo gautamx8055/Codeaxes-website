@@ -13,6 +13,7 @@ export function initChatWidget() {
   const sendBtn = document.querySelector<HTMLButtonElement>('[data-chat-send]');
   const status = document.querySelector('[data-chat-status]');
   const input = document.querySelector<HTMLInputElement>('#chat-input');
+  const lead = document.querySelector<HTMLAnchorElement>('[data-chat-lead]');
   let messages: ChatMessage[] = [];
   let lastFocused: HTMLElement | null = null;
   let busy = false;
@@ -20,8 +21,8 @@ export function initChatWidget() {
   const siteBase = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 
   const linkify = (text: string) => {
-    const escape = text.replace(/[&<>]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[char] ?? char);
-    return escape.replace(/(\/(?:[a-z0-9\-/#]+))/g, (path) => `<a class="text-pulse underline" href="${siteBase}${path}">${path}</a>`);
+    const escape = text.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] ?? char);
+    return escape.replace(/(^|[\s(])(\/(?:services|about|insights|contact|faq|careers|kuroaxe)(?:\/[a-z0-9-]+)*(?:#[a-z0-9-]+)?)(?=[\s).,!?:;]|$)/gi, (_match, before: string, path: string) => `${before}<a class="text-pulse underline" href="${siteBase}${path}">${path}</a>`);
   };
 
   const addBubble = (role: ChatMessage['role'], content: string) => {
@@ -59,12 +60,21 @@ export function initChatWidget() {
     thinking.dataset.typing = 'true';
     status && (status.textContent = 'Looking across the Codeaxes site…');
     const local = composeAssistantReply(query, knowledge, messages);
+    if (lead) {
+      for (const source of local.sources) {
+        const service = source.url.match(/^\/services\/([a-z0-9-]+)$/)?.[1];
+        const industry = source.url.match(/^\/about\/industries\/([a-z0-9-]+)$/)?.[1];
+        if (service) lead.dataset.consultationService = service;
+        if (industry) lead.dataset.consultationIndustry = industry;
+      }
+      if (query.length > 40) lead.dataset.consultationRequirement = query.slice(0, 2000);
+    }
     let answer = local.answer;
     try {
       const response = await fetch(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages }),
+        body: JSON.stringify({ messages: messages.slice(-12) }),
         signal: AbortSignal.timeout(2500),
       });
       if (response.ok) {
@@ -86,12 +96,13 @@ export function initChatWidget() {
   closeBtn?.addEventListener('click', () => setOpen(false));
   clearBtn?.addEventListener('click', () => {
     messages = [];
+    if (lead) { delete lead.dataset.consultationService; delete lead.dataset.consultationIndustry; delete lead.dataset.consultationRequirement; }
     log?.querySelectorAll('div').forEach((node) => node.remove());
     status && (status.textContent = 'Conversation cleared.');
   });
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const value = input?.value.trim();
+    const value = input?.value.trim().slice(0, 2000);
     if (!value) return;
     if (input) input.value = '';
     void ask(value);
@@ -102,6 +113,7 @@ export function initChatWidget() {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && panel && !panel.hidden) setOpen(false);
   });
+  lead?.addEventListener('click', () => setOpen(false));
 
   return { open: () => setOpen(true) };
 }

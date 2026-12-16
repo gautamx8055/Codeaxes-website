@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import { site } from '../data/site';
+import { withBase } from '../lib/seo';
+---
+<BaseLayout title="Website terms and project information" description="Terms for using the Codeaxes corporate website, technical resources, enquiry features, and project information. Engagement terms are agreed separately." path="/terms">
+  <PageHero eyebrow="Website terms" title="Use the information in context." body="This website introduces Codeaxes’ services, technology topics, and project context. A specific engagement is governed by its agreed scope and signed terms." layout="rail" />
+  <Section><article class="terms-body">
+    <section><h2>Website information</h2><p>Service descriptions, technology guides, and engineering insights are general information. Scope, team availability, estimates, responsibilities, and acceptance criteria are confirmed during discovery and documented for each engagement.</p></section>
+    <section><h2>Technology and framework references</h2><p>Technology names identify tools and technical topics, including specialist and research areas. Their appearance does not establish a vendor partnership, accreditation, or certification. References to regulatory and security frameworks describe design considerations; they do not state that Codeaxes holds those certifications.</p></section>
+    <section><h2>Project material and third-party brands</h2><p>Read project profiles within their published scope. A system diagram describes the stated architecture or functionality and is not presented as a product photograph. Brand names and marks belong to their respective owners. Written permission and confidentiality requirements govern publication of client endorsements and supporting material.</p></section>
+    <section><h2>Enquiries and the assistant</h2><p>Submitting an enquiry starts a discussion and does not create a delivery agreement. The website assistant is a navigation and information aid; confirm business, security, commercial, and project-specific decisions directly with the team. Do not submit malicious content, credentials, or sensitive personal records through website features.</p></section>
+    <section><h2>External services and links</h2><p>External resources, form-processing services, and third-party platforms have their own terms and policies. Links are provided for relevant context and do not transfer control of those services to Codeaxes.</p></section>
+    <section><h2>Project agreements and intellectual property</h2><p>Any engagement should document deliverables, commercial terms, licensing, intellectual-property ownership, confidentiality, security, support, and applicable legal requirements. Website copy does not replace those agreements.</p></section>
+    <section><h2>Contact and privacy</h2><p>Questions can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>. For information about website enquiry data, the assistant, and analytics choices, read the <a href={withBase('/privacy')}>privacy notice</a>.</p></section>
+  </article></Section>
+</BaseLayout>
+<style>
+  .terms-body { max-width: 48rem; margin: auto; color: var(--mist); }
+  .terms-body section + section { margin-top: 2.5rem; }
+  .terms-body h2 { margin-bottom: 1rem; color: var(--paper); font-size: 1.6rem; }
+  .terms-body p { line-height: 1.85; }
+  .terms-body a { color: var(--axis); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+</style>

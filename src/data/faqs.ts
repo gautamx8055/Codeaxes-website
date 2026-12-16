@@ -19,12 +19,12 @@ const generalCategories: FaqCategory[] = [
       {
         question: 'Do you work alongside our existing engineering team?',
         answer:
-          'Yes. We frequently embed with in-house engineers, designers, and product managers. We align on branching, review standards, and ceremonies so the collaboration feels like an extension of your team rather than a parallel track.',
+          'Yes. An engagement can be structured to work alongside in-house engineers, designers, and product managers. We align on branching, review standards, and ceremonies so the collaboration feels like an extension of your team rather than a parallel track.',
       },
       {
         question: 'Where is your team located and how do you communicate?',
         answer:
-          'We work remotely with overlap across US and European time zones. Day-to-day communication happens in your preferred tools, Slack, Teams, Linear, Jira, with written summaries, async updates, and scheduled reviews for stakeholders who need a broader view.',
+          'The published business address is in Kundalahalli, Karnataka, India. Working-hour overlap, review meetings, communication tools, and reporting are agreed during discovery so they fit your team and delivery scope.',
       },
       {
         question: 'Can you take over a project mid-stream?',
@@ -75,7 +75,7 @@ const generalCategories: FaqCategory[] = [
       {
         question: 'Do you offer ongoing delivery after launch?',
         answer:
-          'Many clients retain a squad for iteration, reliability work, and new modules. Continuation terms are scoped to a rolling backlog and agreed capacity rather than an open-ended retainer without outcomes.',
+          'Post-launch work can include iteration, reliability improvements, and new modules. Continuation terms are scoped to a rolling backlog and agreed capacity rather than an open-ended retainer without outcomes.',
       },
     ],
   },
@@ -122,17 +122,17 @@ const generalCategories: FaqCategory[] = [
       {
         question: 'Who owns the code and intellectual property?',
         answer:
-          'You do. Contracts assign deliverable IP to your organization upon payment unless otherwise agreed for pre-existing Codeaxes tooling licensed separately. Repositories live in your accounts when possible.',
+          'IP ownership, third-party licences, pre-existing tooling, repository access, and payment conditions are specified in the signed agreement. Confirm those terms before delivery begins.',
       },
       {
         question: 'How do you handle credentials and secrets?',
         answer:
-          'Secrets are stored in managed vaults, rotated per policy, and never committed to source control. Access follows least privilege with separate credentials per environment.',
+          'The delivery plan should specify managed secret storage, access permissions, rotation responsibilities, and separate environments. Do not send credentials through the website enquiry form.',
       },
       {
         question: 'Do you sign NDAs and security questionnaires?',
         answer:
-          'Yes. We routinely complete vendor security reviews and provide architecture summaries, data flow diagrams, and subprocessors lists as needed for procurement.',
+          'Share the NDA and procurement requirements before exchanging confidential material. The scope, evidence available, responsible parties, and any security questionnaire work must be agreed with the team.',
       },
       {
         question: 'Where is data hosted?',
@@ -142,12 +142,12 @@ const generalCategories: FaqCategory[] = [
       {
         question: 'How do you approach secure SDLC practices?',
         answer:
-          'Dependency scanning, code review, branch protection, environment promotion gates, and penetration test remediation support are standard. Regulated clients receive additional controls aligned to their framework, SOC 2, HIPAA-minded, or PCI scope reduction.',
+          'Security planning can include dependency scanning, code review, access controls, release gates, and remediation support. Required controls and evidence are agreed per project. Framework alignment does not establish Codeaxes certification or guarantee regulatory compliance.',
       },
       {
         question: 'What happens if we pause or end the engagement?',
         answer:
-          'You retain all work product, documentation, and credentials. We provide a structured handoff: architecture overview, open issues, deployment steps, and optional transition support so your team or another vendor can continue without guesswork.',
+          'The agreement defines ownership, access, and handover responsibilities. A transition scope can cover architecture documentation, open issues, deployment steps, and support for the receiving team.',
       },
     ],
   },

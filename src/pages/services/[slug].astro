@@ -7,12 +7,18 @@ import CtaBand from '../../components/ui/CtaBand.astro';
 import Button from '../../components/ui/Button.astro';
 import ServiceCard from '../../components/ui/ServiceCard.astro';
 import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
+import TechnologyLogo from '../../components/ui/TechnologyLogo.astro';
+import CaseStudyCard from '../../components/ui/CaseStudyCard.astro';
 import { getService, services, serviceGroups, getServicesByGroup } from '../../data/services';
 import { site } from '../../data/site';
-import { extraFaqsForService } from '../../data/faqs';
+import { serviceDelivery } from '../../data/service-delivery';
+import { industries } from '../../data/industries';
+import { caseStudies } from '../../data/case-studies';
+import { whyCodeaxes } from '../../data/why';
+import { insights, insightsForService } from '../../data/insights';
 import { findTechnology } from '../../data/technologies';
 import { deliveryProcess } from '../../data/process';
-import { withBase } from '../../lib/seo';
+import { withBase, absoluteUrl, faqSchema } from '../../lib/seo';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug } }));
@@ -22,21 +28,47 @@ const service = getService(Astro.params.slug ?? '');
 if (!service) throw new Error('Unknown service');
 const group = serviceGroups.find((item) => item.id === service.groupId)!;
 const related = getServicesByGroup(group.id).filter((item) => item.slug !== service.slug);
-const faqs = extraFaqsForService(service.slug);
+const note = serviceDelivery[service.slug];
+const groupIndustries: Record<string, string[]> = {
+  'ai-first': ['education', 'healthcare-life-sciences', 'finance-accounting', 'manufacturing'],
+  'product-engineering': ['retail-e-commerce', 'marketplace-subscription-platforms', 'education', 'logistics-supply-chain'],
+  enterprise: ['manufacturing', 'finance-accounting', 'real-estate', 'government-public-sector'],
+  'experience-design': ['retail-e-commerce', 'education', 'entertainment-media', 'travel-tourism'],
+  'digital-engineering': ['banking-fintech', 'logistics-supply-chain', 'healthcare-life-sciences', 'it-security-cybersecurity'],
+  'advanced-engineering': ['manufacturing', 'automotive-mobility', 'energy-ev-mobility', 'agriculture-agritech'],
+};
+const industryApplications = [...industries.filter(industry => industry.services.includes(service.slug)), ...industries.filter(industry => groupIndustries[group.id].includes(industry.slug))].filter((industry, index, all) => all.findIndex(item => item.slug === industry.slug) === index).slice(0, 4);
+const studies = caseStudies.filter(study => study.services.includes(service.slug)).slice(0, 2);
+const directInsights = insightsForService(service.slug);
+const guides = directInsights.length ? directInsights.slice(0, 2) : [insights[service.groupId === 'experience-design' ? 1 : 2]];
+const aiOptions: Record<string, string> = {
+  'product-engineering': 'An application may benefit from bounded document extraction, search, or assisted user workflows. Data permissions, evaluation, human review, latency, and operating cost need to be assessed before adding a model.',
+  enterprise: 'Document classification, knowledge retrieval, and exception triage may be useful alongside enterprise workflows. Model outputs need source grounding, access controls, and a defined human decision point.',
+  'experience-design': 'AI-assisted synthesis can be assessed for consented research material and design exploration. Findings still need evidence, human interpretation, and review; generated output cannot substitute for actual user research.',
+  'digital-engineering': 'Assisted analysis of logs, operational signals, and support knowledge can be explored within a bounded workflow. Access to production systems and any actions remain controlled independently of the model.',
+  'advanced-engineering': 'AI-assisted analysis of sensor data, inspection images, or simulation output can be explored after data quality, specialist validation, and human oversight requirements are defined.',
+};
+const faqs = [
+  { question: `How do you approach ${service.name.toLowerCase()}?`, answer: note.design },
+  { question: `Which technologies are considered for ${service.name.toLowerCase()}?`, answer: `Options include ${service.stack.join(', ')}. The final selection depends on existing systems, workload, security, maintainability, licensing, and the people who will operate the product.` },
+  { question: `What would we verify before releasing a ${service.name.toLowerCase()} project?`, answer: `Acceptance planning covers ${note.checks.map(check => check.toLowerCase()).join('; ')}. We agree the test environments, evidence, responsibilities, and release criteria with your team.` },
+  { question: 'How are scope, cost, timeline, and support agreed?', answer: `We review the requirement and dependencies before estimating. A useful starting point is ${note.useCases[0].toLowerCase()} Scope, commercial terms, operational responsibilities, and support are documented in the engagement agreement; this page does not promise a fixed price or delivery date.` },
+];
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Service',
   name: service.name, description: service.summary, serviceType: group.name,
   provider: { '@type': 'Organization', name: site.name, url: site.url },
-  url: `${site.url}/services/${service.slug}`, areaServed: 'Global',
+  url: absoluteUrl(`/services/${service.slug}`), areaServed: 'Global',
 };
 ---
 
-<BaseLayout title={service.name} description={service.summary} path={`/services/${service.slug}`} jsonLd={jsonLd}>
+<BaseLayout title={service.name} description={service.summary} path={`/services/${service.slug}`} jsonLd={[jsonLd, faqSchema(faqs)]}>
   <PageHero eyebrow={group.name} title={service.name} body={service.summary}>
     <ServiceVisual kind={service.visual} />
-    <Button slot="actions" href="/contact">Discuss your project</Button>
+    <Button slot="actions" href={`/contact?service=${service.slug}`}>Discuss your project</Button>
     <Button slot="actions" href={`/services#${group.id}`} variant="secondary">Explore {group.name}</Button>
   </PageHero>
+  {service.groupId === 'advanced-engineering' && <p class="mx-auto max-w-6xl border-y border-line px-5 py-6 text-sm leading-relaxed text-mist">Specialist engineering scope: feasibility, team capability, equipment, operating constraints, and assurance requirements must be reviewed before delivery is committed. Technology listings are not evidence of certification or a vendor partnership.</p>}
   <Section index="01" tone="muted" eyebrow="Capabilities" title="From the challenge to the system." kicker={group.summary} split>
     <div class="grid gap-6 md:grid-cols-3">
       {service.capabilities.map((item, index) => (
@@ -48,14 +80,28 @@ const jsonLd = {
       ))}
     </div>
   </Section>
+  {aiOptions[group.id] && <Section eyebrow="Optional AI applications" title="Add intelligence where it serves the workflow." kicker={aiOptions[group.id]} tone="muted"><Button href="/services/artificial-intelligence" variant="secondary">Explore AI engineering</Button></Section>}
+  <Section eyebrow="Implementation" title={`How we plan ${service.name.toLowerCase()}.`}>
+    <p class="max-w-4xl text-lg leading-relaxed text-mist">{note.design}</p>
+    <h3 class="mt-8 font-display text-2xl text-paper">Requirements and acceptance checks</h3>
+    <ul class="mt-5 grid gap-4 md:grid-cols-3">{note.checks.map(check => <li class="rounded-xl border border-line p-5 text-paper">{check}</li>)}</ul>
+  </Section>
+  <Section eyebrow="Enterprise use cases" title="Start with a concrete operating need." tone="muted">
+    <ul class="grid gap-5 md:grid-cols-2">{note.useCases.map(useCase => <li class="border-t border-line pt-5 text-lg text-paper">{useCase}</li>)}</ul>
+  </Section>
+  <Section eyebrow="Industry applications" title={`Where ${service.name.toLowerCase()} can fit.`} kicker="Explore the operating problems, integration options, and product features for each industry. The delivery scope is agreed during discovery.">
+    <div class="grid gap-5 md:grid-cols-2">{industryApplications.map(industry => <a class="block rounded-xl border border-line p-6 transition hover:border-axis" href={withBase(`/about/industries/${industry.slug}`)}><h3 class="font-display text-xl text-paper">{industry.name}</h3><p class="mt-3 text-sm leading-relaxed text-mist">{industry.problem}</p><p class="mt-4 text-sm font-semibold text-axis">Explore industry workflows</p></a>)}</div>
+  </Section>
   <Section index="02" eyebrow="Technology" title="A stack shaped by the work." kicker="Tools are selected against your architecture, operating requirements, and existing systems. Explore the complete technology catalogue for the wider ecosystem." split>
     <ul class="catalogue-chips">
       {service.stack.map((name) => {
         const tech = findTechnology(name);
-        return <li><a href={withBase(tech ? `/about/technologies/${tech.slug}` : '/about/technologies')}>{name}<span aria-hidden="true"> ↗</span></a></li>;
+        return <li><a href={withBase(tech ? `/about/technologies/${tech.slug}` : '/about/technologies')}><TechnologyLogo name={name} />{name}<span aria-hidden="true"> ↗</span></a></li>;
       })}
     </ul>
   </Section>
+  {studies.length > 0 && <Section eyebrow="Project profiles" title="Related systems and engineering context." tone="muted"><div class="grid gap-5 md:grid-cols-2">{studies.map(study => <CaseStudyCard study={study} />)}</div></Section>}
+  <Section eyebrow="Working with Codeaxes" title="Clear responsibilities, from discovery to handover."><div class="grid gap-6 md:grid-cols-3">{whyCodeaxes.slice(0, 3).map(item => <article><h3 class="font-display text-xl text-paper">{item.title}</h3><p class="mt-3 text-sm leading-relaxed text-mist">{item.body}</p></article>)}</div></Section>
   <Section index="03" tone="ink" eyebrow="Delivery" title="One connected engineering process.">
     <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {deliveryProcess.map((step, index) => (
@@ -71,5 +117,6 @@ const jsonLd = {
     <div class="grid gap-4 md:grid-cols-2">{related.map((item) => <ServiceCard service={item} />)}</div>
   </Section>
   {faqs.length > 0 && <Section eyebrow="FAQ" title={`Questions about ${service.name}.`}><Accordion items={faqs} name={service.slug} /></Section>}
-  <CtaBand title="Put the next step in motion." body={`Talk to us about ${service.name.toLowerCase()} and the constraints your team is working with.`} primary={site.cta.primary} secondary={{ label: 'Industry solutions', href: '/about/industries' }} />
+  <Section eyebrow="Engineering insights" title="Questions to work through before the build." tone="muted"><div class="grid gap-6 md:grid-cols-2">{guides.map(guide => <article class="border-t border-line pt-5"><h3 class="font-display text-xl text-paper"><a href={withBase(`/insights/${guide.slug}`)}>{guide.title}</a></h3><p class="mt-3 text-sm leading-relaxed text-mist">{guide.summary}</p></article>)}</div></Section>
+  <CtaBand title="Put the next step in motion." body={`Talk to us about ${service.name.toLowerCase()} and the constraints your team is working with.`} primary={{ label: site.cta.primary.label, href: `/contact?service=${service.slug}` }} secondary={{ label: 'Industry solutions', href: '/about/industries' }} />
 </BaseLayout>

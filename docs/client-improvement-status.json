@@ -1,0 +1,92 @@
+{
+  "source": "Client bug and improvement report, 16 December 2026, and two supplied screenshot references",
+  "baselineCommit": "7cccc1a",
+  "phases": [
+    {
+      "id": "shared-ux",
+      "status": "implemented_and_verified",
+      "scope": [
+        "Six-column footer with real site destinations and Kuroaxe partner link",
+        "60% visible CODEAXES footer wordmark",
+        "Contact form in the first screen",
+        "Consultation popup on Codeaxes pages",
+        "Clear hero service positioning",
+        "Shared Gmail contact address"
+      ]
+    },
+    {
+      "id": "content-navigation",
+      "status": "implemented_pending_publication_evidence",
+      "scope": [
+        "Dedicated industry pages for the new client taxonomy",
+        "Unique service and industry content",
+        "Technology capability tiers",
+        "Case-study metadata, challenges, solution and delivery sections",
+        "Useful About content",
+        "Remove fictional testimonials and gate unsupported publication claims"
+      ]
+    },
+    {
+      "id": "seo",
+      "status": "implemented_pending_external_validation_and_market_briefs",
+      "scope": [
+        "Unique metadata and self-canonical URLs",
+        "Breadcrumb, WebSite, WebPage, FAQ and article JSON-LD",
+        "Indexable sitemap and explicit crawler policy",
+        "Privacy, terms, HTML sitemap and engineering insights",
+        "Touch icon and actual 404 responses",
+        "Keyword-to-page mapping"
+      ]
+    },
+    {
+      "id": "leads-security",
+      "status": "implemented_pending_crm_and_account_activation",
+      "scope": [
+        "Industry, requirement, optional budget and timeline fields",
+        "Consent and validated form submission",
+        "Lead source and page attribution",
+        "Consent-aware analytics integration",
+        "Grounded assistant and consent-based project handoff",
+        "API input limits, spam controls and security headers"
+      ]
+    },
+    {
+      "id": "verification",
+      "status": "local_checks_passed",
+      "scope": [
+        "All-route crawl and link audit",
+        "Metadata, headings, schema, robots and sitemap checks",
+        "Desktop, tablet and phone layout checks",
+        "Mocked form success, failure, retry and duplicate checks",
+        "Lighthouse across major templates",
+        "Before/after evidence and remaining dependencies"
+      ]
+    }
+  ],
+  "publicationDependencies": [
+    "Written client/logo and testimonial approvals",
+    "Confirmed leadership identities, company timeline and awards",
+    "Approved case-study screenshots, results and quotes",
+    "Confirmation of certifications actually held",
+    "Distinct market briefs and validated market statistics where requested; no unsupported market figures are published."
+  ],
+  "accountDependencies": [
+    "CRM provider, destination and integration credentials",
+    "GA4 measurement ID and Search Console ownership",
+    "Formspree notification recipient confirmation for codeaxesonly@gmail.com",
+    "Google Business Profile ownership and office verification",
+    "Cloudflare and Vercel account settings where changes are required"
+  ],
+  "decisions": [
+    "Preserve the existing visual language outside the requested footer and contact changes",
+    "Use popup CTAs on every Codeaxes page without interrupting visitors with an unsolicited modal",
+    "Do not invent people, approvals, results, screenshots, awards or certifications",
+    "Do not create duplicate country doorway pages or false hreflang alternatives",
+    "The footer reference supplies structure, not permission to use the reference company's clients or business units",
+    "Kuroaxe fictional biographies, endorsements, and numerical campaign results were removed; its original lookbook is explicitly presented as concept studies.",
+    "OAI-SearchBot and PerplexityBot are explicitly allowed on public content. GPTBot and ClaudeBot inherit the public wildcard policy, with the same private/API exclusions.",
+    "Formspree landing_page identifies the page containing the submitted form; full acquisition/session attribution depends on consented analytics."
+  ],
+  "verificationEvidence": "evidence/client-review-2026-12-16/verification-summary.json",
+  "releaseReadiness": "Code implementation verified; client proof, real inbox delivery, CRM, analytics ownership, and account work remain required for final client approval."
+}

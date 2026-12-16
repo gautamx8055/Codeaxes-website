@@ -1,0 +1,453 @@
+{
+  "date": "2026-12-16",
+  "baselineCommit": "7cccc1a",
+  "environment": "Local production builds; Chromium and Lighthouse 13.7.0; no real inbox submissions",
+  "routeChecks": {
+    "pages": 145,
+    "viewportChecks": 435,
+    "widths": [
+      390,
+      768,
+      1440
+    ],
+    "issues": []
+  },
+  "internalLinks": 36693,
+  "sitemapAndHttp": {
+    "indexableSitemapUrls": 141,
+    "redirects": [
+      {
+        "from": "/services/ai-automation",
+        "to": "/services/agentic-ai-ai-automation",
+        "status": 301
+      },
+      {
+        "from": "/services/mobile-apps",
+        "to": "/services/mobile-application-development",
+        "status": 301
+      },
+      {
+        "from": "/services/saas-development",
+        "to": "/services/saas-platform-engineering",
+        "status": 301
+      },
+      {
+        "from": "/services/paas-development",
+        "to": "/services/saas-platform-engineering",
+        "status": 301
+      },
+      {
+        "from": "/services/qa-testing",
+        "to": "/services/quality-engineering",
+        "status": 301
+      },
+      {
+        "from": "/services/custom-development",
+        "to": "/services/software-engineering",
+        "status": 301
+      },
+      {
+        "from": "/services/product-development",
+        "to": "/services/software-engineering",
+        "status": 301
+      },
+      {
+        "from": "/services/blockchain",
+        "to": "/services",
+        "status": 301
+      },
+      {
+        "from": "/services/project-data",
+        "to": "/services/data-transformation",
+        "status": 301
+      },
+      {
+        "from": "/services/game-development",
+        "to": "/services",
+        "status": 301
+      },
+      {
+        "from": "/services/cloud-computing",
+        "to": "/services/cloud-engineering",
+        "status": 301
+      },
+      {
+        "from": "/services/2d-animations",
+        "to": "/services",
+        "status": 301
+      },
+      {
+        "from": "/services/devops",
+        "to": "/services/devops-mlops",
+        "status": 301
+      }
+    ],
+    "robots": true,
+    "llms": true
+  },
+  "accessibility": [
+    {
+      "route": "/",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/services/enterprise-product-development",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/about/industries/entertainment-media",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/about/case-studies/astro-sri-guru",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/about/technologies",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/insights/enterprise-ai-assistant-evaluation",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/kuroaxe/contact",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "open consultation",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/services/enterprise-product-development",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/about/industries/entertainment-media",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/about/case-studies/astro-sri-guru",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/about/technologies",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/insights/enterprise-ai-assistant-evaluation",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "/kuroaxe/contact",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "route": "open consultation",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "interactionChecks": [
+    {
+      "width": 390,
+      "heroDelayedModuleShift": 0,
+      "initialLogo": {
+        "x": 110.8882827758789,
+        "y": 42.20000076293945,
+        "width": 168.22344207763672,
+        "height": 48.29999923706055
+      },
+      "dockedLogo": {
+        "x": 20,
+        "y": 15,
+        "width": 146.28125,
+        "height": 42
+      },
+      "headerDialog": true,
+      "chatSafeRendering": true,
+      "chatHandoff": true,
+      "actual404": true
+    },
+    {
+      "width": 1440,
+      "heroDelayedModuleShift": 0,
+      "initialLogo": {
+        "x": 611.6203002929688,
+        "y": 48,
+        "width": 216.7593994140625,
+        "height": 56.69999694824219
+      },
+      "dockedLogo": {
+        "x": 64.796875,
+        "y": 19,
+        "width": 160.5625,
+        "height": 42
+      },
+      "headerDialog": true,
+      "chatSafeRendering": true,
+      "chatHandoff": true,
+      "actual404": true
+    }
+  ],
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "lighthouse": [
+    {
+      "name": "before-home-desktop",
+      "url": "http://127.0.0.1:4174/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 413.57515,
+        "largest-contentful-paint": 413.57515,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.006012264509789738
+      }
+    },
+    {
+      "name": "before-home-mobile",
+      "url": "http://127.0.0.1:4174/",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1961.6820147552517,
+        "largest-contentful-paint": 1961.6820147552517,
+        "total-blocking-time": 10,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "home-desktop",
+      "url": "http://127.0.0.1:4173/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 408.0615,
+        "largest-contentful-paint": 408.0615,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.006012264509789738
+      }
+    },
+    {
+      "name": "home-mobile",
+      "url": "http://127.0.0.1:4173/",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1960.2501,
+        "largest-contentful-paint": 1960.2501,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "service-ai",
+      "url": "http://127.0.0.1:4173/services/generative-ai-llm-engineering",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1665.75605,
+        "largest-contentful-paint": 1665.75605,
+        "total-blocking-time": 2,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "service-product",
+      "url": "http://127.0.0.1:4173/services/mobile-application-development",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1666.3939,
+        "largest-contentful-paint": 1666.3939,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "service-enterprise",
+      "url": "http://127.0.0.1:4173/services/enterprise-product-development",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1514.9989,
+        "largest-contentful-paint": 1514.9989,
+        "total-blocking-time": 2,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "service-design",
+      "url": "http://127.0.0.1:4173/services/ui-ux-design",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1514.7878500000002,
+        "largest-contentful-paint": 1514.7878500000002,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "service-platform",
+      "url": "http://127.0.0.1:4173/services/cloud-engineering",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1514.13535,
+        "largest-contentful-paint": 1514.13535,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "service-advanced",
+      "url": "http://127.0.0.1:4173/services/embedded-systems-firmware-engineering",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1665.85855,
+        "largest-contentful-paint": 1665.85855,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "industry",
+      "url": "http://127.0.0.1:4173/about/industries/entertainment-media",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1514.0895,
+        "largest-contentful-paint": 1514.0895,
+        "total-blocking-time": 0.5,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "case-study",
+      "url": "http://127.0.0.1:4173/about/case-studies/astro-sri-guru",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1513.10255,
+        "largest-contentful-paint": 1513.10255,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      }
+    },
+    {
+      "name": "contact",
+      "url": "http://127.0.0.1:4173/contact",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1512.0522999999998,
+        "largest-contentful-paint": 1512.0522999999998,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      }
+    }
+  ]
+}

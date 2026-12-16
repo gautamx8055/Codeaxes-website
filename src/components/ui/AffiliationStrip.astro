@@ -14,8 +14,9 @@ const { affiliations } = Astro.props;
 
 <section id="partners" class="affiliation-strip" aria-labelledby="affiliation-title">
   <div class="affiliation-inner">
-    <h2 id="affiliation-title">Partners & platforms</h2>
-    <ul aria-label="Technology partners and platforms">
+    <h2 id="affiliation-title">AI platforms in the technology ecosystem</h2>
+    <p class="affiliation-note">Platform names identify technology options. They do not imply formal vendor partnerships.</p>
+    <ul aria-label="AI technology platforms">
       {affiliations.map((affiliation) => (
         <li>
           <span class="affiliation-mark"><img src={withBase(affiliation.logo)} srcset={affiliation.srcset} alt="" width="80" height="48" loading="lazy" decoding="async" /></span>
@@ -45,6 +46,8 @@ const { affiliations } = Astro.props;
     font-size: 0.95rem;
     font-weight: 600;
   }
+
+  .affiliation-note { margin: -0.4rem 0 1.3rem; color: #ffffff; font-size: 0.8rem; line-height: 1.6; }
 
   .affiliation-inner ul {
     display: grid;

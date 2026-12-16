@@ -1,0 +1,117 @@
+[
+  {
+    "slug": "education",
+    "name": "Education",
+    "summary": "Custom learning platforms, student management systems, virtual classrooms, analytics dashboards, and secure digital infrastructure supporting modern educational institutions globally."
+  },
+  {
+    "slug": "games-sports",
+    "name": "Games & Sports",
+    "summary": "Scalable gaming platforms, sports management systems, fan engagement apps, streaming analytics, and performance tracking solutions for sports organizations."
+  },
+  {
+    "slug": "it-security-cybersecurity",
+    "name": "IT Security & Cybersecurity",
+    "summary": "Cyber risk management, compliance platforms, incident monitoring, secure architectures, and data protection systems aligned with global security standards."
+  },
+  {
+    "slug": "real-estate",
+    "name": "Real Estate",
+    "summary": "Property management platforms, CRM for brokers, asset tracking, lease automation, and data-driven insights for real estate businesses."
+  },
+  {
+    "slug": "entertainment-media",
+    "name": "Entertainment & Media",
+    "summary": "Content management systems, OTT platforms, audience analytics, monetization tools, and scalable digital media infrastructure."
+  },
+  {
+    "slug": "travel-tourism",
+    "name": "Travel & Tourism",
+    "summary": "Booking engines, travel management platforms, experience marketplaces, partner integrations, and analytics-driven travel operations systems."
+  },
+  {
+    "slug": "aviation",
+    "name": "Aviation",
+    "summary": "Flight operations support, crew scheduling, compliance documentation systems, passenger experience platforms, and aviation data analytics."
+  },
+  {
+    "slug": "government-public-sector",
+    "name": "Government & Public Sector",
+    "summary": "Citizen service portals, secure communication platforms, workflow automation, compliance systems, and digital governance solutions."
+  },
+  {
+    "slug": "manufacturing",
+    "name": "Manufacturing",
+    "summary": "ERP-lite systems, production planning, inventory control, procurement platforms, automation tools, and operational analytics."
+  },
+  {
+    "slug": "healthcare-life-sciences",
+    "name": "Healthcare & Life Sciences",
+    "summary": "Healthcare operations platforms, scheduling systems, compliance tools, care management software, and secure patient data workflows."
+  },
+  {
+    "slug": "finance-accounting",
+    "name": "Finance & Accounting",
+    "summary": "Financial operations software, reconciliation systems, expense automation, reporting dashboards, and audit-ready accounting platforms."
+  },
+  {
+    "slug": "banking-fintech",
+    "name": "Banking & FinTech",
+    "summary": "Digital banking platforms, compliance systems, transaction processing, customer onboarding, and secure financial technology solutions."
+  },
+  {
+    "slug": "retail-e-commerce",
+    "name": "Retail & eCommerce",
+    "summary": "Order management, inventory systems, POS platforms, omnichannel commerce tools, and customer analytics solutions."
+  },
+  {
+    "slug": "logistics-supply-chain",
+    "name": "Logistics & Supply Chain",
+    "summary": "Supply chain visibility platforms, fleet tracking, warehouse management, risk analytics, and logistics optimization software."
+  },
+  {
+    "slug": "automotive-mobility",
+    "name": "Automotive & Mobility",
+    "summary": "Connected vehicle systems, manufacturing optimization platforms, dealer management tools, and mobility analytics solutions."
+  },
+  {
+    "slug": "energy-ev-mobility",
+    "name": "Energy & EV Mobility",
+    "summary": "EV fleet management, charging infrastructure platforms, energy analytics, maintenance systems, and sustainability reporting tools."
+  },
+  {
+    "slug": "esg-sustainability",
+    "name": "ESG & Sustainability",
+    "summary": "Carbon accounting platforms, ESG data collection, regulatory reporting systems, audit-ready dashboards, and sustainability analytics."
+  },
+  {
+    "slug": "legal-compliance-tech",
+    "name": "Legal & Compliance Tech",
+    "summary": "Contract lifecycle management, document automation, compliance tracking, risk management, and regulatory workflow platforms."
+  },
+  {
+    "slug": "hr-workforce-management",
+    "name": "HR & Workforce Management",
+    "summary": "Employee onboarding systems, payroll platforms, workforce scheduling, compliance reporting, and HR analytics tools."
+  },
+  {
+    "slug": "events-ticketing",
+    "name": "Events & Ticketing",
+    "summary": "Event discovery platforms, ticketing systems, seat management, QR validation, and organizer analytics dashboards."
+  },
+  {
+    "slug": "marketplace-subscription-platforms",
+    "name": "Marketplace & Subscription Platforms",
+    "summary": "Consultation marketplaces, creator platforms, subscription billing systems, wallet integrations, and revenue analytics solutions."
+  },
+  {
+    "slug": "restaurants-food-tech",
+    "name": "Restaurants & Food Tech",
+    "summary": "Reservation systems, order management, POS integrations, inventory control, and customer engagement platforms."
+  },
+  {
+    "slug": "agriculture-agritech",
+    "name": "Agriculture & AgriTech",
+    "summary": "Farm management systems, yield tracking, resource optimization, supply chain tools, and agricultural analytics platforms."
+  }
+]

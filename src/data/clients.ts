@@ -1,6 +1,7 @@
 import type { Client } from '../types';
+import approvals from './publication-approvals.json';
 
-export const clients: Client[] = [
+const suppliedClients: Client[] = [
   { name: 'DLF', sector: 'Real estate' },
   { name: 'Disney', sector: 'Media and entertainment' },
   { name: 'MINI', sector: 'Automotive' },
@@ -12,3 +13,5 @@ export const clients: Client[] = [
   { name: 'WD', sector: 'Data storage' },
   { name: 'Zepto', sector: 'Commerce and delivery' },
 ];
+
+export const clients = suppliedClients.filter(client => (approvals.approvedClientNames as string[]).includes(client.name));

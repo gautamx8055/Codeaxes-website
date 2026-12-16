@@ -5,8 +5,12 @@ import Header from '../components/chrome/Header.astro';
 import Footer from '../components/chrome/Footer.astro';
 import ChatWidget from '../components/islands/ChatWidget.astro';
 import ScrollEffects from '../components/islands/ScrollEffects.astro';
+import ConsultationDialog from '../components/islands/ConsultationDialog.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import PrivacyChoices from '../components/islands/PrivacyChoices.astro';
 import brandIcon from '../assets/brand/codeaxes-icon.png';
 import manropeFont from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { getImage } from 'astro:assets';
 
 type Props = {
   title: string;
@@ -15,9 +19,11 @@ type Props = {
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   heroIntro?: boolean;
+  index?: boolean;
 };
 
-const { title, description, path, type, jsonLd, heroIntro = false } = Astro.props;
+const { title, description, path, type, jsonLd, heroIntro = false, index = path !== '/404' && path !== '/careers/role' } = Astro.props;
+const touchIcon = await getImage({ src: brandIcon, width: 180, height: 180, format: 'png', fit: 'contain' });
 ---
 
 <!doctype html>
@@ -26,9 +32,10 @@ const { title, description, path, type, jsonLd, heroIntro = false } = Astro.prop
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/png" href={brandIcon.src} />
+    <link rel="apple-touch-icon" sizes="180x180" href={touchIcon.src} />
     <link rel="preload" href={manropeFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="generator" content={Astro.generator} />
-    <Seo title={title} description={description} path={path} type={type} jsonLd={jsonLd} />
+    <Seo title={title} description={description} path={path} type={type} jsonLd={jsonLd} index={index} />
     {heroIntro && (
       <script is:inline>
         (() => {
@@ -54,8 +61,10 @@ const { title, description, path, type, jsonLd, heroIntro = false } = Astro.prop
     <a class="skip-link" href="#main">Skip to main content</a>
     <ScrollEffects />
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main">{path !== '/' && path !== '/404' && <Breadcrumbs path={path} title={title} />}<slot /></main>
     <Footer />
+    <ConsultationDialog />
+    <PrivacyChoices />
     <ChatWidget />
   </body>
 </html>

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { readJsonObject, RequestInputError } from '../../../lib/request-input';
 import { createJob, isJobBrand, isJobsAuthorized, jobsApiKey, jobsCorsHeaders, listJobs } from '../../../lib/jobs';
 
 export const prerender = false;
@@ -30,7 +31,7 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
   try {
-    const body = (await request.json()) as Record<string, unknown>;
+    const body = await readJsonObject(request, 64_000);
     const result = await createJob(body);
     if ('errors' in result && result.errors) {
       return new Response(JSON.stringify({ error: 'Invalid job posting.', errors: result.errors }), {
@@ -39,7 +40,8 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
     return new Response(JSON.stringify({ job: result.job }), { status: 'updated' in result && result.updated ? 200 : 201, headers });
-  } catch {
-    return new Response(JSON.stringify({ error: 'Invalid JSON payload.' }), { status: 400, headers });
+  } catch (error) {
+    if (error instanceof RequestInputError) return new Response(JSON.stringify({ error: error.message }), { status: error.status, headers });
+    return new Response(JSON.stringify({ error: 'Unable to save this job right now.' }), { status: 503, headers });
   }
 };

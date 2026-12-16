@@ -1,0 +1,43 @@
+---
+import { withBase } from '../../lib/seo';
+const candidate = String(import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || '').trim();
+const measurementId = /^G-[A-Z0-9]+$/.test(candidate) ? candidate : '';
+---
+<div class="privacy-banner" data-cookie-banner hidden role="region" aria-labelledby="privacy-banner-title">
+  <div><p id="privacy-banner-title">Your privacy choices</p><p>Optional analytics help us understand visits and enquiries. Essential website features work without them. <a href={withBase('/privacy')}>Privacy notice</a>.</p></div>
+  <div class="privacy-actions"><button type="button" data-cookie-reject>Essential only</button><button type="button" data-cookie-accept>Allow analytics</button><button type="button" data-cookie-settings>Preferences</button></div>
+</div>
+<dialog class="privacy-dialog" id="privacy-choices" data-privacy-dialog data-measurement-id={measurementId} aria-labelledby="privacy-title" aria-describedby="privacy-description">
+  <h2 id="privacy-title">Privacy preferences</h2>
+  <p id="privacy-description">Choose whether this site may use optional cookie-based analytics. Your choice does not affect enquiry forms or access to the website.</p>
+  <p class="privacy-essential"><strong>Essential features</strong><span>Privacy preferences, requested forms, and website security.</span><span>Always available</span></p>
+  <label class="privacy-option"><input type="checkbox" data-cookie-analytics disabled={!measurementId} /><span><strong>Optional analytics</strong><span>Visit and enquiry-conversion measurement. Contact details and project briefs are not included in conversion events.</span></span></label>
+  {!measurementId && <p>No optional cookie-based analytics are currently configured.</p>}
+  <p>Hosting providers may supply separate cookieless service measurements. Details are in the <a href={withBase('/privacy')}>privacy notice</a>.</p>
+  <div class="privacy-actions"><button type="button" data-cookie-save>Save preferences</button><button type="button" data-cookie-close>Close</button></div>
+  <p data-cookie-status role="status" aria-live="polite"></p>
+</dialog>
+<script>
+  import { initPrivacyChoices } from './privacy-choices';
+  initPrivacyChoices();
+</script>
+<style>
+  .privacy-banner[hidden] { display: none; }
+  .privacy-banner { position: fixed; left: 1rem; bottom: 1rem; z-index: 95; display: grid; gap: 1rem; width: min(42rem, calc(100% - 2rem)); border: 1px solid #dce4ef; border-radius: 1rem; background: white; color: #12141c; box-shadow: 0 12px 50px #10254329; padding: 1.25rem; }
+  .privacy-banner p { margin: 0; color: #4b5870; font-size: 0.85rem; line-height: 1.65; }
+  .privacy-banner #privacy-banner-title { margin-bottom: 0.5rem; color: #12141c; font-weight: 650; }
+  .privacy-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+  .privacy-actions button { min-height: 2.75rem; border: 1px solid #cdd7e5; border-radius: 0.55rem; background: #f4f7fb; color: #102543; padding: 0.6rem 0.85rem; font: inherit; font-size: 0.85rem; font-weight: 550; cursor: pointer; }
+  .privacy-actions button:hover { border-color: #2f62a8; }
+  :is(.privacy-banner, .privacy-dialog) a { color: #245b9b; text-decoration: underline; text-underline-offset: 3px; }
+  .privacy-dialog { width: min(36rem, calc(100% - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; overflow-y: auto; border: 1px solid #dce4ef; border-radius: 1.15rem; background: white; color: #12141c; padding: 1.5rem; }
+  .privacy-dialog::backdrop { background: #10254399; }
+  .privacy-dialog h2 { margin: 0 0 1rem; color: #12141c; font-size: 1.55rem; font-weight: 550; line-height: 1.25; }
+  .privacy-dialog p { margin: 1rem 0; color: #4b5870; font-size: 0.85rem; line-height: 1.75; }
+  .privacy-essential { display: grid; gap: 0.4rem; border-top: 1px solid #dce4ef; border-bottom: 1px solid #dce4ef; padding-block: 1rem; }
+  .privacy-essential strong, .privacy-option strong { color: #12141c; font-weight: 650; }
+  .privacy-option { display: flex; align-items: flex-start; gap: 0.8rem; padding-block: 0.5rem; cursor: pointer; }
+  .privacy-option input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: #2f62a8; }
+  .privacy-option > span { display: grid; gap: 0.5rem; color: #4b5870; font-size: 0.85rem; line-height: 1.65; }
+  :is(.privacy-banner, .privacy-dialog) :focus-visible { outline: 2px solid #2f62a8; outline-offset: 4px; }
+</style>

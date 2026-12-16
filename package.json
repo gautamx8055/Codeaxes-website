@@ -14,7 +14,8 @@
     "verify:header": "node scripts/verify-header-behavior.mjs",
     "verify:forms": "node scripts/verify-formspree.mjs",
     "verify:vercel": "node scripts/verify-vercel-build.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "verify:security": "node scripts/verify-request-safety.mjs"
   },
   "dependencies": {
     "@astrojs/netlify": "^8.2.9",
@@ -44,5 +45,14 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
+    "css-what": "^8.1.0",
+    "tar": "^8.1.9",
+    "minimatch": "^11.0.13",
+    "glob": "^14.0.7"
   }
 }

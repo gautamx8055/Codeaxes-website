@@ -20,9 +20,18 @@ export async function submitFormspree(form: HTMLFormElement, data: FormData, opt
   form.setAttribute('aria-busy', 'true');
   options.status.textContent = 'Sending…';
 
+  // Keep attribution useful without including query strings or visitor PII.
+  if (typeof window !== 'undefined') {
+    const page = `${window.location.origin}${window.location.pathname}`;
+    data.set('landing_page', page);
+    data.set('page_path', window.location.pathname);
+    if (!data.has('lead_source')) data.set('lead_source', String(data.get('form_type') || 'Website enquiry'));
+  }
+
   try {
     const response = await fetch(form.action, {
       method: 'POST',
+      signal: typeof AbortSignal !== 'undefined' ? AbortSignal.timeout(15_000) : undefined,
       body: data,
       headers: { Accept: 'application/json' },
     });
@@ -43,6 +52,11 @@ export async function submitFormspree(form: HTMLFormElement, data: FormData, opt
       options.status.textContent = messages.join(' ') || (typeof payload?.error === 'string' ? payload.error : `Could not send your submission. Please try again or email ${options.fallbackEmail}.`);
       return;
     }
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('codeaxes:lead', { detail: {
+      formType: String(data.get('form_type') || 'Website enquiry'),
+      source: String(data.get('lead_source') || ''),
+      path: window.location.pathname,
+    } }));
     form.reset();
     options.status.textContent = options.successMessage;
   } catch {

@@ -100,7 +100,7 @@ const voiceLooks = [
     </div>
   </section>
 
-  <section class="border-y border-white/10" aria-label="Client trust">
+  <section class="border-y border-white/10" aria-label="Creative sectors">
     <div class="shell py-14 lg:py-16">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <p class="kicker">{home.trust.kicker}</p>
@@ -348,7 +348,7 @@ const voiceLooks = [
     </div>
   </section>
 
-  <section class="relative overflow-hidden bg-ink">
+  {home.results.length > 0 && (  <section class="relative overflow-hidden bg-ink">
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       <div class="absolute right-0 top-10 h-80 w-80 rounded-full bg-turquoise/20 blur-3xl"></div>
       <JazzScribble tone="dark" />
@@ -383,9 +383,9 @@ const voiceLooks = [
         }
       </ul>
     </div>
-  </section>
+  </section>)}
 
-  <section class="theme-ivory relative">
+  {testimonials.length > 0 && (  <section class="theme-ivory relative">
     <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <div class="absolute -left-8 bottom-8 h-72 w-72 rounded-full bg-turquoise/15 blur-3xl"></div>
       <JazzScribble />
@@ -426,7 +426,7 @@ const voiceLooks = [
         }
       </div>
     </div>
-  </section>
+  </section>)}
 
   <CtaBand title={home.cta.title} body={home.cta.body} kicker={home.cta.kicker} />
 </BaseLayout>

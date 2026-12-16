@@ -3,50 +3,21 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/ui/PageHero.astro';
 import Section from '../../../components/ui/Section.astro';
 import CatalogueFilter from '../../../components/ui/CatalogueFilter.astro';
-import { findTechnology, technologies } from '../../../data/technologies';
-import { technologyCatalogue, catalogueCounts } from '../../../data/catalogue';
+import TechnologyCategoryPanel from '../../../components/ui/TechnologyCategoryPanel.astro';
+import { technologies } from '../../../data/technologies';
+import { technologyReadiness } from '../../../data/technology-readiness';
 import { withBase } from '../../../lib/seo';
 import CtaBand from '../../../components/ui/CtaBand.astro';
 import { site } from '../../../data/site';
 import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
-
-const legacyAnchors: Record<string, string> = {
-  frontend: 'frontend-web-technologies', backend: 'backend-application-frameworks',
-  mobile: 'mobile-application-technologies', cloud: 'cloud-computing-infrastructure',
-  data: 'data-engineering-analytics', testing: 'testing-validation-quality-engineering',
-};
 ---
-
-<BaseLayout title="Technologies" description="The complete Codeaxes technology stack across 24 categories: software, AI, data, cloud, enterprise platforms, cybersecurity, embedded systems, robotics, simulation, and advanced computing." path="/about/technologies">
-  <PageHero eyebrow="Technology ecosystem" title="The tools behind every axis." body={`${catalogueCounts.technologyCategories} categories spanning software, enterprise, and advanced engineering. Explore the technologies and platforms that support our work.`} layout="rail" />
-  <nav class="catalogue-jump" aria-label="Technology categories">
-    {technologyCatalogue.map((category, index) => <a href={`#${category.id}`}><span>{String(index + 1).padStart(2, '0')}</span>{category.name}</a>)}
-  </nav>
+<BaseLayout title="Core technologies, specialist engineering and R&D" description="Explore Codeaxes’ technology catalogue by delivery context: core software platforms, specialist engineering tools, and emerging technology research topics." path="/about/technologies">
+  <PageHero eyebrow="Technology ecosystem" title="The right tools for the actual requirement." body="Core platforms, specialist engineering, and R&D are different kinds of work. Explore the catalogue with that distinction in view." layout="rail" />
+  <nav class="catalogue-jump" aria-label="Technology capability types">{technologyReadiness.map(tier => <a href={`#${tier.id}`}>{tier.title}</a>)}</nav>
   <CatalogueFilter label="Find a technology or platform" placeholder="Search Python, SAP, robotics, quantum…" />
-  <div class="catalogue-grid mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:px-5 md:grid-cols-2 md:px-8 md:py-16">
-    {technologyCatalogue.map((category, index) => (
-      <article id={category.id} data-catalogue-entry class="catalogue-panel">
-        {Object.entries(legacyAnchors).filter(([, target]) => target === category.id).map(([old]) => <span id={old} class="catalogue-anchor" aria-hidden="true" />)}
-        <p class="kicker mb-4">{String(index + 1).padStart(2, '0')} / Technology</p>
-        <h2 class="font-display mb-6 text-2xl text-paper sm:text-3xl">{category.name}</h2>
-        {category.sections.map((section) => (
-          <div class="mt-5 first:mt-0">
-            {section.name && <h3 class="mb-3 text-sm font-semibold text-axis">{section.name}</h3>}
-            <ul class="catalogue-chips">
-              {section.items.map((name) => {
-                const tech = findTechnology(name);
-                return <li>{tech ? <a href={withBase(`/about/technologies/${tech.slug}`)} class="catalogue-tech"><TechnologyLogo name={name} /><span>{name}<span aria-hidden="true"> ↗</span></span></a> : <span class="catalogue-tech"><TechnologyLogo name={name} /><span>{name}</span></span>}</li>;
-              })}
-            </ul>
-          </div>
-        ))}
-      </article>
-    ))}
-  </div>
-  <Section id="engineering-notes" eyebrow="Engineering notes" title="A closer look at the stack." kicker="Read our existing technology guides for architecture choices, use cases, benefits, and trade-offs." tone="muted" split>
-    <ul class="catalogue-chips">
-      {technologies.map((tech) => <li><a href={withBase(`/about/technologies/${tech.slug}`)} class="catalogue-tech"><TechnologyLogo name={tech.name} /><span>{tech.name}<span aria-hidden="true"> ↗</span></span></a></li>)}
-    </ul>
+  {technologyReadiness.map((tier, index) => <div data-catalogue-group><Section id={tier.id} title={tier.title} kicker={tier.description} tone={index % 2 === 0 ? 'muted' : 'ink'}><div class="catalogue-grid grid gap-5 md:grid-cols-2">{tier.categories.map(category => <TechnologyCategoryPanel category={category} readiness={tier.title} />)}</div></Section></div>)}
+  <Section id="engineering-notes" eyebrow="Engineering notes" title="A closer look at selected technologies." kicker="Read about architecture choices, use cases, benefits, and trade-offs. Guides explain technology choices; they do not establish vendor accreditation." tone="muted" split>
+    <ul class="catalogue-chips">{technologies.map(tech => <li><a href={withBase(`/about/technologies/${tech.slug}`)} class="catalogue-tech"><TechnologyLogo name={tech.name} /><span>{tech.name}<span aria-hidden="true"> ↗</span></span></a></li>)}</ul>
   </Section>
   <CtaBand title="Choose the stack around the problem." primary={site.cta.primary} />
 </BaseLayout>

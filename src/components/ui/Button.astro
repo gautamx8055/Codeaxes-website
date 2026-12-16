@@ -14,6 +14,13 @@ type Props = Omit<HTMLAttributes<'a'>, 'href' | 'type'> & {
 
 const { href, variant = 'primary', type = 'button', external = false, class: className, ...attributes } = Astro.props;
 const resolvedHref = href ? withBase(href) : undefined;
+const consultation = href?.split(/[?#]/)[0] === '/contact' && !external && attributes['data-consultation-open'] !== false;
+if (consultation) {
+  attributes['data-consultation-open'] = true;
+  attributes['data-astro-prefetch'] = 'false';
+  attributes['aria-haspopup'] = 'dialog';
+  attributes['aria-controls'] = 'consultation-dialog';
+}
 
 const classes = {
   primary: 'btn-sheen text-white',

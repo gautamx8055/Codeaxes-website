@@ -95,7 +95,7 @@ import { organizationGraph } from "../../kuroaxe/lib/schema";
     </div>
   </section>
 
-  <section>
+  {about.team.length > 0 && (  <section>
     <div class="shell py-24 lg:py-32">
       <p class="kicker">Roster</p>
       <h2 class="display mt-5 max-w-3xl text-5xl">The people in the pitch stay on the work.</h2>
@@ -115,11 +115,11 @@ import { organizationGraph } from "../../kuroaxe/lib/schema";
       </ul>
       <p class="mt-8 text-xs text-bone">{about.note}</p>
     </div>
-  </section>
+  </section>)}
 
   <section class="border-y border-white/10">
     <div class="shell py-16">
-      <p class="kicker">Selected houses</p>
+      <p class="kicker">Brand worlds</p>
       <ul class="mt-8 grid grid-cols-2 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
         {
           home.trust.marks.map((mark) => (

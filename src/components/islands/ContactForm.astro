@@ -1,146 +1,173 @@
 ---
 import { serviceGroups, getServicesByGroup } from '../../data/services';
+import { industries } from '../../data/industries';
 import { site } from '../../data/site';
+import { withBase, absoluteUrl } from '../../lib/seo';
 import { FORMSPREE_ENDPOINT } from '../../lib/formspree';
+type Props = { prefix?: string; source?: string; consultation?: boolean };
+const { prefix = '', source = 'Contact page', consultation = false } = Astro.props;
+const fieldId = (name: string) => prefix ? `${prefix}-${name}` : name;
 ---
 
-<form class="grid gap-5" data-contact-form data-fallback-email={site.email} action={FORMSPREE_ENDPOINT} method="POST">
+<form class="enquiry-form" data-contact-form data-consultation-form={consultation || undefined} data-fallback-email={site.email} action={FORMSPREE_ENDPOINT} method="POST">
   <input type="hidden" name="brand" value="Codeaxes" />
-  <input type="hidden" name="form_type" value="Project enquiry" />
-  <input type="hidden" name="subject" value="Codeaxes project enquiry" />
-  <div class="grid gap-5 md:grid-cols-2">
-    <div>
-      <label class="mb-2 block text-sm text-paper" for="name">Name</label>
-      <input id="name" name="name" autocomplete="name" required class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper" />
-      <p class="mt-1 hidden text-sm text-danger" data-error-for="name"></p>
+  <input type="hidden" name="form_type" value={consultation ? 'Consultation request' : 'Project enquiry'} />
+  <input type="hidden" name="subject" value={consultation ? 'Codeaxes consultation request' : 'Codeaxes project enquiry'} />
+  <input type="hidden" name="lead_source" value={source} />
+  <input type="hidden" name="landing_page" value={absoluteUrl(Astro.url.pathname)} />
+  <input type="hidden" name="page_path" value={Astro.url.pathname} />
+  <div class="enquiry-grid">
+    <div class="enquiry-field">
+      <label for={fieldId('name')}>Name</label>
+      <input id={fieldId('name')} name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your full name" />
+      <p class="enquiry-error" hidden data-error-for="name"></p>
     </div>
-    <div>
-      <label class="mb-2 block text-sm text-paper" for="email">Business email</label>
-      <input id="email" name="email" type="email" autocomplete="email" required class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper" />
-      <p class="mt-1 hidden text-sm text-danger" data-error-for="email"></p>
+    <div class="enquiry-field">
+      <label for={fieldId('email')}>Business email</label>
+      <input id={fieldId('email')} name="email" type="email" autocomplete="email" required maxlength="180" placeholder="you@company.com" />
+      <p class="enquiry-error" hidden data-error-for="email"></p>
     </div>
-    <div>
-      <label class="mb-2 block text-sm text-paper" for="company">Company</label>
-      <input id="company" name="company" autocomplete="organization" required class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper" />
-      <p class="mt-1 hidden text-sm text-danger" data-error-for="company"></p>
+    <div class="enquiry-field">
+      <label for={fieldId('company')}>Company</label>
+      <input id={fieldId('company')} name="company" autocomplete="organization" required minlength="2" maxlength="160" placeholder="Company name" />
+      <p class="enquiry-error" hidden data-error-for="company"></p>
     </div>
-    <div>
-      <label class="mb-2 block text-sm text-paper" for="phone">Phone</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel" class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper" />
-      <p class="mt-1 hidden text-sm text-danger" data-error-for="phone"></p>
+    <div class="enquiry-field">
+      <label for={fieldId('phone')}>Phone <span>(optional)</span></label>
+      <input id={fieldId('phone')} name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Include country code" />
+      <p class="enquiry-error" hidden data-error-for="phone"></p>
     </div>
-    <div>
-      <label class="mb-2 block text-sm text-paper" for="service">Service interest</label>
-      <select id="service" name="service" required class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper">
+    <div class="enquiry-field">
+      <label for={fieldId('industry')}>Industry</label>
+      <select id={fieldId('industry')} name="industry" required>
+        <option value="">Select an industry</option>
+        {industries.map((industry) => <option value={industry.slug}>{industry.name}</option>)}
+        <option value="not-sure">Other / not sure yet</option>
+      </select>
+      <p class="enquiry-error" hidden data-error-for="industry"></p>
+    </div>
+    <div class="enquiry-field">
+      <label for={fieldId('service')}>Service interest</label>
+      <select id={fieldId('service')} name="service" required>
         <option value="">Select a service</option>
-        {serviceGroups.map((group) => (
-          <optgroup label={group.name}>
-            {getServicesByGroup(group.id).map((service) => <option value={service.slug}>{service.name}</option>)}
-          </optgroup>
-        ))}
+        {serviceGroups.map((group) => <optgroup label={group.name}>{getServicesByGroup(group.id).map((service) => <option value={service.slug}>{service.name}</option>)}</optgroup>)}
         <option value="not-sure">Not sure yet</option>
       </select>
-      <p class="mt-1 hidden text-sm text-danger" data-error-for="service"></p>
+      <p class="enquiry-error" hidden data-error-for="service"></p>
     </div>
-    <div>
-      <label class="mb-2 block text-sm text-paper" for="budget">Estimated budget</label>
-      <select id="budget" name="budget" required class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper">
-        <option value="">Select a range</option>
-        <option value="under-50k">Under 50k</option>
-        <option value="50-150k">50k-150k</option>
-        <option value="150-400k">150k-400k</option>
-        <option value="400k-plus">400k+</option>
+    <div class="enquiry-field">
+      <label for={fieldId('budget')}>Estimated budget <span>(optional)</span></label>
+      <select id={fieldId('budget')} name="budget">
+        <option value="">Discuss during discovery</option>
+        <option value="under-50k">Under USD 50,000</option>
+        <option value="50-150k">USD 50,000–150,000</option>
+        <option value="150-400k">USD 150,000–400,000</option>
+        <option value="400k-plus">USD 400,000+</option>
         <option value="undecided">To be scoped</option>
       </select>
-      <p class="mt-1 hidden text-sm text-danger" data-error-for="budget"></p>
+      <p class="enquiry-error" hidden data-error-for="budget"></p>
+    </div>
+    <div class="enquiry-field">
+      <label for={fieldId('timeline')}>Project timeline</label>
+      <select id={fieldId('timeline')} name="timeline" required>
+        <option value="">Select timing</option>
+        <option value="asap">As soon as practical</option>
+        <option value="quarter">This quarter</option>
+        <option value="half">In the next six months</option>
+        <option value="exploring">Exploring</option>
+      </select>
+      <p class="enquiry-error" hidden data-error-for="timeline"></p>
     </div>
   </div>
-  <div>
-    <label class="mb-2 block text-sm text-paper" for="timeline">Timeline</label>
-    <select id="timeline" name="timeline" required class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper">
-      <option value="">Select timing</option>
-      <option value="asap">As soon as we can staff it</option>
-      <option value="quarter">This quarter</option>
-      <option value="half">In the next six months</option>
-      <option value="exploring">Exploring</option>
-    </select>
-    <p class="mt-1 hidden text-sm text-danger" data-error-for="timeline"></p>
+  <div class="enquiry-field">
+    <label for={fieldId('details')}>Project requirement</label>
+    <textarea id={fieldId('details')} name="details" required minlength="20" maxlength="4000" rows="4" placeholder="What would you like to build or improve?"></textarea>
+    <p class="enquiry-error" hidden data-error-for="details"></p>
   </div>
-  <div>
-    <label class="mb-2 block text-sm text-paper" for="details">Project details</label>
-    <textarea id="details" name="details" required minlength="20" rows="6" class="w-full rounded-xl border border-line bg-void px-3 py-3 text-paper"></textarea>
-    <p class="mt-1 hidden text-sm text-danger" data-error-for="details"></p>
+  <div class="enquiry-consent">
+    <input id={fieldId('consent')} name="enquiry_consent" type="checkbox" value="yes" required />
+    <label for={fieldId('consent')}>I agree that Codeaxes may use these details to respond to this enquiry. <a href={withBase('/privacy')}>Privacy notice</a>.</label>
   </div>
-  <p class="text-sm text-mist">We use this enquiry to prepare a discovery conversation. Do not send secrets or personal health information.</p>
-  <input class="hidden" tabindex="-1" autocomplete="off" name="_gotcha" aria-hidden="true" />
-  <button type="submit" class="btn-sheen inline-flex h-11 cursor-pointer items-center justify-center rounded-xl px-5 text-[15px] font-medium text-white">
-    Send enquiry
-  </button>
-  <p class="text-sm text-mist" data-form-status aria-live="polite"></p>
+  <p class="enquiry-error" hidden data-error-for="enquiry_consent"></p>
+  <p class="enquiry-note">Please leave out passwords, payment details, and sensitive personal information.</p>
+  <input class="enquiry-trap" tabindex="-1" autocomplete="off" name="_gotcha" aria-hidden="true" />
+  <button type="submit" class:list={['btn-sheen enquiry-submit', consultation && 'consultation-submit']}>{consultation ? 'Request consultation' : 'Send enquiry'}</button>
+  <p class="enquiry-status" data-form-status data-consultation-status={consultation || undefined} role="status" aria-live="polite"></p>
 </form>
 
 <script>
   import { submitFormspree } from '../../lib/formspree';
-
-  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  const status = form?.querySelector<HTMLElement>('[data-form-status]');
-  if (form) form.noValidate = true;
-
-  const showErrors = (errors: Record<string, string>) => {
-    form?.querySelectorAll<HTMLElement>('[data-error-for]').forEach((node) => {
-      const field = node.getAttribute('data-error-for') ?? '';
-      const message = errors[field];
-      node.textContent = message ?? '';
-      node.classList.toggle('hidden', !message);
-      const input = form.querySelector<HTMLElement>(`[name="${field}"]`);
-      input?.setAttribute('aria-invalid', String(Boolean(message)));
-      if (input && !node.id) node.id = `contact-error-${field}`;
-      input?.setAttribute('aria-describedby', node.id);
-    });
-  };
-
-  const validate = (data: FormData) => {
-    const errors: Record<string, string> = {};
-    const name = String(data.get('name') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
-    const company = String(data.get('company') ?? '').trim();
-    const phone = String(data.get('phone') ?? '').trim();
-    const service = String(data.get('service') ?? '');
-    const budget = String(data.get('budget') ?? '');
-    const timeline = String(data.get('timeline') ?? '');
-    const details = String(data.get('details') ?? '').trim();
-    if (name.length < 2) errors.name = 'Enter your name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter a valid business email.';
-    if (company.length < 2) errors.company = 'Enter your company.';
-    if (phone && phone.replace(/\D/g, '').length < 7) errors.phone = 'Enter a reachable phone number or leave this blank.';
-    if (!service) errors.service = 'Choose a service, or “Not sure yet”.';
-    if (!budget) errors.budget = 'Choose a budget range or “To be scoped”.';
-    if (!timeline) errors.timeline = 'Choose a timeline.';
-    if (details.length < 20) errors.details = 'Add enough detail for a useful first conversation.';
-    return errors;
-  };
-
-  form?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const errors = validate(data);
-    showErrors(errors);
-    if (Object.keys(errors).length) {
-      status && (status.textContent = 'Fix the highlighted fields and send again.');
-      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-      return;
-    }
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(form => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
     if (!status) return;
-    const fallbackEmail = form.dataset.fallbackEmail;
-    if (!fallbackEmail) {
-      status.textContent = 'Contact details are unavailable. Please try again later.';
-      return;
+    form.noValidate = true;
+    const showErrors = (errors: Record<string, string>) => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach(node => {
+        const field = node.dataset.errorFor ?? '';
+        const message = errors[field];
+        node.textContent = message ?? '';
+        node.hidden = !message;
+        const input = form.elements.namedItem(field);
+        if (!(input instanceof HTMLElement)) return;
+        node.id ||= `${input.id}-error`;
+        input.setAttribute('aria-describedby', node.id);
+        input.setAttribute('aria-invalid', String(Boolean(message)));
+      });
+    };
+    const params = new URLSearchParams(location.search);
+    for (const name of ['service', 'industry']) {
+      const select = form.elements.namedItem(name), value = params.get(name);
+      if (select instanceof HTMLSelectElement && value && Array.from(select.options).some(option => option.value === value)) select.value = value;
     }
-    await submitFormspree(form, data, {
-      status,
-      successMessage: `Received. We will reply with a discovery slot. If you need us sooner, email ${fallbackEmail}.`,
-      fallbackEmail,
-      onFieldErrors: showErrors,
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const value = (name: string) => String(data.get(name) ?? '').trim();
+      const errors: Record<string, string> = {};
+      if (value('name').length < 2) errors.name = 'Enter your name.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) errors.email = 'Enter a valid business email.';
+      if (value('company').length < 2) errors.company = 'Enter your company.';
+      const digits = value('phone').replace(/\D/g, '');
+      if (value('phone') && (digits.length < 7 || digits.length > 15 || !/^[+\d\s().-]+$/.test(value('phone')))) errors.phone = 'Enter a reachable phone number, or leave this blank.';
+      for (const name of ['industry', 'service', 'timeline']) if (!value(name)) errors[name] = `Choose ${name === 'industry' ? 'an industry' : `a ${name}`}.`;
+      if (value('details').length < 20) errors.details = 'Add at least 20 characters about your project.';
+      if (value('enquiry_consent') !== 'yes') errors.enquiry_consent = 'Please confirm we may respond to your enquiry.';
+      showErrors(errors);
+      if (Object.keys(errors).length) {
+        status.textContent = 'Please correct the highlighted fields.';
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+      const fallbackEmail = form.dataset.fallbackEmail;
+      if (!fallbackEmail) return;
+      await submitFormspree(form, data, {
+        status,
+        successMessage: `Thank you. We’ve received your enquiry and will reply by email. You can also reach us at ${fallbackEmail}.`,
+        fallbackEmail,
+        onFieldErrors: showErrors,
+      });
+      if (form.closest('dialog[open]') && document.hasFocus() && document.activeElement === document.body) form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus({ preventScroll: true });
     });
   });
 </script>
+
+<style>
+  .enquiry-form { display: grid; min-width: 0; gap: 1.1rem; text-align: left; }
+  .enquiry-grid { display: grid; gap: 1rem; }
+  .enquiry-field { display: grid; min-width: 0; gap: 0.45rem; align-content: start; }
+  .enquiry-field label { color: var(--paper); font-size: 0.85rem; font-weight: 600; }
+  .enquiry-field label span { color: var(--mist); font-weight: 400; }
+  .enquiry-field :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 2.85rem; border: 1px solid var(--line); border-radius: 0.65rem; background: var(--void); color: var(--paper); padding: 0.7rem 0.8rem; font: inherit; font-size: 1rem; }
+  .enquiry-field textarea { resize: vertical; }
+  .enquiry-field [aria-invalid='true'] { border-color: var(--danger, #b42318); }
+  .enquiry-error { margin: 0; color: var(--danger, #b42318); font-size: 0.8rem; }
+  .enquiry-consent { display: flex; align-items: flex-start; gap: 0.7rem; }
+  .enquiry-consent input { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; flex: 0 0 auto; accent-color: var(--axis); }
+  .enquiry-consent label { color: var(--mist); font-size: 0.8rem; line-height: 1.7; cursor: pointer; }
+  .enquiry-consent a { color: var(--axis); text-decoration: underline; text-underline-offset: 3px; }
+  .enquiry-note, .enquiry-status { margin: 0; color: var(--mist); font-size: 0.8rem; line-height: 1.65; }
+  .enquiry-submit { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0.7rem 1.2rem; border-radius: 0.7rem; color: white; font-size: 0.95rem; font-weight: 550; cursor: pointer; }
+  .enquiry-submit:disabled { opacity: 0.6; cursor: wait; }
+  .enquiry-status:empty, .enquiry-trap { display: none; }
+  @media (min-width: 600px) { .enquiry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

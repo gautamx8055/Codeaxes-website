@@ -1,286 +1,142 @@
 ---
-import { footerNav } from '../../data/navigation';
 import { site } from '../../data/site';
+import { serviceGroups } from '../../data/services';
+import { industries } from '../../data/industries';
+import { caseStudies } from '../../data/case-studies';
 import { withBase } from '../../lib/seo';
 import { FORMSPREE_ENDPOINT } from '../../lib/formspree';
+import Button from '../ui/Button.astro';
 
 const year = new Date().getFullYear();
+const groups = [
+  { title: 'Company', links: [
+    { label: 'About Codeaxes', href: '/about' }, { label: 'How we work', href: '/#process' },
+    { label: 'Our clients', href: '/about/clients' }, { label: 'Careers', href: '/careers' },
+    { label: 'Contact', href: '/contact' }, { label: 'FAQs', href: '/faq' },
+  ] },
+  { title: 'Services', links: serviceGroups.map(group => ({ label: group.name, href: `/services#${group.id}` })), more: { label: 'All services', href: '/services' } },
+  { title: 'Portfolio', links: caseStudies.slice(0, 4).map(study => ({ label: study.title, href: `/about/case-studies/${study.slug}` })), more: { label: 'Explore the work', href: '/about/case-studies' } },
+  { title: 'Technologies', links: [
+    { label: 'Artificial intelligence', href: '/about/technologies#artificial-intelligence-machine-learning' },
+    { label: 'Generative AI', href: '/about/technologies#generative-ai-llm-agentic-ai' },
+    { label: 'Cloud platforms', href: '/about/technologies#cloud-computing-infrastructure' },
+    { label: 'Cybersecurity', href: '/about/technologies#cybersecurity-digital-trust' },
+    { label: 'Web technologies', href: '/about/technologies#frontend-web-technologies' },
+    { label: 'Mobile technologies', href: '/about/technologies#mobile-application-technologies' },
+  ], more: { label: 'Technology ecosystem', href: '/about/technologies' } },
+  { title: 'Industries', links: industries.filter(industry => /education|healthcare|banking|retail|logistics|media|entertainment/.test(industry.slug)).slice(0, 6).map(industry => ({ label: industry.name, href: `/about/industries/${industry.slug}` })), more: { label: 'All industries', href: '/about/industries' } },
+  { title: 'Resources', links: [
+    { label: 'Engineering insights', href: '/insights' }, { label: 'Delivery approach', href: '/#process' },
+    { label: 'Privacy notice', href: '/privacy' }, { label: 'Website terms', href: '/terms' },
+    { label: 'Sitemap', href: '/sitemap' },
+  ] },
+];
 ---
 
 <footer class="site-footer">
-  <div class="footer-top">
-    <div class="footer-lead">
-      <h2>
-        Engineering
-        <span>ambitious products.</span>
-      </h2>
-      <p>Share the constraint. We’ll come back with a discovery plan.</p>
-      <form data-newsletter data-fallback-email={site.email} action={FORMSPREE_ENDPOINT} method="POST">
-        <input type="hidden" name="brand" value="Codeaxes" />
-        <input type="hidden" name="form_type" value="Product notes signup" />
-        <input type="hidden" name="subject" value="Codeaxes product notes signup" />
-        <label class="sr-only" for="newsletter-email">Work email for product notes</label>
-        <input class="hidden" tabindex="-1" autocomplete="off" name="_gotcha" aria-hidden="true" />
-        <input
-          id="newsletter-email"
-          name="email"
-          type="email"
-          required
-          placeholder="Work email"
-          autocomplete="email"
-        />
-        <button type="submit">Notes</button>
-      </form>
-      <p data-newsletter-status aria-live="polite"></p>
+  <div class="footer-inner">
+    <div class="footer-invitation">
+      <div><h2>Have a challenge worth solving?</h2><p>Bring the requirement. We’ll work through the engineering.</p></div>
+      <Button href="/contact" data-consultation-source="Footer consultation">Talk to an engineer</Button>
     </div>
-
-    <nav aria-label="Footer">
-      {
-        footerNav.map((link) => (
-          <a href={withBase(link.href)}>{link.label}</a>
-        ))
-      }
-      <a href={site.kuroaxe.url}>{site.kuroaxe.name}</a>
+    <nav class="footer-directory" aria-label="Footer">
+      {groups.map(group => (
+        <div class="footer-group">
+          <p class="footer-heading">{group.title}</p>
+          <ul>{group.links.map(link => <li><a href={withBase(link.href)}>{link.label}</a></li>)}</ul>
+          {'more' in group && group.more && <a class="footer-more" href={withBase(group.more.href)}>{group.more.label}<span aria-hidden="true">↗</span></a>}
+        </div>
+      ))}
     </nav>
-
-    <address>
-      <p>
-        {site.address.line1}<br />
-        {site.address.city}, {site.address.region} {site.address.postal}<br />
-        {site.address.country}
-      </p>
-      <p>
-        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+    <div class="footer-connect">
+      <address>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
         <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>
-      </p>
-      <p class="footer-social">
-        {
-          Object.entries(site.social).map(([name, href]) => (
-            <a href={href} target="_blank" rel="noopener noreferrer">
-              {name}
-            </a>
-          ))
-        }
-      </p>
-    </address>
+        <p>{site.address.line1}<br />{site.address.city}, {site.address.region} {site.address.postal}<br />{site.address.country}</p>
+        <p>{site.hours}</p>
+      </address>
+      <div class="footer-notes">
+        <p class="footer-heading">Product notes, occasionally.</p>
+        <p>Engineering ideas and practical lessons, sent by email.</p>
+        <form data-newsletter data-fallback-email={site.email} action={FORMSPREE_ENDPOINT} method="POST">
+          <input type="hidden" name="brand" value="Codeaxes" />
+          <input type="hidden" name="form_type" value="Product notes signup" />
+          <input type="hidden" name="subject" value="Codeaxes product notes signup" />
+          <input type="hidden" name="lead_source" value="Footer product notes" />
+          <label class="sr-only" for="newsletter-email">Email for product notes</label>
+          <input class="footer-trap" tabindex="-1" autocomplete="off" name="_gotcha" aria-hidden="true" />
+          <input id="newsletter-email" name="email" type="email" required placeholder="Your email address" autocomplete="email" />
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="footer-note-privacy">By subscribing, you request product notes. <a href={withBase('/privacy')}>Privacy notice</a>.</p>
+        <p data-newsletter-status aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer-partner">
+      <div><p class="footer-heading">Engineering and growth, connected.</p><p>Explore marketing services from our partner brand.</p></div>
+      <a href={site.kuroaxe.url}><strong>Kuroaxe</strong><span>Brand strategy, creative & performance <span aria-hidden="true">↗</span></span></a>
+    </div>
+    <div class="footer-legal">
+      <p>© {year} {site.legalName}. All rights reserved.</p>
+      <div class="footer-social">{Object.entries(site.social).map(([name, href]) => <a href={href} target="_blank" rel="noopener noreferrer">{name}<span class="sr-only"> (opens in a new tab)</span></a>)}</div>
+      <div><a href={withBase('/privacy')}>Privacy</a><a href={withBase('/terms')}>Terms</a><a href={withBase('/sitemap')}>Sitemap</a><button type="button" data-cookie-settings>Cookie preferences</button></div>
+    </div>
   </div>
-
-  <p class="footer-legal">
-    <span>© {year} {site.legalName}. All rights reserved.</span>
-    <span>
-      <a href={site.kuroaxe.url}>{site.kuroaxe.name}</a>
-      . {site.kuroaxe.label}
-    </span>
-  </p>
-
-  <div class="footer-word" aria-hidden="true">
-    <p>CODEAXES</p>
-  </div>
+  <div class="footer-word" aria-hidden="true"><p>CODEAXES</p></div>
 </footer>
 
 <script>
   import { submitFormspree } from '../../lib/formspree';
-
   const form = document.querySelector<HTMLFormElement>('[data-newsletter]');
   const status = document.querySelector<HTMLElement>('[data-newsletter-status]');
-  form?.addEventListener('submit', async (event) => {
+  form?.addEventListener('submit', async event => {
     event.preventDefault();
     const fallbackEmail = form.dataset.fallbackEmail;
-    const email = String(new FormData(form).get('email') ?? '').trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      status && (status.textContent = 'Enter a valid work email.');
-      return;
-    }
-    if (!status) return;
-    if (!fallbackEmail) {
-      status.textContent = 'Contact details are unavailable. Please try again later.';
-      return;
-    }
-    await submitFormspree(form, new FormData(form), {
-      status,
-      successMessage: 'Thank you. Your request for product notes has been received.',
-      fallbackEmail,
-    });
+    const data = new FormData(form);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get('email') ?? '').trim())) { if (status) status.textContent = 'Enter a valid email address.'; return; }
+    if (!status || !fallbackEmail) return;
+    await submitFormspree(form, data, { status, successMessage: 'Thank you. Your request for product notes has been received.', fallbackEmail });
   });
 </script>
 
 <style>
-  .site-footer {
-    overflow: hidden;
-    background: #f7f9fc;
-    color: var(--paper);
-  }
-
-  .footer-top {
-    display: grid;
-    gap: 2.5rem;
-    max-width: 76rem;
-    margin: 0 auto;
-    padding: 4.5rem 1.25rem 0;
-  }
-
-  .footer-lead h2 {
-    margin: 0;
-    max-width: 11ch;
-    color: var(--paper);
-    font-size: clamp(2.7rem, 6.4vw, 5.4rem);
-    font-weight: 700;
-    letter-spacing: -0.055em;
-    line-height: 0.9;
-    text-transform: uppercase;
-  }
-
-  .footer-lead h2 span {
-    display: block;
-    background: linear-gradient(100deg, #2f62a8 0%, #3d944c 100%);
-    background-clip: text;
-    color: transparent;
-  }
-
-  .footer-lead > p {
-    max-width: 28rem;
-    margin: 1.25rem 0 0;
-    color: var(--mist);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  .footer-lead form {
-    display: flex;
-    gap: 0.5rem;
-    max-width: 24rem;
-    margin-top: 1.4rem;
-  }
-
-  .footer-lead input[type='email'] {
-    min-width: 0;
-    min-height: 2.75rem;
-    flex: 1;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: #ffffff;
-    padding: 0.4rem 1rem;
-    color: var(--paper);
-    font-size: 1rem;
-  }
-
-  .footer-lead button {
-    min-height: 2.75rem;
-    cursor: pointer;
-    border: 0;
-    border-radius: 999px;
-    background: #12141c;
-    padding: 0.4rem 1rem;
-    color: #ffffff;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  .footer-lead [data-newsletter-status] {
-    min-height: 1.25rem;
-    margin: 0.55rem 0 0;
-    color: var(--mist);
-    font-size: 0.85rem;
-  }
-
-  .site-footer nav,
-  .site-footer address {
-    display: grid;
-    align-content: start;
-    gap: 0.7rem;
-    font-style: normal;
-  }
-
-  .site-footer nav a,
-  .site-footer address a,
-  .site-footer address p {
-    color: var(--mist);
-    font-size: 0.95rem;
-    line-height: 1.45;
-  }
-
-  .site-footer nav a:hover,
-  .site-footer address a:hover {
-    color: var(--paper);
-  }
-
-  .site-footer address a[href^='mailto:'],
-  .site-footer address a[href^='tel:'] {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-  }
-
-  .footer-social {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
-    margin-top: 0.4rem;
-    text-transform: capitalize;
-  }
-
-  .footer-legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.5rem;
-    justify-content: space-between;
-    max-width: 76rem;
-    margin: 3rem auto 0;
-    padding: 0 1.25rem;
-    color: var(--mist);
-    font-size: 0.78rem;
-  }
-
-  .footer-legal a {
-    color: var(--paper);
-  }
-
-  .footer-word {
-    /* Reveal about 85% of the letterforms while retaining the cropped edge. */
-    height: calc(0.675 * clamp(5.4rem, 20.5vw, 22rem));
-    margin-top: 1.5rem;
-    overflow: hidden;
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .footer-word p {
-    margin: 0;
-    color: transparent;
-    font-family: var(--font-display);
-    font-size: clamp(5.4rem, 20.5vw, 22rem);
-    font-weight: 700;
-    letter-spacing: -0.07em;
-    line-height: 0.78;
-    text-align: center;
-    white-space: nowrap;
-    -webkit-text-stroke: clamp(1px, 0.14vw, 2px) rgb(18 20 28 / 72%);
-  }
-
-  @media (min-width: 900px) {
-    .footer-top {
-      grid-template-columns: minmax(0, 1.5fr) auto auto;
-      align-items: start;
-      gap: 4rem;
-      padding: 5.5rem 2rem 0;
-    }
-
-    .footer-legal {
-      padding: 0 2rem;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .site-footer {
-      padding-bottom: 0;
-    }
-
-    .footer-top {
-      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
-    }
-
-    .footer-legal {
-      margin-top: 0;
-    }
-  }
+  .site-footer { overflow: hidden; background: linear-gradient(155deg, #071626, #0c2947 62%, #153e71); color: #e7effa; }
+  .footer-inner { max-width: 82rem; margin: auto; padding: 3rem 1.25rem 0; }
+  .footer-invitation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid #ffffff24; }
+  .footer-invitation h2 { max-width: 23ch; margin: 0; font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.25; color: white; }
+  .footer-invitation p { margin-top: 0.65rem; color: #c4d3e6; font-size: 0.95rem; }
+  .footer-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; padding: 2.5rem 0; }
+  .footer-group { min-width: 0; }
+  .footer-heading { margin: 0 0 0.85rem; color: white; font-size: 0.95rem; font-weight: 650; }
+  .footer-group ul { margin: 0; padding: 0; list-style: none; }
+  .footer-group a { display: flex; align-items: center; min-height: 2.75rem; padding-block: 0.4rem; color: #c4d3e6; font-size: 0.85rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .site-footer a:hover { color: white; }
+  .site-footer a:focus-visible, .site-footer button:focus-visible { outline: 2px solid #a9d6ff; outline-offset: 5px; }
+  .footer-group .footer-more { align-items: baseline; gap: 0.6rem; margin-top: 0.75rem; color: white; text-decoration: underline; text-underline-offset: 4px; }
+  .footer-connect { display: grid; gap: 2rem; padding: 2.5rem 0; border-top: 1px solid #ffffff24; }
+  .footer-connect address { display: grid; align-content: start; justify-items: start; gap: 0.55rem; font-style: normal; font-size: 0.85rem; line-height: 1.7; color: #c4d3e6; }
+  .footer-connect address a { display: inline-flex; align-items: center; min-height: 2.75rem; color: white; overflow-wrap: anywhere; }
+  .footer-connect address p { margin: 0; }
+  .footer-notes > p:not(.footer-heading) { color: #c4d3e6; font-size: 0.85rem; }
+  .footer-notes form { display: flex; gap: 0.5rem; margin-top: 1rem; max-width: 27rem; }
+  .footer-notes input[type='email'] { min-width: 0; flex: 1; min-height: 2.85rem; border: 1px solid #ffffff59; border-radius: 0.6rem; background: #ffffff0b; padding: 0.7rem 0.8rem; color: white; font: inherit; font-size: 1rem; }
+  .footer-notes input::placeholder { color: #c4d3e6; opacity: 1; }
+  .footer-notes button { min-height: 2.85rem; border-radius: 0.6rem; background: white; color: #102543; padding: 0.65rem 0.85rem; font-weight: 650; font-size: 0.85rem; cursor: pointer; }
+  .footer-notes .footer-note-privacy { margin-top: 0.7rem; max-width: 50ch; font-size: 0.75rem; line-height: 1.7; }
+  .footer-note-privacy a { text-decoration: underline; text-underline-offset: 3px; }
+  .footer-trap { display: none; }
+  [data-newsletter-status] { margin-top: 0.6rem; line-height: 1.6; }
+  .footer-partner { display: grid; gap: 1.5rem; align-items: center; padding: 1.75rem 0; border-top: 1px solid #ffffff24; border-bottom: 1px solid #ffffff24; }
+  .footer-partner p:not(.footer-heading) { color: #c4d3e6; font-size: 0.85rem; }
+  .footer-partner > a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border: 1px solid #ffffff2b; border-radius: 0.85rem; background: #ffffff09; padding: 1.3rem 1.5rem; }
+  .footer-partner strong { color: white; font-size: 1.5rem; letter-spacing: -0.04em; }
+  .footer-partner a > span { color: #c4d3e6; font-size: 0.8rem; }
+  .footer-legal { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-top: 1.5rem; color: #c4d3e6; font-size: 0.75rem; }
+  .footer-legal > div { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .footer-legal a { display: inline-flex; align-items: center; min-height: 2.75rem; text-transform: capitalize; }
+  .footer-legal button { min-height: 2.75rem; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .footer-word { height: calc(0.48 * clamp(5.4rem, 20.5vw, 22rem)); margin-top: 1.5rem; overflow: hidden; pointer-events: none; user-select: none; }
+  .footer-word p { margin: 0; color: transparent; font-family: var(--font-display); font-size: clamp(5.4rem, 20.5vw, 22rem); font-weight: 700; letter-spacing: -0.07em; line-height: 0.78; text-align: center; white-space: nowrap; -webkit-text-stroke: clamp(1px, 0.14vw, 2px) #e7effa70; }
+  @media (min-width: 700px) { .footer-directory { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } .footer-connect { grid-template-columns: 1fr 1fr; gap: 3rem; } .footer-partner { grid-template-columns: 1fr 1.15fr; gap: 3rem; } }
+  @media (min-width: 1150px) { .footer-inner { padding: 4rem 2rem 0; } .footer-directory { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; padding-block: 3rem; } }
 </style>

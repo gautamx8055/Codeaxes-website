@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
 import { serviceGroups } from '../data/services';
-import { technologyCatalogue } from '../data/catalogue';
+import { technologyCatalogue, catalogueCounts } from '../data/catalogue';
 import { affiliations } from '../data/affiliations';
 import { clientLogos } from '../data/client-logos';
 import { caseStudies } from '../data/case-studies';
@@ -29,7 +29,7 @@ import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
 
 <BaseLayout
   title={site.name}
-  description="Codeaxes connects AI, product engineering, enterprise solutions, experience design, digital engineering, and advanced engineering across 18 industries."
+  description={`Codeaxes develops enterprise software, AI applications, cybersecurity controls, and digital platforms across ${catalogueCounts.industries} industry areas. Discuss your project.`}
   path="/"
   heroIntro
 >
@@ -86,9 +86,9 @@ import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
     <EngagementOverview />
   </Section>
 
-  <ClientLogoStrip clients={clientLogos} />
+  {clientLogos.length > 0 && <ClientLogoStrip clients={clientLogos} />}
 
-  <Section id="stack" index="07" tone="ink" eyebrow="Technology" title="An ecosystem we can actually operate." kicker="A connected technology ecosystem across 24 categories. Explore a few of the foundations, or browse the complete catalogue." split>
+  <Section id="stack" index="07" tone="ink" eyebrow="Technology" title="Technology chosen around your requirements." kicker="Explore core software platforms, specialist engineering tools, and emerging research topics. Scope and technology choices are confirmed during discovery." split>
     <div class="tech-groups">
       {
         technologyCatalogue.filter((category) => ['frontend-web-technologies', 'generative-ai-llm-agentic-ai', 'data-engineering-analytics', 'cloud-computing-infrastructure', 'embedded-systems-firmware-engineering', 'digital-twins-simulation-spatial-computing'].includes(category.id)).map((category) => (
@@ -114,12 +114,12 @@ import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
   </Section>
 
   <div class="home-close">
-    <Section id="voices" index="08" padBottom="tight" eyebrow="Testimonials" title="How teams describe the work.">
+    {testimonials.length > 0 && <Section id="voices" index="08" padBottom="tight" eyebrow="Testimonials" title="How teams describe the work.">
       <TestimonialSlider items={testimonials} />
       <div class="mt-8 text-center">
         <Button href="/about/testimonials" variant="secondary">All testimonials</Button>
       </div>
-    </Section>
+    </Section>}
 
     <CtaBand
       blend

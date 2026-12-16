@@ -1,4 +1,5 @@
 import type { CaseStudy } from '../types';
+import approvals from './publication-approvals.json';
 
 const portfolioStudies: Omit<CaseStudy, 'related'>[] = [
   {
@@ -282,7 +283,7 @@ const portfolioStudies: Omit<CaseStudy, 'related'>[] = [
     industry: 'Enterprise events and live platform',
     services: ['digital-platforms-integration', 'saas-platform-engineering', 'software-engineering'],
     stack: ['React.js', 'Next.js', 'Node.js', 'PostgreSQL', 'Redis', 'AWS'],
-    summary: 'A virtual event platform supporting 5,000+ participants with live streaming, real-time engagement, and reward management.',
+    summary: 'A virtual event platform combining live streaming, real-time engagement, and reward management.',
     context: 'Large virtual events require more than video streaming. The platform needs to support simultaneous participants, live interactions, games, and rewards while giving organisers central operational control. Streaming and interactive activity need to work together without making event management fragmented.',
     contribution: 'Codeaxes developed an integrated virtual event platform with separate streaming and interaction layers. Participants could watch live sessions, engage through polls and games, and receive rewards, while organisers managed event activities centrally. The platform was designed to support an event audience of more than 5,000 participants.',
     technicalDetails: [
@@ -301,7 +302,7 @@ const portfolioStudies: Omit<CaseStudy, 'related'>[] = [
     industry: 'Enterprise events and high-scale platform',
     services: ['digital-platforms-integration', 'saas-platform-engineering', 'software-engineering'],
     stack: ['React.js', 'Next.js', 'Node.js', 'NestJS', 'PostgreSQL', 'AWS'],
-    summary: 'An enterprise virtual event platform supporting 15,000+ participants through streaming, real-time polls, games, and reward-based engagement.',
+    summary: 'An enterprise virtual event platform combining streaming, real-time polls, games, and reward-based engagement.',
     context: 'Managing an audience of more than 15,000 participants required reliable streaming, simultaneous user activity, and real-time engagement without overloading the platform. Organisers also needed a central place to manage event activities while attendees watched and participated.',
     contribution: 'Codeaxes developed an integrated event platform with separate streaming, application, and engagement layers. Participants could interact while organisers managed activities centrally. This division supported high-volume media delivery alongside polls, games, and participant activity.',
     technicalDetails: [
@@ -392,6 +393,7 @@ const portfolioStudies: Omit<CaseStudy, 'related'>[] = [
 
 export const caseStudies: CaseStudy[] = portfolioStudies.map((study) => ({
   ...study,
+  scale: (approvals.approvedCaseMetricSlugs as string[]).includes(study.slug) ? study.scale : undefined,
   related: portfolioStudies
     .filter((other) => other.industry === study.industry && other.slug !== study.slug)
     .slice(0, 3)

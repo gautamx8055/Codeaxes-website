@@ -1,6 +1,7 @@
 ---
 import { site } from "../content/site";
-import { kxAbsolute } from "../lib/paths";
+import { safeJson } from "../../lib/seo";
+import { kxAbsolute, fromMount } from "../lib/paths";
 
 interface Props {
   title: string;
@@ -13,12 +14,18 @@ interface Props {
 const { title, description, path, ogType = "website", index = true } = Astro.props;
 const canonical = kxAbsolute(path);
 const ogImage = kxAbsolute("/og.svg");
+const parts = fromMount(path).split('/').filter(Boolean);
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${kxAbsolute('/')}#website`, name: site.name, url: kxAbsolute('/'), inLanguage: 'en' },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, isPartOf: { '@id': `${kxAbsolute('/')}#website` }, inLanguage: 'en' },
+  ...(parts.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kuroaxe', item: kxAbsolute('/') }, ...parts.map((part, index) => ({ '@type': 'ListItem', position: index + 2, name: index === parts.length - 1 ? title : part.replace(/-/g, ' '), item: kxAbsolute('/' + parts.slice(0, index + 1).join('/')) }))] }] : []),
+];
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-{index && <link rel="canonical" href={canonical} />}
+<link rel="canonical" href={canonical} />
 <meta name="robots" content={index ? "index, follow" : "noindex, follow"} />
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={site.name} />
@@ -26,8 +33,10 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content="en_IN" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+
+{schema.map(node => <script type="application/ld+json" set:html={safeJson(node)} />)}

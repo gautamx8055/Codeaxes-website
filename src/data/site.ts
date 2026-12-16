@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Enterprise engineering. Intelligent systems.',
   url: siteUrl,
   locale: 'en_IN',
-  email: 'gautam@codeaxes.com',
+  email: 'codeaxesonly@gmail.com',
   phone: '+91 98991 24215',
   address: {
     line1: 'No. 1 & 2, A1 Block',

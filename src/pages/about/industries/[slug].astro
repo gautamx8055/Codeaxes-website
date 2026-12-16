@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import Section from '../../../components/ui/Section.astro';
+import Button from '../../../components/ui/Button.astro';
+import ServiceCard from '../../../components/ui/ServiceCard.astro';
+import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
+import CaseStudyCard from '../../../components/ui/CaseStudyCard.astro';
+import Accordion from '../../../components/ui/Accordion.astro';
+import CtaBand from '../../../components/ui/CtaBand.astro';
+import { industries, getIndustry, industryCaseStudies } from '../../../data/industries';
+import { getService } from '../../../data/services';
+import { getCaseStudiesBySlug } from '../../../data/case-studies';
+import { absoluteUrl, faqSchema } from '../../../lib/seo';
+import { site } from '../../../data/site';
+
+export function getStaticPaths() { return industries.map(industry => ({ params: { slug: industry.slug } })); }
+const industry = getIndustry(Astro.params.slug ?? '');
+if (!industry) throw new Error('Unknown industry');
+const relatedServices = industry.services.flatMap(slug => { const service = getService(slug); return service ? [service] : []; });
+const studies = getCaseStudiesBySlug(industryCaseStudies[industry.slug] || []);
+const faqs = [
+  { question: `What kinds of ${industry.name.toLowerCase()} software can you help scope?`, answer: `${industry.summary} Discovery identifies the specific users, workflow, data, and operational boundaries before a delivery proposal is agreed.` },
+  { question: `Can you integrate our existing ${industry.name.toLowerCase()} systems?`, answer: `Integration options include ${industry.integrations.join(', ')}. We review interface availability, permissions, data contracts, error handling, and ownership with your team before committing to the integration scope.` },
+  { question: 'How are cost and delivery times estimated?', answer: `The estimate depends on the workflows, data migration, integrations, assurance requirements, and rollout plan. For ${industry.name.toLowerCase()}, we start by mapping ${industry.workflows.map(workflow => workflow.title.toLowerCase()).join(' and ')}. The site does not publish fixed prices or guaranteed delivery dates.` },
+  { question: 'How do you approach security and regulatory requirements?', answer: 'We agree roles, access boundaries, audit records, data handling, retention, and operational controls during discovery. The client’s legal, compliance, and domain specialists confirm applicable requirements. Framework references describe design considerations and are not claims that Codeaxes holds a certification.' },
+  { question: 'Can we start with one workflow and expand later?', answer: `Yes. A bounded first release can focus on ${industry.workflows[0].title.toLowerCase()}. We define acceptance criteria, integration boundaries, and operational ownership before adding further workflows.` },
+];
+const delivery = [
+  { title: 'Understand the operating context', body: `Map the people, records, and exceptions behind ${industry.workflows[0].title.toLowerCase()}. Identify who owns each decision and which systems are authoritative.` },
+  { title: 'Design the system and integrations', body: `Agree the data model, access rules, and interfaces with ${industry.integrations.slice(0, 2).join(' and ')}. Validate uncertain dependencies before full implementation.` },
+  { title: 'Build and verify the workflow', body: `Deliver reviewable increments. Test ${industry.features.slice(0, 2).join(' and ').toLowerCase()}, exception paths, security controls, and data reconciliation.` },
+  { title: 'Roll out with operational ownership', body: 'Prepare migration checks, runbooks, monitoring, support responsibilities, and a feedback cycle. Expand scope against agreed operational priorities.' },
+];
+const path = `/about/industries/${industry.slug}`;
+const schema = { '@context': 'https://schema.org', '@type': 'Service', name: `${industry.name} software development`, description: industry.summary, url: absoluteUrl(path), provider: { '@type': 'Organization', name: site.name, url: site.url } };
+---
+
+<BaseLayout title={`${industry.name} software development`} description={industry.summary} path={path} jsonLd={[schema, faqSchema(faqs)]}>
+  <PageHero eyebrow="Industry solutions" title={`Software for ${industry.name.toLowerCase()}.`} body={industry.summary} layout="rail">
+    <Button slot="actions" href={`/contact?industry=${industry.slug}`}>Discuss your {industry.name.toLowerCase()} project</Button>
+    <Button slot="actions" href="#workflows" variant="secondary">Explore the workflows</Button>
+  </PageHero>
+  <Section id="workflows" eyebrow="Operating context" title="Start with the problem, then the platform." kicker={industry.problem} tone="muted" split>
+    <div class="grid gap-8 md:grid-cols-2">
+      {industry.workflows.map(workflow => <article class="border-t border-line pt-5"><h3 class="font-display text-2xl text-paper">{workflow.title}</h3><p class="mt-3 leading-relaxed text-mist">{workflow.body}</p></article>)}
+    </div>
+  </Section>
+  <Section eyebrow="Product requirements" title={`Features that support ${industry.name.toLowerCase()} operations.`}>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{industry.features.map(feature => <li class="rounded-xl border border-line p-5 text-paper">{feature}</li>)}</ul>
+  </Section>
+  <Section eyebrow="Connected systems" title="Integrations are part of the product." kicker="These are integration options to assess against your existing systems, provider access, data ownership, and contractual requirements." tone="muted" split>
+    <ul class="grid gap-4 sm:grid-cols-2">{industry.integrations.map(integration => <li class="border-t border-line py-4 text-paper">{integration}</li>)}</ul>
+  </Section>
+  <Section eyebrow="Development services" title={`Engineering for your ${industry.name.toLowerCase()} platform.`}>
+    <div class="grid gap-4 md:grid-cols-2">{relatedServices.map(service => <ServiceCard service={service} />)}</div>
+  </Section>
+  <Section eyebrow="Technology choices" title="A stack chosen for the operating environment." kicker="The architecture is agreed during discovery. Listing a platform does not imply a vendor partnership." tone="muted" split>
+    <ul class="flex flex-wrap gap-3">{industry.stack.map(name => <li class="inline-flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-paper"><TechnologyLogo name={name} />{name}</li>)}</ul>
+  </Section>
+  <Section eyebrow="Delivery approach" title={`From ${industry.name.toLowerCase()} requirements to operation.`}>
+    <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{delivery.map((step, index) => <li class="border-t border-line pt-5"><p class="mb-3 text-sm text-axis">{String(index + 1).padStart(2, '0')}</p><h3 class="font-display text-xl text-paper">{step.title}</h3><p class="mt-3 text-sm leading-relaxed text-mist">{step.body}</p></li>)}</ol>
+  </Section>
+  {studies.length > 0 && <Section eyebrow="Project profiles" title="Related systems and delivery context." tone="muted"><div class="grid gap-5 md:grid-cols-2">{studies.map(study => <CaseStudyCard study={study} />)}</div></Section>}
+  <Section eyebrow="Questions" title={`Planning a ${industry.name.toLowerCase()} project.`}><Accordion items={faqs} name={`industry-${industry.slug}`} /></Section>
+  <CtaBand title="Bring the workflow you want to improve." body="We’ll discuss what a useful first release should do, the systems it must connect, and how your team will operate it." primary={{ label: 'Request a consultation', href: `/contact?industry=${industry.slug}` }} secondary={{ label: 'All industry solutions', href: '/about/industries' }} />
+</BaseLayout>

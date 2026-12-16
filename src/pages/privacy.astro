@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Privacy notice for website enquiries and analytics" description="How Codeaxes handles website enquiries, product-note requests, assistant messages, technical service data, and optional analytics preferences." path="/privacy">
+  <PageHero eyebrow="Privacy" title="How this website uses your information." body="This notice describes the website’s enquiry, assistant, subscription, and analytics features. Contact us before sharing information that needs a specific data-processing agreement." layout="rail" />
+  <Section>
+    <article class="policy-body">
+      <section><h2>Who to contact</h2><p>Codeaxes operates this corporate website. Kuroaxe is the linked partner brand for marketing services. Privacy questions and requests can be sent to <a href={`mailto:${site.email}`}>{site.email}</a> or discussed at <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>.</p><address>{site.address.line1}, {site.address.city}, {site.address.region} {site.address.postal}, {site.address.country}.</address></section>
+      <section><h2>Enquiries and project briefs</h2><p>The enquiry forms collect the details you choose to provide: name, business email, company, optional phone, industry, service interest, project requirement, optional budget, and timeline. The page and enquiry source accompany the submission so the team can understand its context.</p><p>These details are used to respond to your request and discuss a possible engagement. The form asks you to confirm this use before sending. Please do not submit passwords, payment card details, patient records, or other sensitive information through a public form.</p></section>
+      <section><h2>Form processing and product notes</h2><p>Website forms submit to Formspree, which processes the form for the business. A product-notes subscription records your request for engineering-related email updates. You can ask to stop receiving them by contacting the email above.</p><p>Submitting a project enquiry does not select a newsletter subscription. We use the request type to distinguish project discussions from product-note requests.</p></section>
+      <section><h2>The website assistant</h2><p>Messages entered into Codeaxes AI are used to answer the question from published website information. If an external AI service is configured, the request and relevant conversation context may be processed by that provider. Avoid including confidential, sensitive, or unnecessary personal details.</p><p>The website assistant keeps the current conversation in browser memory. Choosing to share a project brief opens an enquiry form for review; your contact details are sent only when you complete and submit that form.</p></section>
+      <section><h2>Cookies, preferences, and analytics</h2><p>Essential browser storage can be used to remember your privacy choice and support requested website features. Optional Google Analytics is loaded only after you allow analytics. You can change that choice using Cookie preferences in the footer.</p><p>Hosting and security providers process technical service data. Cloudflare may also provide cookieless performance and traffic measurement through the hosting configuration. This is separate from optional cookie-based Google Analytics. See <a href="https://developers.cloudflare.com/web-analytics/about/">Cloudflare’s description of its Web Analytics service</a>.</p></section>
+      <section><h2>Providers, access, and retention</h2><p>Enquiry information is handled by the business and the service providers needed to process the request. Hosting, form-processing, email, and any configured AI or analytics providers have their own service and privacy terms. Processing locations and retention requirements should be discussed before sending information subject to special restrictions.</p><p>For access, correction, deletion, objection, or a question about retention, contact us with enough context to identify the request. We may need to verify the request and consider the applicable contractual or legal requirements.</p></section>
+      <section><h2>Changes to this notice</h2><p>This notice is updated as website features and processing arrangements change. For a specific project, the signed agreement and applicable data-processing terms should define the operational and confidentiality requirements.</p></section>
+    </article>
+  </Section>
+</BaseLayout>
+<style>
+  .policy-body { max-width: 48rem; margin: auto; color: var(--mist); }
+  .policy-body section + section { margin-top: 2.5rem; }
+  .policy-body h2 { margin-bottom: 1rem; color: var(--paper); font-size: 1.6rem; }
+  .policy-body p { margin-top: 1rem; line-height: 1.85; }
+  .policy-body address { margin-top: 1rem; font-style: normal; }
+  .policy-body a { color: var(--axis); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+</style>

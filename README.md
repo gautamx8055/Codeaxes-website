@@ -48,9 +48,9 @@ You do not need to hunt through page templates for copy. Change these modules:
 | --- | --- |
 | `src/data/site.ts` | Brand, contact, social, Kuroaxe URL |
 | `src/data/navigation.ts` | Footer navigation |
-| `src/components/chrome/Header.astro` | Codeaxes header categories and search index |
+| `src/components/chrome/Header.astro` | Codeaxes navigation and distinct practice destinations |
 | `src/kuroaxe/components/Header.astro` | Kuroaxe header categories and search index |
-| `src/data/client-catalogue.json` | Client's six service groups, 31 services, 18 industry solution lists, ten practices, and 24 technology categories |
+| `src/data/client-catalogue.json` | Client's six service groups, 31 services, 23 industry profiles, ten practices, and 24 technology categories |
 | `src/data/service-content.ts` | Descriptions, capabilities, and stacks for all service landing pages |
 | `src/data/services.ts` | Service groups and shared catalogue helpers |
 | `src/data/industries.ts` | Industry introductions and legacy anchors |
@@ -67,7 +67,7 @@ You do not need to hunt through page templates for copy. Change these modules:
 
 After edits, the corresponding pages and the chat assistant pick up the same source.
 
-Placeholder case-study outcomes and testimonials are **illustrative**. Replace them with licensed client material before production.
+Publication approvals are recorded in `src/data/publication-approvals.json`. Client marks, numerical case results, named testimonials, leadership, milestones, and awards stay out of public pages until supported and approved. Project diagrams explain documented scope and are not product screenshots.
 
 ## Codeaxes AI
 
@@ -119,7 +119,7 @@ Content-Type: application/json
   "responsibilities": ["Ship production features", "Review architecture and quality gates"],
   "requirements": ["Shipped multi-tenant or regulated software", "Clear written communication"],
   "compensation": "Competitive, role-dependent",
-  "applyEmail": "hello@codeaxes.com",
+  "applyEmail": "codeaxesonly@gmail.com",
   "status": "open"
 }
 ```
@@ -154,13 +154,14 @@ the links between both brands. Site links also support the GitHub Pages base pat
 - `/` Home
 - `/services` and `/services/[slug]`
 - `/about`, `/about/clients`, `/about/testimonials`, `/about/case-studies`, `/about/case-studies/[slug]`, `/about/industries`, `/about/technologies`, `/about/technologies/[slug]`
+- `/about/industries/[slug]`, `/insights`, `/insights/[slug]`, `/privacy`, `/terms`, `/sitemap`, `/llms.txt`
 - `/contact`, `/faq`, `/careers`, `/careers/[slug]`
 - `POST /api/chat`, `POST /api/contact`, `POST /api/newsletter`
 - `GET|POST /api/jobs`, `GET|PATCH|DELETE /api/jobs/[slug]`
 
 ## Design tokens
 
-Dark graphite/navy base with electric blue, violet, and cyan. Display type is Outfit; body is IBM Plex Sans; data labels are IBM Plex Mono. Tokens live in `src/styles/global.css`.
+White and pale blue surfaces with blue/green accents, a navy-to-blue directory footer, Manrope body/display type, and IBM Plex Mono labels. Tokens live in `src/styles/global.css`.
 
 ## Notes for production
 
@@ -170,7 +171,7 @@ Dark graphite/navy base with electric blue, violet, and cyan. Display type is Ou
 - To verify Vercel packaging locally, run `VERCEL=1 npm run build` followed by `npm run verify:vercel`. This checks both brands' pages and assets at the deployment root, redirects, API routing, and generated function startup. The generated `.vercel` folder is not committed.
 - The jobs JSON is included in Vercel functions for reads. Job changes that must survive deployments need a durable database/store; the existing local-file writer is intended for a persistent Node host.
 - Point `site` in `astro.config.mjs` at the real domain.
-- Codeaxes and Kuroaxe enquiry forms, the homepage hero’s consultation popup, and the Codeaxes product-notes signup submit directly to Formspree (`https://formspree.io/f/mgakoyol`). Each submission includes its brand and form type. The shared endpoint and submission handling live in `src/lib/formspree.ts`. The consultation popup opens from “Book consultation”; without JavaScript, that button opens the contact page. Native POST submission works without JavaScript on the contact pages. This does not depend on a Node server, so it works on static hosting.
+- Codeaxes and Kuroaxe enquiry forms, consultation popups throughout Codeaxes, and the Codeaxes product-notes signup submit directly to Formspree (`https://formspree.io/f/mgakoyol`). Each submission includes its brand and form type. The shared endpoint and submission handling live in `src/lib/formspree.ts`. The consultation popup opens from “Book consultation”; without JavaScript, that button opens the contact page. Native POST submission works without JavaScript on the contact pages. This does not depend on a Node server, so it works on static hosting.
 - The legacy `POST /api/contact` and `POST /api/newsletter` routes still validate and append to `data/inbox/` when a Node server is running; the website forms use Formspree instead.
-- Swap placeholder clients, quotes, and case studies.
+- Follow the [December client implementation plan and remaining dependencies](docs/client-improvement-plan.md).
 - GitHub Pages serves the static site. Careers are built from `data/jobs.json` at deploy time. The jobs API still needs a Node host if you want live posting without a rebuild.

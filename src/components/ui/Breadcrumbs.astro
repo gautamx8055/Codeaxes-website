@@ -1,0 +1,17 @@
+---
+import { breadcrumbsFor, withBase } from '../../lib/seo';
+type Props = { path: string; title: string };
+const { path, title } = Astro.props;
+const items = breadcrumbsFor(path, title);
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>{items.map((item, index) => <li>{index > 0 && <span aria-hidden="true">/</span>}{index === items.length - 1 ? <span aria-current="page">{item.label}</span> : <a href={withBase(item.href)}>{item.label}</a>}</li>)}</ol>
+</nav>
+<style>
+  .breadcrumbs { max-width: 76rem; margin: auto; padding: 1rem 1.25rem 0; font-size: 0.75rem; color: var(--mist); }
+  .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; list-style: none; margin: 0; padding: 0; }
+  .breadcrumbs li { display: inline-flex; align-items: center; gap: 0.7rem; }
+  .breadcrumbs a { display: inline-flex; min-height: 2rem; align-items: center; }
+  .breadcrumbs a:hover { color: var(--axis); text-decoration: underline; }
+  @media (min-width: 960px) { .breadcrumbs { padding-inline: 2rem; } }
+</style>

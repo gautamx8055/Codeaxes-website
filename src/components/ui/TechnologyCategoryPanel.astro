@@ -1,0 +1,20 @@
+---
+import { findTechnology } from '../../data/technologies';
+import { withBase } from '../../lib/seo';
+import TechnologyLogo from './TechnologyLogo.astro';
+type Props = { category: { id: string; name: string; sections: { name: string | null; items: string[] }[] }; readiness: string };
+const { category, readiness } = Astro.props;
+const legacyAnchors: Record<string, string> = { frontend: 'frontend-web-technologies', backend: 'backend-application-frameworks', mobile: 'mobile-application-technologies', cloud: 'cloud-computing-infrastructure', data: 'data-engineering-analytics', testing: 'testing-validation-quality-engineering' };
+---
+<article id={category.id} data-catalogue-entry class="catalogue-panel">
+  {Object.entries(legacyAnchors).filter(([, target]) => target === category.id).map(([old]) => <span id={old} class="catalogue-anchor" aria-hidden="true" />)}
+  <p class="mb-3 text-xs font-semibold text-axis">{readiness}</p>
+  <h3 class="font-display mb-6 text-2xl text-paper">{category.name}</h3>
+  {category.sections.map(section => <div class="mt-5 first:mt-0">
+    {section.name && <h4 class="mb-3 text-sm font-semibold text-axis">{section.name}</h4>}
+    <ul class="catalogue-chips">{section.items.map(name => {
+      const tech = findTechnology(name);
+      return <li>{tech ? <a href={withBase(`/about/technologies/${tech.slug}`)} class="catalogue-tech"><TechnologyLogo name={name} /><span>{name}<span aria-hidden="true"> ↗</span></span></a> : <span class="catalogue-tech"><TechnologyLogo name={name} /><span>{name}</span></span>}</li>;
+    })}</ul>
+  </div>)}
+</article>

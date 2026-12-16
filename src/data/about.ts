@@ -1,4 +1,9 @@
 import { catalogueCounts } from './catalogue';
+import approvals from './publication-approvals.json';
+
+export const companyMilestones = approvals.companyMilestones as { date: string; title: string; body: string }[];
+export const leadership = approvals.leadership as { name: string; role: string; bio: string; profileUrl?: string }[];
+export const awards = approvals.awards as { title: string; issuer: string; date: string; sourceUrl: string }[];
 
 export const aboutStory = {
   eyebrow: 'About Codeaxes',

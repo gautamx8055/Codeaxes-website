@@ -21,6 +21,6 @@ export const whyCodeaxes = [
   },
   {
     title: 'Support after launch',
-    body: 'The first production week is part of the engagement. We stay to stabilize, measure, and plan the next increment.',
+    body: 'Post-launch stabilisation, maintenance, and iteration can be scoped with clear responsibilities, capacity, and handover requirements.',
   },
 ];

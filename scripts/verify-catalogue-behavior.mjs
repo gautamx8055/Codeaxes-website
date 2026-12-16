@@ -14,7 +14,7 @@ try {
   const { composeAssistantReply } = await server.ssrLoadModule('/src/lib/assistant.ts');
   const { enquiryFromBody } = await server.ssrLoadModule('/src/lib/inbox.ts');
   const slugs = new Set(services.map((service) => service.slug));
-  const form = { name: 'Catalogue QA', company: 'Example', email: 'qa@example.com', budget: 'undecided', timeline: 'exploring', details: 'Testing catalogue validation without saving an enquiry.' };
+  const form = { name: 'Catalogue QA', company: 'Example', email: 'qa@example.com', industry: 'not-sure', enquiry_consent: 'yes', budget: 'undecided', timeline: 'exploring', details: 'Testing catalogue validation without saving an enquiry.' };
   for (const service of services) {
     const reply = composeAssistantReply(`Do you offer ${service.name}?`, knowledge);
     assert.equal(reply.sources[0]?.url, `/services/${service.slug}`, `Assistant misroutes ${service.name}`);

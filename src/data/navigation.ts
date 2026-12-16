@@ -19,7 +19,7 @@ export const primaryNav: NavItem[] = [
     href: '/about/industries',
     children: industries.map((industry) => ({
       label: industry.name,
-      href: `/about/industries#${industry.slug}`,
+      href: `/about/industries/${industry.slug}`,
     })),
   },
   {

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { insights } from '../../data/insights';
+import { withBase } from '../../lib/seo';
+---
+<BaseLayout title="Engineering insights for enterprise teams" description="Practical guides to enterprise AI evaluation, platform modernisation, and reliable system integration from the Codeaxes engineering perspective." path="/insights">
+  <PageHero eyebrow="Engineering insights" title="Decisions to make before the build." body="Practical notes for teams planning software, AI, and enterprise platform work." layout="rail" />
+  <Section title="Technical planning guides." tone="muted"><div class="grid gap-6 md:grid-cols-3">{insights.map(insight => <article class="border-t border-line pt-5"><p class="mb-3 text-xs text-mist">Engineering guide</p><h3 class="font-display text-2xl text-paper"><a href={withBase(`/insights/${insight.slug}`)}>{insight.title}</a></h3><p class="mt-4 text-sm leading-relaxed text-mist">{insight.summary}</p><a class="mt-4 inline-flex min-h-11 items-center text-sm text-axis underline underline-offset-4" href={withBase(`/insights/${insight.slug}`)}>Read the guide</a></article>)}</div></Section>
+  <CtaBand title="Apply the questions to your project." primary={{ label: 'Talk to an engineer', href: '/contact' }} />
+</BaseLayout>

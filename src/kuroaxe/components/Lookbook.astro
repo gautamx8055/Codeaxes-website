@@ -39,6 +39,7 @@ const total = String(plates.length).padStart(2, "0");
 
       <div class="lookbook-proof jazz-card relative text-ink">
         <span class="jazz-tape left-8" aria-hidden="true"></span>
+        <p class="mb-4 text-sm leading-relaxed text-ink/75">Original creative concepts, with proposed measurement criteria.</p>
         <p class="kicker-ink" data-lookbook-folio>01 / {total}</p>
 
         <div class="lookbook-index" role="tablist" aria-label="Lookbook plates">
@@ -85,7 +86,7 @@ const total = String(plates.length).padStart(2, "0");
                 </div>
                 <div>
                   <dt class="kicker-ink">{plate.metricLabel}</dt>
-                  <dd class="mt-2 font-display text-4xl font-extrabold text-orange-copy" data-count={plate.metric}>
+                  <dd class="mt-2 font-display text-xl font-extrabold text-orange-copy">
                     {plate.metric}
                   </dd>
                 </div>

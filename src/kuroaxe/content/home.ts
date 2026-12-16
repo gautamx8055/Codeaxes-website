@@ -10,10 +10,10 @@ export const home = {
     secondary: { label: "View the lookbook", href: kx("/#work") },
   },
   trust: {
-    kicker: "Selected houses",
+    kicker: "Brand worlds",
     statement:
-      "We keep a short roster by design. Campaigns remain confidential until a client wishes otherwise. The names below are representative of the standard we hold: heritage, hospitality, jewellery, automotive, and private travel.",
-    marks: ["Maison Lumen", "Northline", "Vespera", "Halcyon Motor", "Atelier No. 9", "Cairn"],
+      "Creative directions can be explored across fragrance, hospitality, jewellery, automotive, private travel, and culture. The lookbook presents original concept studies.",
+    marks: ["Fragrance", "Hospitality", "Jewellery", "Automotive", "Private travel", "Culture"],
   },
   servicesIntro: {
     kicker: "Disciplines",
@@ -96,17 +96,10 @@ export const home = {
       },
     ],
   },
-  results: [
-    { value: "+128%", label: "Qualified enquiries, year on year, private travel" },
-    { value: "6.2×", label: "Return on paid media, first season, fragrance" },
-    { value: "41%", label: "Salon bookings originated in AR, jewellery" },
-    { value: "−44%", label: "Social volume, with stronger save-rate and memory" },
-    { value: "2.1×", label: "Film completion versus the prior social system" },
-    { value: "94%", label: "Lift in non-brand organic sessions across twelve months" },
-  ],
+  results: [] as { value: string; label: string }[],
   cta: {
     kicker: "Private enquiry",
     title: "Begin the next thing people talk about.",
-    body: "Write as you would to a house you respect. Bring the constraint, the calendar, and the number that actually matters. A partner replies within two business days, with a point of view, or with a clear no.",
+    body: "Write as you would to a house you respect. Bring the constraint, the calendar, and the number that actually matters. The team will review the requirement and discuss an appropriate next step.",
   },
 } as const;
