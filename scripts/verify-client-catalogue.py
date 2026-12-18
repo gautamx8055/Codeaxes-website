@@ -134,7 +134,7 @@ for service in services:
     assert directory.contains(service['name']) and page.contains(service['name'])
     assert urlsplit(page.canonical).path == f'{base}/services/{service["slug"]}'
 contact = pages['/contact']
-assert contact.option_groups == [group['name'] for group in groups] * 2
+assert contact.option_groups == [group['name'] for group in groups] * 2, 'Contact and global enquiry forms must retain the full service groups'
 assert {service['slug'] for service in services} <= set(contact.options)
 industry_page = pages['/about/industries']
 assert industry_page.entries == 23

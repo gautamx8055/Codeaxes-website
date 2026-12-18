@@ -5,6 +5,7 @@ import Header from '../components/chrome/Header.astro';
 import Footer from '../components/chrome/Footer.astro';
 import ChatWidget from '../components/islands/ChatWidget.astro';
 import ScrollEffects from '../components/islands/ScrollEffects.astro';
+import BookingDialog from '../components/booking/BookingDialog.astro';
 import ConsultationDialog from '../components/islands/ConsultationDialog.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import PrivacyChoices from '../components/islands/PrivacyChoices.astro';
@@ -64,7 +65,8 @@ const touchIcon = await getImage({ src: brandIcon, width: 180, height: 180, form
     <main id="main">{path !== '/' && path !== '/404' && <Breadcrumbs path={path} title={title} />}<slot /></main>
     <Footer />
     <ConsultationDialog />
-    <PrivacyChoices />
-    <ChatWidget />
+    <BookingDialog />
+    <PrivacyChoices disableAnalytics={path === '/booking/manage'} />
+    {path !== '/booking/manage' && <ChatWidget />}
   </body>
 </html>

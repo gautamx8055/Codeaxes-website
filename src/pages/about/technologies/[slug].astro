@@ -1,5 +1,11 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import guidanceData from '../../../data/technology-guidance.json';
+import Accordion from '../../../components/ui/Accordion.astro';
+import CaseStudyCard from '../../../components/ui/CaseStudyCard.astro';
+import {caseStudies} from '../../../data/case-studies';
+import {industries,industryCaseStudies} from '../../../data/industries';
+import {insights} from '../../../data/insights';
 import PageHero from '../../../components/ui/PageHero.astro';
 import Section from '../../../components/ui/Section.astro';
 import CtaBand from '../../../components/ui/CtaBand.astro';
@@ -7,7 +13,7 @@ import Button from '../../../components/ui/Button.astro';
 import { findTechnology, getTechnologiesByCategory, getTechnology, techCategories, technologies } from '../../../data/technologies';
 import { getService } from '../../../data/services';
 import { site } from '../../../data/site';
-import { withBase } from '../../../lib/seo';
+import { withBase, faqSchema } from '../../../lib/seo';
 import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
 
 export function getStaticPaths() {
@@ -17,12 +23,18 @@ export function getStaticPaths() {
 const tech = getTechnology(Astro.params.slug ?? '');
 if (!tech) throw new Error('Unknown technology');
 
+const guidance = (guidanceData as Record<string,{flow:string[];architecture:string;security:string;performance:string;source:string}>)[tech.slug];
+const normalise=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const studies=caseStudies.filter(study=>study.stack.some(name=>[normalise(tech.name),normalise(tech.name).replace(/js$/, '')].includes(normalise(name).replace(/js$/, '')))).slice(0,2);
+const industryMatches=industries.filter(industry=>studies.some(study=>(industryCaseStudies[industry.slug]||[]).includes(study.slug))).slice(0,3);
+const guides=insights.filter(guide=>guide.services.some(slug=>tech.relatedServices.includes(slug))).slice(0,2);
+const faqs=[{question:`When is ${tech.name} worth assessing?`,answer:`Relevant use cases include ${tech.useCases.join('; ')}. Selection depends on the workload, team, system boundaries and operating requirements.`},{question:`What trade-offs should we consider with ${tech.name}?`,answer:tech.limitations.join(' ')},{question:`How can ${tech.name} fit an existing system?`,answer:`Start by identifying data, interface, deployment and ownership boundaries. Relevant technology options include ${tech.compatible.join(', ')}. Validate interoperability and the actual workflow before committing to the integration.`}];
 const category = techCategories.find((item) => item.id === tech.category);
 const siblings = getTechnologiesByCategory(tech.category).filter((item) => item.slug !== tech.slug);
 const relatedServices = tech.relatedServices.map((slug) => getService(slug)).filter((item) => item !== undefined);
 ---
 
-<BaseLayout title={tech.name} description={tech.summary} path={`/about/technologies/${tech.slug}`}>
+<BaseLayout title={tech.name} description={tech.summary} path={`/about/technologies/${tech.slug}`} jsonLd={faqSchema(faqs)}>
   <PageHero eyebrow={category?.name ?? tech.category} title={tech.name} body={tech.summary} layout="rail">
     <TechnologyLogo slot="logo" name={tech.name} size="large" />
     <Button slot="actions" href={site.cta.primary.href}>{site.cta.primary.label}</Button>
@@ -36,6 +48,7 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
     </div>
   </Section>
 
+  {guidance && <Section title={`${tech.name} architecture and operating boundaries.`}><p class="max-w-3xl leading-relaxed text-mist">{guidance.architecture}</p><ol class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{guidance.flow.map((stage,index)=><li class="border-t-2 border-axis pt-4"><span class="text-sm text-axis">{index+1}</span><p class="mt-3 text-paper">{stage}</p></li>)}</ol><div class="mt-10 grid gap-8 md:grid-cols-2"><article><h3 class="font-display text-2xl text-paper">Security considerations</h3><p class="mt-4 leading-relaxed text-mist">{guidance.security}</p></article><article><h3 class="font-display text-2xl text-paper">Performance and scalability</h3><p class="mt-4 leading-relaxed text-mist">{guidance.performance}</p></article></div><a class="mt-6 inline-flex min-h-11 items-center text-sm text-axis underline" href={guidance.source}>Read the official documentation</a></Section>}
   <Section index="02" eyebrow="Fit" title="Best-fit use cases.">
     <ol class="tech-cases">
       {
@@ -120,6 +133,10 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
     )
   }
 
+  {studies.length>0 && <Section title="Related project profiles." tone="muted"><div class="grid gap-5 md:grid-cols-2">{studies.map(study=><CaseStudyCard study={study} />)}</div></Section>}
+  {industryMatches.length>0 && <Section title="Related industry workflows."><ul class="catalogue-chips">{industryMatches.map(industry=><li><a href={withBase(`/about/industries/${industry.slug}`)}>{industry.name}</a></li>)}</ul></Section>}
+  <Section title={`Questions about ${tech.name}.`} tone="muted"><Accordion items={faqs} name={`technology-${tech.slug}`} /></Section>
+  <Section title="Related engineering guides."><div class="grid gap-6 md:grid-cols-2">{guides.map(guide=><article><h3 class="font-display text-xl text-paper"><a href={withBase(`/insights/${guide.slug}`)}>{guide.title}</a></h3><p class="mt-3 leading-relaxed text-mist">{guide.summary}</p></article>)}</div></Section>
   <CtaBand title={`Use ${tech.name} on a Codeaxes engagement.`} primary={site.cta.primary} />
 </BaseLayout>
 

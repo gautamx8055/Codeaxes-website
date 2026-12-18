@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    "DST skipped/repeated times",
+    "IST conversion",
+    "simultaneous reservation exclusion",
+    "buffer overlap",
+    "idempotent retries",
+    "payload mismatch rejection",
+    "token integrity and expiration",
+    "reschedule/stale versions",
+    "cancellation and slot release",
+    "durable notification retry",
+    "separate recipients and calendar attachment",
+    "delivery callback precedence",
+    "input and consent validation",
+    "API origin, shape, privacy, authentication and configured booking flow"
+  ],
+  "actualEmailSent": false
+}

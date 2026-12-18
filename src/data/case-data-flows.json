@@ -1,0 +1,23 @@
+{
+ "astro-sri-guru":["Customer and astrologer accounts","Structured information and AI-assisted interpretation","Consultation requests and sessions","Transaction and operational records"],
+ "begin-quest":["Client engagements","Assignment ownership and workflow stages","Team activity and permissions","Workload and delivery reporting"],
+ "bmtc-tata-ev-fleet":["Field entries and EV-device data","Bus and route record validation","Manual/device reconciliation","Operational calculations and billing"],
+ "bounty-bunch":["Player identity and sessions","Modular game services","Wallet and transaction records","Game administration and reporting"],
+ "brainy-construction-finance":["Company and client accounts","Project-linked expense entries","Role-controlled financial records","Management review and history"],
+ "call-sheet-management":["Talent profiles and credentials","Indexed discovery and shortlisting","Appointment lifecycle","Production and administration records"],
+ "zoom-accounts":["Invoices and bills","OCR and document extraction","Structured accounting review","Separated business records"],
+ "emergenie-marketplace":["Customer and location-based request","Professional onboarding and acceptance","Job progress and completion","Payment records and service history"],
+ "kareman-care-management":["Client and caregiver profiles","Care schedules and assignments","Recorded daily activities","Management review and client history"],
+ "lingowayz-learning":["Student learning experience","Game-based language activities","Scores and progression records","Student and platform analysis"],
+ "play-en-cash":["Shared player identity","Independent game experiences","Wallet and transaction services","Central platform administration"],
+ "rummy-platform":["Player sessions","Server-authoritative tables and turns","WebSocket gameplay updates","Separate wallet transactions"],
+ "scankar-pos":["Order entry and POS billing","Payment and transaction records","Linked inventory changes","Outlet reporting"],
+ "shaab-travel":["Travel search and availability","Traveller details and booking","Payment and confirmation","Cancellation and booking history"],
+ "traderg-trading":["Live market-data feeds","Order states and execution updates","Positions and holdings","Consolidated portfolio view"],
+ "utkarsh-bank-event":["CDN-backed event media","Separate participant application","Live polls, games and rewards","Organizer administration"],
+ "western-digital-event":["CDN-based media delivery","Participant application services","Real-time polls and games","Central event management"],
+ "ipl-wpl-rcb-mi":["Interactive Unity/C# game","Player sessions and progression","Scores and reward conditions","Backend operational records"],
+ "mall-game-management":["Integrated 2D/3D games","Ticketing and billing workflows","Inventory and rewards","Vendor commissions and reporting"],
+ "brewlab-commerce":["Web and mobile shopping","Orders, payments and inventory","CRM, loyalty and fulfilment","Business reporting and integrations"],
+ "ai-gst-accounting":["Business invoices and documents","Azure OCR extraction and review","Structured financial transactions","Accountant reporting and administration"]
+}

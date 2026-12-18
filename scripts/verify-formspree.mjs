@@ -89,10 +89,10 @@ assert.equal(rejected.form.resets, 1);
 assert.equal(rejected.status.textContent, 'Received.');
 
 // Confirm the built HTML has a functional native POST fallback on static hosts.
-for (const route of ['', 'contact', 'kuroaxe/contact']) {
+for (const route of ['', 'contact', 'book-consultation', 'kuroaxe/contact']) {
   const html = await readFile(new URL(`../dist/client/${route}/index.html`, import.meta.url), 'utf8');
-  const forms = (html.match(/<form\b[^>]*>[\s\S]*?<\/form>/g) ?? []).filter((form) => !form.includes('data-chat-form'));
-  assert.equal(forms.length, route === 'kuroaxe/contact' ? 1 : route === 'contact' ? 3 : 2, `Unexpected submission forms on ${route || '/'}`);
+  const forms = (html.match(/<form\b[^>]*>[\s\S]*?<\/form>/g) ?? []).filter((form) => !form.includes('data-chat-form') && !form.includes('data-booking-form'));
+  assert.equal(forms.length, route === 'kuroaxe/contact' ? 1 : route === 'contact' ? 3 : route === 'book-consultation' ? 3 : 2, `Unexpected submission forms on ${route || '/'}`);
   for (const form of forms) {
     assert.match(form, /action="https:\/\/formspree.io\/f\/mgakoyol"/);
     assert.match(form, /method="POST"/);

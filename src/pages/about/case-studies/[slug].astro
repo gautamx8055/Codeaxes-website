@@ -1,4 +1,8 @@
 ---
+import CaseDataFlow from '../../../components/ui/CaseDataFlow.astro';
+import {caseEvidence} from '../../../data/case-evidence';
+import {findTechnology} from '../../../data/technologies';
+import flows from '../../../data/case-data-flows.json';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
 import PageHero from '../../../components/ui/PageHero.astro';
@@ -18,6 +22,7 @@ export function getStaticPaths() {
 
 const study = getCaseStudy(Astro.params.slug ?? '');
 if (!study) throw new Error('Unknown case study');
+const evidence=caseEvidence(study.slug);
 const related = getCaseStudiesBySlug(study.related);
 const industrySlug = Object.entries(industryCaseStudies).find(([, slugs]) => slugs.includes(study.slug))?.[0];
 const enquiryHref = `/contact?project=${encodeURIComponent(study.title)}&service=${study.services[0]}${industrySlug ? `&industry=${industrySlug}` : ''}`;
@@ -65,11 +70,16 @@ const jsonLd = {
       ))}
     </div>
   </Section>
+  <Section eyebrow="Architecture and data flow" title="Follow the information through the system."><CaseDataFlow slug={study.slug as keyof typeof flows} title={study.title} /></Section>
+  {evidence && evidence.screenshots.length>0 && <Section title="Inside the product."><div class="grid gap-8 md:grid-cols-2">{evidence.screenshots.map(image=><figure><img class="h-auto w-full rounded-lg border border-line" src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" /><figcaption class="mt-3 text-sm text-mist">{image.caption}</figcaption></figure>)}</div></Section>}
+  {evidence && evidence.metrics.length>0 && <Section title="Measured project outcomes." tone="muted"><div class="grid gap-8 md:grid-cols-2">{evidence.metrics.map(metric=><article><h3 class="text-xl">{metric.label}</h3><p class="mt-3">{metric.before} → {metric.after}</p><p class="mt-2 text-sm text-mist">Period: {metric.period}. Method: {metric.method}</p></article>)}</div></Section>}
+  {evidence?.testimonial && <Section title="From the project team."><blockquote class="max-w-3xl text-xl leading-relaxed">{evidence.testimonial.quote}</blockquote><p class="mt-4 text-mist">{evidence.testimonial.name}, {evidence.testimonial.role}</p></Section>}
   <Section index="04" tone="muted" eyebrow="Technology" title="Tools behind the delivery.">
     <ul class="flex flex-wrap gap-2">
-      {study.stack.map((item) => <li class="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-1 text-sm text-mist"><TechnologyLogo name={item} /><span>{item}</span></li>)}
+      {study.stack.map((item) => <li class="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-1 text-sm text-mist"><TechnologyLogo name={item} />{findTechnology(item)?<a class="underline" href={withBase(`/about/technologies/${findTechnology(item)!.slug}`)}>{item}</a>:<span>{item}</span>}</li>)}
     </ul>
   </Section>
+  {industrySlug && <Section title="Explore the operating context."><Button variant="secondary" href={`/about/industries/${industrySlug}`}>Related industry solutions</Button></Section>}
   <Section eyebrow="Planning a comparable project" title="A delivery approach to discuss.">
     <p class="mb-8 max-w-3xl text-mist">A similar project would need a plan for the operating context, the system boundaries, implementation, and handover. The exact milestones and acceptance criteria are agreed during discovery.</p>
     <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">{[

@@ -1,8 +1,11 @@
 import type { ServiceSlug } from '../types';
+import {expandedInsights} from './expanded-insights';
+export type ResourceCategory = 'technology-guides'|'cost-guides'|'industry-guides'|'comparisons'|'tutorials'|'whitepapers';
+export const resourceCategories = [{id:'technology-guides',name:'Technology guides'},{id:'cost-guides',name:'Development cost guides'},{id:'industry-guides',name:'Industry guides'},{id:'comparisons',name:'Technology comparisons'},{id:'tutorials',name:'Technical tutorials'},{id:'whitepapers',name:'Whitepapers and research'}] as const;
 
-export type Insight = { slug: string; title: string; summary: string; published: string; services: ServiceSlug[]; sections: { title: string; paragraphs: string[] }[]; sources: { label: string; url: string }[]; faqs: { question: string; answer: string }[] };
+export type Insight = { category?:ResourceCategory; technologies?:string[]; industries?:string[]; cases?:string[]; slug: string; title: string; summary: string; published: string; services: ServiceSlug[]; sections: { title: string; paragraphs: string[] }[]; sources: { label: string; url: string }[]; faqs: { question: string; answer: string }[] };
 
-export const insights: Insight[] = [
+const originalInsights: Insight[] = [
   {
     slug: 'enterprise-ai-assistant-evaluation',
     title: 'What to evaluate before releasing an enterprise AI assistant',
@@ -55,5 +58,7 @@ export const insights: Insight[] = [
     ],
   },
 ];
+
+export const insights: Insight[] = [...originalInsights.map((item,index)=>({...item,category: (index===2?'tutorials':'technology-guides') as ResourceCategory,technologies: index===0?['openai','python']:index===1?['postgresql','nodejs']:['nodejs','postgresql'],industries:index===0?['finance-accounting']:index===1?['manufacturing']:['marketplace-subscription-platforms'],cases:index===0?['astro-sri-guru']:index===1?['begin-quest']:['emergenie-marketplace']})),...expandedInsights];
 
 export function insightsForService(slug: ServiceSlug) { return insights.filter(insight => insight.services.includes(slug)); }

@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import Section from '../../../components/ui/Section.astro';
+import Button from '../../../components/ui/Button.astro';
+import Accordion from '../../../components/ui/Accordion.astro';
+import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
+import CtaBand from '../../../components/ui/CtaBand.astro';
+import { childServices, childServiceUrl, type ChildService } from '../../../data/child-services';
+import { getService } from '../../../data/services';
+import { absoluteUrl, withBase, faqSchema } from '../../../lib/seo';
+import { site } from '../../../data/site';
+export function getStaticPaths() {
+  return childServices.map((item) => ({
+    params: { parent: item.parent, child: item.slug },
+    props: { item },
+  }));
+}
+const { item } = Astro.props as { item: ChildService };
+const parent = getService(item.parent)!;
+const path = childServiceUrl(item);
+const faqs = [
+  { question: item.question, answer: item.answer },
+  {
+    question: `What does a ${item.name.toLowerCase()} scope include?`,
+    answer: `The engagement can cover ${item.scope.map((x) => x.toLowerCase()).join('; ')}. Dependencies, exclusions and responsibilities are agreed before delivery.`,
+  },
+  {
+    question: `What would we review before accepting ${item.name.toLowerCase()} work?`,
+    answer: `Acceptance planning includes ${item.checks.map((x) => x.toLowerCase()).join('; ')}. Evidence and decision owners are agreed for the specific system.`,
+  },
+  {
+    question: 'How are estimates and commercial terms agreed?',
+    answer:
+      'We review requirements, integrations, available information and operational constraints before proposing phases, responsibilities, timing and commercial terms. This page does not establish a fixed price or delivery date.',
+  },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: item.name,
+  description: item.summary,
+  url: absoluteUrl(path),
+  provider: { '@type': 'Organization', name: site.name, url: site.url },
+  isRelatedTo: { '@type': 'Service', name: parent.name, url: absoluteUrl(`/services/${parent.slug}`) },
+};
+---
+
+<BaseLayout
+  title={`${item.name} services`}
+  description={item.summary}
+  path={path}
+  jsonLd={[schema, faqSchema(faqs)]}
+>
+  <PageHero eyebrow={parent.name} title={item.name} body={item.summary} layout="rail">
+    <Button
+      slot="actions"
+      href={`/contact?service=${parent.slug}`}
+      data-consultation-requirement={`I’d like to discuss ${item.name.toLowerCase()}. `}
+    >
+      Discuss {item.name.toLowerCase()}
+    </Button>
+    <Button slot="actions" href={`/services/${parent.slug}`} variant="secondary">
+      Explore {parent.name}
+    </Button>
+  </PageHero>
+  <Section title="Start with the operating problem." tone="muted" kicker={item.challenge}>
+    <div class="grid gap-8 md:grid-cols-2">
+      <div>
+        <h3 class="font-display text-2xl text-paper">Scope to work through</h3>
+        <ul class="mt-5 grid gap-3">
+          {item.scope.map((text: string) => (
+            <li class="border-t border-line pt-3 text-mist">{text}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display text-2xl text-paper">Deliverables to agree</h3>
+        <ul class="mt-5 grid gap-3">
+          {item.deliverables.map((text: string) => (
+            <li class="border-t border-line pt-3 text-mist">{text}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+  <Section title="Connect the architecture to the task.">
+    <figure class="child-flow" aria-label={`${item.name} reference workflow`}>
+      <figcaption>A reference flow for project discovery</figcaption>
+      <ol>
+        {item.flow.map((text: string, i: number) => (
+          <li>
+            <span>{i + 1}</span>
+            <strong>{text}</strong>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  </Section>
+  <Section title="Useful project contexts." tone="muted">
+    <div class="grid gap-8 md:grid-cols-2">
+      {item.useCases.map((useCase: { title: string; body: string }) => (
+        <article>
+          <h3 class="font-display text-2xl text-paper">{useCase.title}</h3>
+          <p class="mt-4 leading-relaxed text-mist">{useCase.body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+  <Section title="Define the evidence before the release.">
+    <ul class="grid gap-6 md:grid-cols-3">
+      {item.checks.map((check: string) => (
+        <li class="rounded-xl border border-line p-6 text-paper">{check}</li>
+      ))}
+    </ul>
+    <p class="mt-6 max-w-3xl leading-relaxed text-mist">
+      Security, access, operating responsibilities and release decisions belong in the engagement scope.{' '}
+      <a class="text-axis underline" href={withBase('/about/security-compliance')}>
+        Read the security and compliance approach
+      </a>
+      .
+    </p>
+  </Section>
+  <Section title="Choose technologies against the requirement." tone="muted">
+    <ul class="flex flex-wrap gap-3">
+      {item.stack.map((name: string) => (
+        <li class="inline-flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-paper">
+          <TechnologyLogo name={name} />
+          {name}
+        </li>
+      ))}
+    </ul>
+    <p class="mt-5 text-sm leading-relaxed text-mist">
+      These are options to assess during architecture planning. Selection, platform access and licensing
+      depend on the project.
+    </p>
+  </Section>
+  <Section title={`Questions about ${item.name.toLowerCase()}.`}>
+    <Accordion items={faqs} name={`${parent.slug}-${item.slug}`} />
+  </Section>
+  <CtaBand
+    title="Bring the workflow you want to improve."
+    primary={{ label: 'Request a project discussion', href: `/contact?service=${parent.slug}` }}
+    secondary={{ label: 'Explore project profiles', href: '/about/case-studies' }}
+  />
+</BaseLayout>
+<style>
+  .child-flow {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    background: var(--ink);
+  }
+  figcaption {
+    color: var(--mist);
+    font-size: 0.85rem;
+  }
+  ol {
+    display: grid;
+    gap: 1.25rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  ol li {
+    min-width: 0;
+    border-top: 2px solid var(--axis);
+    padding-top: 1rem;
+  }
+  ol span {
+    color: var(--axis);
+    font-size: 0.8rem;
+  }
+  ol strong {
+    display: block;
+    margin-top: 0.7rem;
+    color: var(--paper);
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1.6;
+  }
+  @media (min-width: 760px) {
+    ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

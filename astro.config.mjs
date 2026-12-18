@@ -6,6 +6,7 @@ import netlify from '@astrojs/netlify';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import serviceRedirects from './src/data/service-redirects.json' with { type: 'json' };
+import catalogue from './src/data/client-catalogue.json' with { type: 'json' };
 import publicationApprovals from './src/data/publication-approvals.json' with { type: 'json' };
 
 // Production serves Codeaxes at the domain root and Kuroaxe at /kuroaxe:
@@ -17,6 +18,7 @@ const basePath = process.env.BASE_PATH || '/';
 const basePrefix = basePath === '/' ? '' : basePath.replace(/\/$/, '');
 const sitemapExcludedPaths = new Set([
   `${basePrefix}/404`,
+  `${basePrefix}/booking/manage`,
   `${basePrefix}/about/testimonials`,
   `${basePrefix}/careers/role`,
   `${basePrefix}/kuroaxe/404`,
@@ -45,10 +47,14 @@ export default defineConfig({
   output: 'static',
   // The first screen should not wait for separate component stylesheet requests.
   build: { inlineStylesheets: 'always' },
-  redirects: Object.fromEntries(Object.entries(serviceRedirects).map(([oldSlug, target]) => [
+  redirects: {
+    ...Object.fromEntries(catalogue.industries.map(industry => [`/industries/${industry.slug}`, { status: 301, destination: `${basePrefix}/about/industries/${industry.slug}` }])),
+    '/industries/healthcare': { status: 301, destination: `${basePrefix}/about/industries/healthcare-life-sciences` },
+    ...Object.fromEntries(Object.entries(serviceRedirects).map(([oldSlug, target]) => [
     `/services/${oldSlug}`,
     { status: 301, destination: `${basePath === '/' ? '' : basePath.replace(/\/$/, '')}/services${target ? `/${target}` : ''}` },
   ])),
+  },
   // Use the host's deployment format; a standalone Node build puts pages in
   // dist/client, which Vercel cannot publish correctly as a dist/ static site.
   adapter: isVercel

@@ -1,0 +1,153 @@
+---
+import { withBase } from '../../lib/seo';
+---
+
+<dialog
+  class="booking-dialog"
+  id="booking-dialog"
+  aria-labelledby="booking-dialog-title"
+  data-booking-page={withBase('/book-consultation')}
+>
+  <header>
+    <h2 id="booking-dialog-title">Book a consultation</h2>
+    <button type="button" data-booking-close aria-label="Close booking">
+      ✕
+    </button>
+  </header>
+  <div data-booking-content>
+    <p role="status">Loading consultation options…</p>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#booking-dialog');
+  let trigger: HTMLElement | null = null,
+    loading = false;
+  if (dialog) {
+    const close = () => {
+      dialog.close();
+      document.documentElement.removeAttribute('data-booking-active');
+      trigger?.focus();
+    };
+    dialog.querySelector('[data-booking-close]')?.addEventListener('click', close);
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) {
+        const r = dialog.getBoundingClientRect();
+        const c = e as MouseEvent;
+        if (c.clientX < r.left || c.clientX > r.right || c.clientY < r.top || c.clientY > r.bottom) close();
+      }
+    });
+    document.addEventListener('click', async (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('[data-booking-open]');
+      if (
+        !a ||
+        e.defaultPrevented ||
+        (e as MouseEvent).button !== 0 ||
+        (e as MouseEvent).metaKey ||
+        (e as MouseEvent).ctrlKey
+      )
+        return;
+      e.preventDefault();
+      trigger = a;
+      dialog.showModal();
+      document.documentElement.dataset.bookingActive = 'true';
+      if (dialog.querySelector('[data-booking-widget]') || loading) return;
+      loading = true;
+      try {
+        const [r, controller] = await Promise.all([
+          fetch(dialog.dataset.bookingPage!),
+          import('./booking-controller'),
+        ]);
+        if (!r.ok) throw new Error();
+        const doc = new DOMParser().parseFromString(await r.text(), 'text/html'),
+          widget = doc.querySelector<HTMLElement>('[data-booking-widget]');
+        if (!widget) throw new Error();
+        const ids = new Map<string, string>();
+        widget.querySelectorAll('[id]').forEach((node) => {
+          ids.set(node.id, node.id + '-dialog');
+          node.id += '-dialog';
+        });
+        widget.querySelectorAll('*').forEach((node) => {
+          for (const attr of ['for', 'aria-describedby', 'aria-labelledby']) {
+            const value = node.getAttribute(attr);
+            if (value)
+              node.setAttribute(
+                attr,
+                value
+                  .split(' ')
+                  .map((id) => ids.get(id) || id)
+                  .join(' '),
+              );
+          }
+        });
+        const container = dialog.querySelector('[data-booking-content]')!;
+        container.replaceChildren(widget);
+        controller.initBooking(widget, new URL(a.href).searchParams);
+        const { initContactForms } = await import('../islands/contact-form');
+        if (typeof initContactForms === 'function') initContactForms(widget);
+      } catch {
+        const p = dialog.querySelector('[data-booking-content]')!;
+        p.replaceChildren();
+        const a = document.createElement('a');
+        a.href = dialog.dataset.bookingPage!;
+        a.textContent = 'Open consultation page';
+        p.append(a);
+      } finally {
+        loading = false;
+      }
+    });
+  }
+</script>
+<style>
+  .booking-dialog {
+    width: min(58rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    margin: auto;
+    color: var(--paper);
+    background: var(--ink);
+  }
+  .booking-dialog::backdrop {
+    background: rgb(12 28 49 / 65%);
+  }
+  .booking-dialog header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--ink);
+    z-index: 1;
+  }
+  .booking-dialog h2 {
+    font-size: 1.4rem;
+    font-weight: 550;
+  }
+  .booking-dialog header button {
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .booking-dialog [data-booking-content] {
+    padding: 1.5rem;
+  }
+  .booking-dialog a {
+    color: var(--axis);
+    text-decoration: underline;
+  }
+</style>
+<style is:global>
+  html[data-booking-active] {
+    overflow: hidden;
+  }
+</style>

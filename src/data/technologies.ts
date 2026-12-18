@@ -1,3 +1,4 @@
+import { extraTechnologies } from './extra-technologies';
 import type { TechCategory, Technology } from '../types';
 import { technologyCatalogue } from './catalogue';
 
@@ -7,6 +8,7 @@ export const techCategories = technologyCatalogue.map((category) => ({
 }));
 
 export const technologies: Technology[] = [
+  ...extraTechnologies,
   // ── Frontend ──────────────────────────────────────────────────────────────
   {
     slug: 'astro',
@@ -1183,7 +1185,7 @@ export function getTechnology(slug: string): Technology | undefined {
 }
 
 const technologyAliases: Record<string, string> = {
-  reactjs: 'react', amazonwebservicesaws: 'aws', microsoftazure: 'azure',
+  reactjs: 'react', vuejs: 'vuejs', anthropicclaude: 'anthropicclaude', claude: 'anthropicclaude', amazonwebservicesaws: 'aws', microsoftazure: 'azure',
   googlecloudplatformgcp: 'googlecloud', openaimodelsapis: 'openai',
 };
 

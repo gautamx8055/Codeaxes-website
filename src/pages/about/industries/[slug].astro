@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import IndustrySolutions from '../../../components/ui/IndustrySolutions.astro';
+import {getIndustryContext} from '../../../data/industry-solutions';
 import PageHero from '../../../components/ui/PageHero.astro';
 import Section from '../../../components/ui/Section.astro';
 import Button from '../../../components/ui/Button.astro';
@@ -11,13 +13,14 @@ import CtaBand from '../../../components/ui/CtaBand.astro';
 import { industries, getIndustry, industryCaseStudies } from '../../../data/industries';
 import { getService } from '../../../data/services';
 import { getCaseStudiesBySlug } from '../../../data/case-studies';
-import { absoluteUrl, faqSchema } from '../../../lib/seo';
+import { absoluteUrl, withBase, faqSchema } from '../../../lib/seo';
 import { site } from '../../../data/site';
 
 export function getStaticPaths() { return industries.map(industry => ({ params: { slug: industry.slug } })); }
 const industry = getIndustry(Astro.params.slug ?? '');
 if (!industry) throw new Error('Unknown industry');
 const relatedServices = industry.services.flatMap(slug => { const service = getService(slug); return service ? [service] : []; });
+const context = getIndustryContext(industry.slug);
 const studies = getCaseStudiesBySlug(industryCaseStudies[industry.slug] || []);
 const faqs = [
   { question: `What kinds of ${industry.name.toLowerCase()} software can you help scope?`, answer: `${industry.summary} Discovery identifies the specific users, workflow, data, and operational boundaries before a delivery proposal is agreed.` },
@@ -41,12 +44,14 @@ const schema = { '@context': 'https://schema.org', '@type': 'Service', name: `${
     <Button slot="actions" href={`/contact?industry=${industry.slug}`}>Discuss your {industry.name.toLowerCase()} project</Button>
     <Button slot="actions" href="#workflows" variant="secondary">Explore the workflows</Button>
   </PageHero>
+  <IndustrySolutions industry={industry} />
+  <Section title="Who the platform needs to serve."><ul class="grid gap-5 md:grid-cols-3">{context.segments.map(segment=><li class="border-t border-line pt-5 text-lg text-paper">{segment}</li>)}</ul></Section>
   <Section id="workflows" eyebrow="Operating context" title="Start with the problem, then the platform." kicker={industry.problem} tone="muted" split>
     <div class="grid gap-8 md:grid-cols-2">
       {industry.workflows.map(workflow => <article class="border-t border-line pt-5"><h3 class="font-display text-2xl text-paper">{workflow.title}</h3><p class="mt-3 leading-relaxed text-mist">{workflow.body}</p></article>)}
     </div>
   </Section>
-  <Section eyebrow="Product requirements" title={`Features that support ${industry.name.toLowerCase()} operations.`}>
+  <Section eyebrow="Product requirements" title="Shared platform capabilities.">
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{industry.features.map(feature => <li class="rounded-xl border border-line p-5 text-paper">{feature}</li>)}</ul>
   </Section>
   <Section eyebrow="Connected systems" title="Integrations are part of the product." kicker="These are integration options to assess against your existing systems, provider access, data ownership, and contractual requirements." tone="muted" split>
@@ -58,6 +63,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'Service', name: `${
   <Section eyebrow="Technology choices" title="A stack chosen for the operating environment." kicker="The architecture is agreed during discovery. Listing a platform does not imply a vendor partnership." tone="muted" split>
     <ul class="flex flex-wrap gap-3">{industry.stack.map(name => <li class="inline-flex items-center gap-3 rounded-xl border border-line bg-ink px-4 py-3 text-paper"><TechnologyLogo name={name} />{name}</li>)}</ul>
   </Section>
+  <Section title="AI, automation and the decisions that stay accountable." tone="muted"><div class="grid gap-8 md:grid-cols-2"><div><h3 class="font-display text-2xl text-paper">Applications to assess</h3><p class="mt-4 leading-relaxed text-mist">{context.ai}</p></div><div><h3 class="font-display text-2xl text-paper">Security and domain requirements</h3><p class="mt-4 leading-relaxed text-mist">{context.security}</p><a class="mt-4 inline-flex min-h-11 items-center text-axis underline" href={withBase('/about/security-compliance')}>Explore security practices</a></div></div></Section>
   <Section eyebrow="Delivery approach" title={`From ${industry.name.toLowerCase()} requirements to operation.`}>
     <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{delivery.map((step, index) => <li class="border-t border-line pt-5"><p class="mb-3 text-sm text-axis">{String(index + 1).padStart(2, '0')}</p><h3 class="font-display text-xl text-paper">{step.title}</h3><p class="mt-3 text-sm leading-relaxed text-mist">{step.body}</p></li>)}</ol>
   </Section>

@@ -3,23 +3,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/ui/Section.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import Accordion from '../../components/ui/Accordion.astro';
-import { insights } from '../../data/insights';
+import { insights,resourceCategories } from '../../data/insights';
+import {getTechnology} from '../../data/technologies';
+import {getIndustry} from '../../data/industries';
+import {getCaseStudy} from '../../data/case-studies';
 import { getService } from '../../data/services';
 import { site } from '../../data/site';
 import { absoluteUrl, withBase, faqSchema } from '../../lib/seo';
 export function getStaticPaths() { return insights.map(insight => ({ params: { slug: insight.slug } })); }
 const insight = insights.find(item => item.slug === Astro.params.slug)!;
+const category=resourceCategories.find(category=>category.id===insight.category);
+const dateLabel=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(`${insight.published}T00:00:00Z`));
 const path = `/insights/${insight.slug}`;
 const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: insight.title, description: insight.summary, url: absoluteUrl(path), mainEntityOfPage: absoluteUrl(path), datePublished: insight.published, dateModified: insight.published, author: { '@type': 'Organization', name: site.name, url: site.url }, publisher: { '@id': `${absoluteUrl('/')}#organization` } };
 ---
 <BaseLayout title={insight.title} description={insight.summary} path={path} type="article" jsonLd={[schema, faqSchema(insight.faqs)]}>
   <article class="insight-article">
-    <header><p class="kicker">Engineering guide</p><h1>{insight.title}</h1><p class="insight-summary">{insight.summary}</p><p class="insight-byline">Codeaxes · <time datetime={insight.published}>16 December 2026</time></p></header>
+    <header><p class="kicker">{category?.name || 'Engineering guide'}</p><h1>{insight.title}</h1><p class="insight-summary">{insight.summary}</p><p class="insight-byline">Codeaxes · <time datetime={insight.published}>{dateLabel}</time></p></header>
     {insight.sections.map(section => <section><h2>{section.title}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</section>)}
-    <section><h2>Technical references</h2><ul>{insight.sources.map(source => <li><a href={source.url}>{source.label}</a></li>)}</ul></section>
+    <section><h2>Technical references</h2><ul>{insight.sources.map(source => <li><a href={withBase(source.url)}>{source.label}</a></li>)}</ul></section>
   </article>
   <Section title="Questions to take into planning." tone="muted"><Accordion items={insight.faqs} name={insight.slug} /></Section>
   <Section title="Related engineering services."><ul class="catalogue-chips">{insight.services.map(slug => <li><a href={withBase(`/services/${slug}`)}>{getService(slug)?.name}</a></li>)}</ul></Section>
+  <Section title="Continue exploring." tone="muted"><div class="grid gap-8 md:grid-cols-3"><div><h3 class="font-display text-xl text-paper">Technology guides</h3><ul class="mt-4 grid gap-2">{(insight.technologies||[]).map(slug=>{const tech=getTechnology(slug);return tech&&<li><a class="inline-flex min-h-11 items-center text-axis underline" href={withBase(`/about/technologies/${slug}`)}>{tech.name}</a></li>})}</ul></div><div><h3 class="font-display text-xl text-paper">Industry workflows</h3><ul class="mt-4 grid gap-2">{(insight.industries||[]).map(slug=>{const industry=getIndustry(slug);return industry&&<li><a class="inline-flex min-h-11 items-center text-axis underline" href={withBase(`/about/industries/${slug}`)}>{industry.name}</a></li>})}</ul></div><div><h3 class="font-display text-xl text-paper">Related project profiles</h3><ul class="mt-4 grid gap-2">{(insight.cases||[]).map(slug=>{const study=getCaseStudy(slug);return study&&<li><a class="inline-flex min-h-11 items-center text-axis underline" href={withBase(`/about/case-studies/${slug}`)}>{study.title}</a></li>})}</ul></div></div></Section>
   <CtaBand title="Work through the requirement with us." primary={{ label: 'Discuss your project', href: '/contact' }} secondary={{ label: 'All insights', href: '/insights' }} />
 </BaseLayout>
 <style>

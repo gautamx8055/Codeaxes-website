@@ -1,0 +1,149 @@
+{
+  "education": [
+    "Learning Management System Development",
+    "E-Learning Application Development",
+    "School Management Software",
+    "Student Information Systems",
+    "Virtual Classroom Solutions",
+    "Education AI",
+    "Online Assessment Platforms",
+    "Education Analytics"
+  ],
+  "games-sports": [],
+  "it-security-cybersecurity": [],
+  "real-estate": [
+    "Property Management Systems",
+    "Property Listing Platforms",
+    "Real Estate CRM",
+    "Transaction Management",
+    "Property Analytics"
+  ],
+  "entertainment-media": [
+    "OTT Platform Development",
+    "Video Streaming Applications",
+    "Media Management Software",
+    "Content Management Systems",
+    "Social Media Applications",
+    "Audience Analytics",
+    "Recommendation Engines",
+    "Digital Engagement Platforms"
+  ],
+  "travel-tourism": [
+    "Travel Booking Platforms",
+    "Reservation Management",
+    "Travel Marketplace",
+    "Itinerary Management"
+  ],
+  "aviation": [
+    "Flight Operations Management",
+    "Aircraft Health Monitoring",
+    "Airline Booking Systems",
+    "Aircraft Maintenance and MRO"
+  ],
+  "government-public-sector": [
+    "E-Governance",
+    "Citizen Portals",
+    "Public Service Platforms",
+    "Workflow Automation"
+  ],
+  "manufacturing": [
+    "Manufacturing Software Development",
+    "Smart Factory Solutions",
+    "Industrial IoT",
+    "Manufacturing Execution Systems",
+    "Predictive Maintenance",
+    "Production Management Software",
+    "Digital Twin Solutions",
+    "Quality Management Systems"
+  ],
+  "healthcare-life-sciences": [
+    "Telemedicine App Development",
+    "Healthcare App Development",
+    "Healthcare AI Development",
+    "Healthcare Software Development",
+    "Healthcare IT Consulting",
+    "Healthcare IT Services and Solutions",
+    "Mental Health App Development",
+    "Medical Device Software Development",
+    "EHR Software Development",
+    "EMR/EHR Integration"
+  ],
+  "finance-accounting": [],
+  "banking-fintech": [
+    "FinTech App Development",
+    "FinTech Software Development",
+    "Investment Software Development",
+    "FinTech AI Development",
+    "Banking Software Development",
+    "Payment Software Development",
+    "Lending Software Development",
+    "Trading Software Development",
+    "Insurance Software Development",
+    "eWallet Development",
+    "Cryptocurrency Wallet Development",
+    "Cryptocurrency Exchange Development"
+  ],
+  "retail-e-commerce": [
+    "eCommerce App Development",
+    "Marketplace Development",
+    "Omnichannel Commerce",
+    "Retail POS Software",
+    "Inventory Management",
+    "Order Management",
+    "Customer Loyalty Platforms",
+    "Retail Analytics"
+  ],
+  "logistics-supply-chain": [
+    "Logistics Software Development",
+    "Transportation Management Systems",
+    "Warehouse Management Systems",
+    "Fleet Management Software",
+    "Route Optimization",
+    "Supply Chain Management",
+    "Shipment Tracking",
+    "Logistics Analytics"
+  ],
+  "automotive-mobility": [
+    "Automotive Software Development",
+    "Connected Vehicle Solutions",
+    "Fleet Management",
+    "EV Fleet Management",
+    "EV Charging Management",
+    "Automotive IoT",
+    "Vehicle Tracking Systems",
+    "Remote Vehicle Diagnostics"
+  ],
+  "energy-ev-mobility": [
+    "Energy Management Software",
+    "Energy Monitoring",
+    "Renewable Energy Software",
+    "Smart Grid Solutions",
+    "EV Charging Software",
+    "Battery Management",
+    "Oil and Gas Software",
+    "Predictive Asset Monitoring"
+  ],
+  "esg-sustainability": [],
+  "legal-compliance-tech": [],
+  "hr-workforce-management": [
+    "HRMS",
+    "Payroll Management",
+    "Workforce Management",
+    "Recruitment Platforms"
+  ],
+  "events-ticketing": [],
+  "marketplace-subscription-platforms": [],
+  "restaurants-food-tech": [
+    "Restaurant Management Systems",
+    "Online Ordering",
+    "Food Delivery Platforms",
+    "Restaurant CRM",
+    "Kitchen Management"
+  ],
+  "agriculture-agritech": [
+    "Farm Management",
+    "Precision Agriculture",
+    "AgriTech AI",
+    "Agricultural IoT"
+  ]
+}

@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import Button from '../../components/ui/Button.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import EngagementComparison from '../../components/ui/EngagementComparison.astro';
+const stages = [
+  {
+    title: 'Discovery',
+    body: 'Understand the operating problem before proposing the build. Review users, existing systems, dependencies, constraints and the decisions the product needs to support.',
+    outputs: [
+      'Requirements and scope definition',
+      'Prioritised product roadmap',
+      'Technical feasibility and risk assessment',
+      'Assumptions, exclusions and acceptance approach',
+    ],
+  },
+  {
+    title: 'Architecture and design',
+    body: 'Connect the product experience to an implementation the operating team can maintain. Make system boundaries and uncertain dependencies visible before full delivery.',
+    outputs: [
+      'System architecture and decision records',
+      'Database and integration models',
+      'API and technical specifications',
+      'Wireframes, prototypes and interaction states',
+    ],
+  },
+  {
+    title: 'Engineering and verification',
+    body: 'Deliver reviewable increments with evidence for the important behaviours. Security, accessibility and performance requirements inform the work as it is built.',
+    outputs: [
+      'Code review and versioned changes',
+      'Risk-based test strategy and automated checks',
+      'Security and performance checkpoints',
+      'Defect, acceptance and release records',
+    ],
+  },
+  {
+    title: 'Deployment and ownership',
+    body: 'Prepare the people and systems that will carry the product after release. Rehearse changes that would be difficult to improvise during a cutover.',
+    outputs: [
+      'Production deployment and migration checks',
+      'Monitoring and rollback procedures',
+      'Documentation and knowledge transfer',
+      'Agreed maintenance, escalation and support scope',
+    ],
+  },
+];
+const governance = [
+  [
+    'A shared delivery view',
+    'Use an agreed backlog, review cadence and written progress summary. Show decisions, dependencies and risks alongside completed work.',
+  ],
+  [
+    'Clear decision owners',
+    'Name product, technical and operational contacts. Define who reviews requirements, approves releases and resolves conflicting priorities.',
+  ],
+  [
+    'Managed changes',
+    'Assess the effect of a proposed change on scope, architecture, cost and timing before it enters the delivery commitment.',
+  ],
+  [
+    'Communication that fits the team',
+    'Agree meeting overlap, async updates, escalation and tools such as Jira, Linear, Teams or Slack rather than assuming a communication model.',
+  ],
+];
+---
+
+<BaseLayout
+  title="How we work: discovery, delivery and handover"
+  description="Explore Codeaxes delivery phases, discovery and architecture outputs, engineering quality gates, release planning, project governance and engagement models."
+  path="/about/how-we-work"
+>
+  <PageHero
+    eyebrow="How we work"
+    title="Make each next step reviewable."
+    body="A connected delivery process, with clear outputs, responsible people and evidence for the decisions that matter."
+    layout="rail"
+  >
+    <Button slot="actions" href="/contact">
+      Discuss your delivery needs
+    </Button>
+  </PageHero>
+  <Section title="From the requirement to operational ownership.">
+    <ol class="delivery-stages">
+      {stages.map((stage, index) => (
+        <li>
+          <div class="delivery-step">{index + 1}</div>
+          <div>
+            <h3>{stage.title}</h3>
+            <p>{stage.body}</p>
+            <h4>Outputs to agree in the scope</h4>
+            <ul>
+              {stage.outputs.map((output) => (
+                <li>{output}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Section>
+  <Section title="Governance is part of delivery." tone="muted">
+    <div class="grid gap-8 md:grid-cols-2">
+      {governance.map(([title, body]) => (
+        <article>
+          <h3 class="font-display text-2xl text-paper">{title}</h3>
+          <p class="mt-4 leading-relaxed text-mist">{body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+  <Section
+    title="Choose a model that fits the work."
+    kicker="Team structure, availability, commercial terms, responsibilities and support are documented for the engagement."
+  >
+    <EngagementComparison />
+  </Section>
+  <CtaBand
+    title="Start with the constraint, not a stack."
+    primary={{ label: 'Plan a discovery conversation', href: '/contact' }}
+    secondary={{ label: 'Security and compliance', href: '/about/security-compliance' }}
+  />
+</BaseLayout>
+<style>
+  .delivery-stages {
+    display: grid;
+    gap: 2rem;
+    max-width: 60rem;
+    margin: auto;
+    padding: 0;
+    list-style: none;
+  }
+  .delivery-stages > li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2rem;
+  }
+  .delivery-step {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e6eff9;
+    color: #173b65;
+  }
+  h3 {
+    color: var(--paper);
+    font-size: 1.7rem;
+    font-weight: 550;
+    letter-spacing: -0.03em;
+  }
+  h4 {
+    margin-top: 1.3rem;
+    color: var(--paper);
+    font-size: 1rem;
+    font-weight: 550;
+  }
+  .delivery-stages p {
+    max-width: 65ch;
+    margin-top: 1rem;
+    color: var(--mist);
+    line-height: 1.8;
+  }
+  .delivery-stages ul {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+    padding-left: 1rem;
+    list-style: disc;
+    color: var(--mist);
+    line-height: 1.7;
+  }
+  @media (max-width: 480px) {
+    .delivery-stages > li {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,2405 @@
+{
+  "title": "17 December 2026 client update: implementation planning backlog",
+  "date": "2026-12-17",
+  "source": {
+    "attachment": "Pasted text.txt supplied with the 17 December 2026 planning request",
+    "sha256": "60b7186deac545c8eb48fddf0fb836df79aae93d6762ad6977737c57fdd32f13",
+    "lines": 2197,
+    "baselineCommit": "42f21d9",
+    "scope": "Plan only; current website implementation is not modified"
+  },
+  "preserved": {
+    "serviceDisciplines": 6,
+    "parentServicePages": 31,
+    "industryPages": 23,
+    "individualTechnologyGuides": 36,
+    "caseStudyProfiles": 21,
+    "existingInsights": 3,
+    "confirmedClientLogos": 10
+  },
+  "excluded": [
+    "Core Team",
+    "Awards",
+    "CSR"
+  ],
+  "services": [
+    {
+      "reportSection": "3.1.1",
+      "sourceStartLine": 585,
+      "service": "Artificial Intelligence",
+      "discipline": "AI First",
+      "slug": "artificial-intelligence",
+      "existingUrl": "/services/artificial-intelligence",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our AI Development Services",
+          "cards": [
+            "AI Consulting",
+            "Machine Learning Development",
+            "Computer Vision Development",
+            "AI Chatbot Development",
+            "AI Integration Services",
+            "AI Copilot Development",
+            "AI Voice Agent Development",
+            "AI Governance Consulting",
+            "AI Product Engineering",
+            "AI Model Development and Deployment"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/artificial-intelligence\nADD: Our AI Development Services\nCreate individual service cards for:\nAI Consulting.\nMachine Learning Development.\nComputer Vision Development.\nAI Chatbot Development.\nAI Integration Services.\nAI Copilot Development.\nAI Voice Agent Development.\nAI Governance Consulting.\nAI Product Engineering.\nAI Model Development and Deployment.\nFor every service card, include:\nService explanation.\nBusiness problem solved.\nKey capabilities.\nDeliverables.\nSuitable use cases.\nRelated technologies.\nADD: AI Industry Applications\nProvide specific use cases in:\nHealthcare.\nBanking and FinTech.\nManufacturing.\nRetail.\nLogistics.\nEducation.\nEXPAND: AI Project Results\nShow actual AI projects with:\nProblem.\nAI solution.\nModel/technology used.\nMeasurable impact.\nExisting Codeaxes pages to LINK: Generative AI, Agentic AI, Data Analytics and Data Transformation.\nDo not duplicate those pages' services inside the AI page.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.1.2",
+      "sourceStartLine": 624,
+      "service": "Generative AI & LLM Engineering",
+      "discipline": "AI First",
+      "slug": "generative-ai-llm-engineering",
+      "existingUrl": "/services/generative-ai-llm-engineering",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Generative AI Development Services",
+          "cards": [
+            "Generative AI Consulting",
+            "LLM Application Development",
+            "RAG Development",
+            "LLM Fine-Tuning",
+            "Enterprise Knowledge Assistants",
+            "Multimodal AI Development",
+            "Generative AI Integration",
+            "AI Content Generation",
+            "Vector Database Integration",
+            "LLM Evaluation and Guardrails"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/generative-ai-llm-engineering\nADD: Our Generative AI Development Services\nGenerative AI Consulting.\nLLM Application Development.\nRAG Development.\nLLM Fine-Tuning.\nEnterprise Knowledge Assistants.\nMultimodal AI Development.\nGenerative AI Integration.\nAI Content Generation.\nVector Database Integration.\nLLM Evaluation and Guardrails.\nADD: LLM Architecture\nExplain:\nFoundation models.\nModel selection.\nPrompt engineering.\nRAG architecture.\nVector databases.\nFine-tuning.\nEvaluation.\nGuardrails.\nProduction deployment.\nADD: Business Applications\nShow how Generative AI can be used for:\nEnterprise knowledge search.\nDocument processing.\nCustomer support.\nBusiness process automation.\nContent generation.\nResearch and reporting.\nNEW PAGE\nRAG Development Services, if offered as a distinct commercial service.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.1.3",
+      "sourceStartLine": 660,
+      "service": "Agentic AI & AI Automation",
+      "discipline": "AI First",
+      "slug": "agentic-ai-ai-automation",
+      "existingUrl": "/services/agentic-ai-ai-automation",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Agentic AI Services",
+          "cards": [
+            "AI Agent Development",
+            "Multi-Agent Systems",
+            "Enterprise AI Agents",
+            "AI Workflow Automation",
+            "RPA Development",
+            "AI Agent Integration",
+            "Autonomous Decision Systems",
+            "Human-in-the-Loop Automation",
+            "AI Agent Monitoring and Governance"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/agentic-ai-ai-automation\nADD: Our Agentic AI Services\nAI Agent Development.\nMulti-Agent Systems.\nEnterprise AI Agents.\nAI Workflow Automation.\nRPA Development.\nAI Agent Integration.\nAutonomous Decision Systems.\nHuman-in-the-Loop Automation.\nAI Agent Monitoring and Governance.\nADD: Agent Architecture\nExplain:\nAgent reasoning.\nTool calling.\nFunction execution.\nAgent orchestration.\nMulti-agent communication.\nPermissions and access control.\nHuman approvals.\nMonitoring and evaluation.\nNEW PAGES\nAI Agent Development.\nRPA Development.\nEnterprise AI Automation.\nOnly create separate landing pages for capabilities Codeaxes intends to sell independently.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 9,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.1.4",
+      "sourceStartLine": 689,
+      "service": "Data Transformation",
+      "discipline": "AI First",
+      "slug": "data-transformation",
+      "existingUrl": "/services/data-transformation",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Data Engineering Services",
+          "cards": [
+            "Big Data Engineering",
+            "Data Pipeline Development",
+            "Data Integration",
+            "ETL and ELT Development",
+            "Data Migration",
+            "Data Warehouse Development",
+            "Data Lake and Lakehouse Development",
+            "Real-Time Data Processing",
+            "Data Governance",
+            "Data Quality Management"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/data-transformation\nADD: Our Data Engineering Services\nBig Data Engineering.\nData Pipeline Development.\nData Integration.\nETL and ELT Development.\nData Migration.\nData Warehouse Development.\nData Lake and Lakehouse Development.\nReal-Time Data Processing.\nData Governance.\nData Quality Management.\nADD: Data Architecture\nExplain:\nData ingestion.\nBatch processing.\nStream processing.\nTransformation.\nStorage.\nWarehousing.\nData lineage.\nData quality.\nADD: Data Engineering Use Cases\nInclude:\nEnterprise data consolidation.\nReal-time analytics.\nLegacy database migration.\nData warehouse modernization.\nCross-system data integration.\nNEW PAGES\nBig Data Development.\nData Engineering Services.\nData Migration Services.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.1.5",
+      "sourceStartLine": 725,
+      "service": "Data Analytics & Intelligence",
+      "discipline": "AI First",
+      "slug": "data-analytics-intelligence",
+      "existingUrl": "/services/data-analytics-intelligence",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Data Analytics Services",
+          "cards": [
+            "Data Analytics Consulting",
+            "Business Intelligence",
+            "BI Dashboard Development",
+            "Predictive Analytics",
+            "Real-Time Analytics",
+            "Data Visualization",
+            "Data Science",
+            "Big Data Analytics",
+            "Advanced Reporting",
+            "Analytics Platform Development"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/data-analytics-intelligence\nADD: Our Data Analytics Services\nData Analytics Consulting.\nBusiness Intelligence.\nBI Dashboard Development.\nPredictive Analytics.\nReal-Time Analytics.\nData Visualization.\nData Science.\nBig Data Analytics.\nAdvanced Reporting.\nAnalytics Platform Development.\nADD: Business Intelligence Tools and Solutions\nExplain:\nPower BI.\nTableau.\nLooker.\nReporting dashboards.\nKPI tracking.\nExecutive dashboards.\nBusiness performance analysis.\nList only tools Codeaxes actually works with.\nNEW PAGE\nBusiness Intelligence Development Services.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.2.1",
+      "sourceStartLine": 753,
+      "service": "Software Engineering",
+      "discipline": "Product Engineering",
+      "slug": "software-engineering",
+      "existingUrl": "/services/software-engineering",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Software Engineering Services",
+          "cards": [
+            "Product Engineering",
+            "Platform Engineering",
+            "Legacy Software Modernization",
+            "Custom Software Development",
+            "Software QA and Testing",
+            "Cloud Engineering",
+            "Embedded Systems Development"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/software-engineering\nADD: Our Software Engineering Services\nAdd corresponding cards:\nProduct Engineering.\nPlatform Engineering.\nLegacy Software Modernization.\nCustom Software Development.\nSoftware QA and Testing.\nCloud Engineering.\nEmbedded Systems Development.\nFor each, provide:\nWhat the service includes.\nBusiness requirements it solves.\nEngineering capabilities.\nTechnology stack.\nDeliverables.\nRelated case studies.\nLINK to existing Codeaxes pages:\nQuality Engineering.\nCloud Engineering.\nPlatform Modernisation.\nEmbedded Systems & Firmware Engineering.\nNEW PAGES\nCustom Software Development.\nWhite Label Software Development.\nSoftware Development Outsourcing.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 7,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.2.2",
+      "sourceStartLine": 782,
+      "service": "Web Application Development",
+      "discipline": "Product Engineering",
+      "slug": "web-application-development",
+      "existingUrl": "/services/web-application-development",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Web Application Development Services",
+          "cards": [
+            "Web Application Consulting",
+            "UI/UX Design",
+            "Custom Web Application Development",
+            "Frontend Development",
+            "Backend Development",
+            "API Development",
+            "Cloud Architecture and Migration",
+            "Progressive Web App Development",
+            "QA and Testing",
+            "DevOps and Continuous Deployment",
+            "Web Application Modernization",
+            "Maintenance and Support"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/web-application-development\nADD: Our Web Application Development Services\nAdd these individual service cards:\nWeb Application Consulting.\nUI/UX Design.\nCustom Web Application Development.\nFrontend Development.\nBackend Development.\nAPI Development.\nCloud Architecture and Migration.\nProgressive Web App Development.\nQA and Testing.\nDevOps and Continuous Deployment.\nWeb Application Modernization.\nMaintenance and Support.\nWhere a service is already covered by another Codeaxes page, link to it.\nExamples:\nUI/UX → UI/UX Design page.\nAPI → API Development page.\nCloud → Cloud Engineering page.\nQA → Quality Engineering page.\nModernization → Platform Modernisation page.\nADD: Technical Excellence\nExplain:\nHigh-performance architecture.\nScalability.\nSecurity.\nAPI integration.\nResponsive interfaces.\nCloud deployment.\nPerformance optimization.\nADD: Web Application Results\nShow actual results such as:\nFaster response times.\nReduced manual work.\nImproved availability.\nPerformance improvements.\nOnly use measured project data.\nNEW PAGE\nProgressive Web App Development.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 12,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.2.3",
+      "sourceStartLine": 825,
+      "service": "Mobile Application Development",
+      "discipline": "Product Engineering",
+      "slug": "mobile-application-development",
+      "existingUrl": "/services/mobile-application-development",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Mobile Application Development Services",
+          "cards": [
+            "Custom Mobile App Development",
+            "Mobile App Consulting",
+            "AI-Powered Mobile App Development",
+            "Legacy Mobile App Modernization",
+            "Enterprise Application Integration",
+            "Cross-Platform App Development",
+            "Android App Development",
+            "iOS App Development"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/mobile-application-development\nADD: Our Mobile Application Development Services\nAdd:\nCustom Mobile App Development.\nMobile App Consulting.\nAI-Powered Mobile App Development.\nLegacy Mobile App Modernization.\nEnterprise Application Integration.\nCross-Platform App Development.\nAndroid App Development.\niOS App Development.\nADD: Platform-Specific Development\nCreate separate descriptions for:\nAndroid\nNative Kotlin development.\nAndroid UI and architecture.\nDevice integration.\nPlay Store deployment.\nTesting and maintenance.\niOS\nNative Swift development.\niOS architecture.\nApple ecosystem integration.\nApp Store deployment.\nPerformance and security.\nCross-Platform\nFlutter.\nReact Native.\nShared-code architecture.\nNative integrations.\nPlatform-specific optimization.\nADD: Mobile Application Capabilities\nMobile security.\nOffline functionality.\nPush notifications.\nPayment integration.\nLocation and mapping.\nWearable integrations, if offered.\nAnalytics and monitoring.\nApp modernization.\nADD: Mobile Success Stories\nShow:\nActual application screens.\nBusiness challenge.\nSolution.\nTechnology.\nMeasurable results.\nNEW PAGES\nAndroid App Development.\niOS App Development.\nMobile App Consulting.\nMobile App Modernization.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 8,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.2.4",
+      "sourceStartLine": 880,
+      "service": "SaaS & Platform Engineering",
+      "discipline": "Product Engineering",
+      "slug": "saas-platform-engineering",
+      "existingUrl": "/services/saas-platform-engineering",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our SaaS Development Services",
+          "cards": [
+            "SaaS Product Development",
+            "SaaS Consulting",
+            "SaaS MVP Development",
+            "Multi-Tenant Architecture",
+            "SaaS Platform Modernization",
+            "SaaS Migration",
+            "SaaS API Development",
+            "Subscription and Billing Integration",
+            "SaaS Security",
+            "SaaS Maintenance and Support"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/saas-platform-engineering\nADD: Our SaaS Development Services\nSaaS Product Development.\nSaaS Consulting.\nSaaS MVP Development.\nMulti-Tenant Architecture.\nSaaS Platform Modernization.\nSaaS Migration.\nSaaS API Development.\nSubscription and Billing Integration.\nSaaS Security.\nSaaS Maintenance and Support.\nADD: SaaS Architecture\nExplain:\nMulti-tenancy.\nTenant isolation.\nAuthentication and authorization.\nSubscription management.\nBilling infrastructure.\nSaaS analytics.\nCloud scalability.\nData security.\nADD: SaaS Business Models\nExplain support for:\nB2B SaaS.\nB2C SaaS.\nEnterprise SaaS.\nMarketplace platforms.\nSubscription-based products.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.2.5",
+      "sourceStartLine": 912,
+      "service": "API Development & System Integration",
+      "discipline": "Product Engineering",
+      "slug": "api-development-system-integration",
+      "existingUrl": "/services/api-development-system-integration",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our API and Integration Services",
+          "cards": [
+            "Custom API Development",
+            "API Integration",
+            "Enterprise Application Integration",
+            "ERP Integration",
+            "CRM Integration",
+            "Third-Party API Integration",
+            "Legacy System Integration",
+            "Middleware Development",
+            "API Management",
+            "Microservices Integration",
+            "Event-Driven Integration",
+            "Data Synchronization"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/api-development-system-integration\nADD: Our API and Integration Services\nCustom API Development.\nAPI Integration.\nEnterprise Application Integration.\nERP Integration.\nCRM Integration.\nThird-Party API Integration.\nLegacy System Integration.\nMiddleware Development.\nAPI Management.\nMicroservices Integration.\nEvent-Driven Integration.\nData Synchronization.\nADD: Integration Architecture\nExplain:\nREST API.\nGraphQL.\nWebhooks.\nAPI gateways.\nMiddleware.\nMessage brokers.\nEvent-driven architecture.\nAuthentication.\nMonitoring.\nError handling.\nADD: Integration Use Cases\nShow examples involving:\nERP and CRM.\nPayment gateways.\nEnterprise systems.\nCloud applications.\nThird-party platforms.\nLegacy applications.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 12,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.2.6",
+      "sourceStartLine": 949,
+      "service": "Enterprise Product Development",
+      "discipline": "Product Engineering",
+      "slug": "enterprise-product-development",
+      "existingUrl": "/services/enterprise-product-development",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Enterprise Product Development Services",
+          "cards": [
+            "Enterprise Application Development",
+            "Enterprise Portal Development",
+            "Workflow Management Systems",
+            "Business Process Automation",
+            "Enterprise Collaboration Platforms",
+            "Document Management Systems",
+            "Enterprise Mobile Applications",
+            "Enterprise Application Integration",
+            "Scalable Enterprise Architecture"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/enterprise-product-development\nADD: Our Enterprise Product Development Services\nEnterprise Application Development.\nEnterprise Portal Development.\nWorkflow Management Systems.\nBusiness Process Automation.\nEnterprise Collaboration Platforms.\nDocument Management Systems.\nEnterprise Mobile Applications.\nEnterprise Application Integration.\nScalable Enterprise Architecture.\nADD: Enterprise Architecture\nExplain:\nSystem architecture.\nDistributed systems.\nMicroservices.\nRole-based access.\nEnterprise integrations.\nScalability and resilience.\nSecurity and governance.\nADD: Enterprise Use Cases\nProvide actual examples of:\nEmployee portals.\nOperational applications.\nWorkflow platforms.\nDocument management.\nEnterprise collaboration.\nInternal business applications.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 9,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.3.1",
+      "sourceStartLine": 981,
+      "service": "Enterprise Solutions",
+      "discipline": "Enterprise",
+      "slug": "enterprise-solutions",
+      "existingUrl": "/services/enterprise-solutions",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Enterprise Consulting Services",
+          "cards": [
+            "IT Consulting",
+            "Software Development Consulting",
+            "Enterprise Architecture Consulting",
+            "IT Audit and Assessment",
+            "Technology Strategy",
+            "IT Infrastructure Consulting",
+            "Application Integration Consulting",
+            "Enterprise Automation Consulting"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/enterprise-solutions\nADD: Our Enterprise Consulting Services\nIT Consulting.\nSoftware Development Consulting.\nEnterprise Architecture Consulting.\nIT Audit and Assessment.\nTechnology Strategy.\nIT Infrastructure Consulting.\nApplication Integration Consulting.\nEnterprise Automation Consulting.\nADD: Consulting Deliverables\nFor each consulting engagement, explain:\nCurrent-state assessment.\nGap analysis.\nRisk assessment.\nArchitecture review.\nTechnology recommendations.\nImplementation roadmap.\nEstimated business impact.\nADD: IT Services and Delivery Models\nAdd links to:\nManaged Engineering Services.\nIT Outsourcing.\nDedicated Development Teams.\nStaff Augmentation.\nDo not create overlapping descriptions of the same service.\nNEW PAGES\nIT Consulting Services.\nSoftware Consulting Services.\nIT Audit and Assessment Services.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 8,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.3.2",
+      "sourceStartLine": 1014,
+      "service": "ERP & CRM Solutions",
+      "discipline": "Enterprise",
+      "slug": "erp-crm-solutions",
+      "existingUrl": "/services/erp-crm-solutions",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "ERP Development Services",
+          "cards": [
+            "Custom ERP Development",
+            "ERP Implementation",
+            "ERP Integration",
+            "ERP Customization",
+            "ERP Migration",
+            "ERP Modernization",
+            "Cloud ERP",
+            "ERP Maintenance"
+          ]
+        },
+        {
+          "heading": "CRM Development Services",
+          "cards": [
+            "Custom CRM Development",
+            "CRM Implementation",
+            "CRM Integration",
+            "CRM Customization",
+            "CRM Migration",
+            "Sales Automation",
+            "Customer Support Automation",
+            "CRM Analytics"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/erp-crm-solutions\nIMPORTANT: Separate ERP and CRM into distinct service sections\nERP Development Services\nCustom ERP Development.\nERP Implementation.\nERP Integration.\nERP Customization.\nERP Migration.\nERP Modernization.\nCloud ERP.\nERP Maintenance.\nAdd ERP modules:\nFinance and accounting.\nInventory.\nProcurement.\nSupply chain.\nManufacturing.\nHR and payroll.\nReporting and analytics.\nCRM Development Services\nCustom CRM Development.\nCRM Implementation.\nCRM Integration.\nCRM Customization.\nCRM Migration.\nSales Automation.\nCustomer Support Automation.\nCRM Analytics.\nAdd CRM modules:\nLead management.\nContact management.\nSales pipeline.\nCustomer service.\nMarketing automation.\nReporting and dashboards.\nADD: ERP/CRM Integration\nExplain integration with:\nPayment gateways.\nAccounting systems.\nHR systems.\nInventory systems.\nE-commerce platforms.\nThird-party business applications.\nNEW PAGES\nERP Development Services.\nCRM Development Services.\nKeep the existing combined page as an overview and link to the separate pages.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 16,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.3.3",
+      "sourceStartLine": 1064,
+      "service": "Digital Transformation",
+      "discipline": "Enterprise",
+      "slug": "digital-transformation",
+      "existingUrl": "/services/digital-transformation",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Digital Transformation Consulting Services",
+          "cards": [
+            "Digital Maturity Assessment",
+            "Digital Transformation Strategy",
+            "Business Consulting",
+            "Technology Roadmap",
+            "Business Process Transformation",
+            "Legacy System Modernization",
+            "Cloud Transformation",
+            "Data Transformation",
+            "AI-Led Transformation",
+            "Digital Operations Modernization"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/digital-transformation\nADD: Our Digital Transformation Consulting Services\nDigital Maturity Assessment.\nDigital Transformation Strategy.\nBusiness Consulting.\nTechnology Roadmap.\nBusiness Process Transformation.\nLegacy System Modernization.\nCloud Transformation.\nData Transformation.\nAI-Led Transformation.\nDigital Operations Modernization.\nADD: Transformation Process\nExplain:\nCurrent-state assessment.\nProcess mapping.\nTechnology assessment.\nStrategic roadmap.\nPrioritization.\nImplementation.\nChange management.\nPerformance tracking.\nADD: Industry-Specific Transformation\nShow industry-specific transformation examples for:\nHealthcare.\nBanking.\nRetail.\nManufacturing.\nLogistics.\nEnergy.\nADD: Digital Transformation Results\nUse actual operational improvements and measurable outcomes.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.3.4",
+      "sourceStartLine": 1099,
+      "service": "Platform Modernisation",
+      "discipline": "Enterprise",
+      "slug": "platform-modernisation",
+      "existingUrl": "/services/platform-modernisation",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Legacy Application Modernization Services",
+          "cards": [
+            "Application Modernization Consulting",
+            "Legacy Application Assessment",
+            "Application Reengineering",
+            "Application Refactoring",
+            "Application Containerization",
+            "Mainframe Modernization",
+            "Infrastructure Modernization",
+            "Cloud Migration",
+            "Cloud-Native Application Development",
+            "Database Modernization",
+            "Monolith to Microservices Migration",
+            "Application Performance Optimization"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/platform-modernisation\nADD: Our Legacy Application Modernization Services\nApplication Modernization Consulting.\nLegacy Application Assessment.\nApplication Reengineering.\nApplication Refactoring.\nApplication Containerization.\nMainframe Modernization.\nInfrastructure Modernization.\nCloud Migration.\nCloud-Native Application Development.\nDatabase Modernization.\nMonolith to Microservices Migration.\nApplication Performance Optimization.\nADD: Modernization Approaches\nExplain:\nRehost.\nReplatform.\nRefactor.\nRearchitect.\nReplace.\nRetire.\nFor each approach, describe when it is appropriate.\nADD: Modernization Process\nInclude:\nSystem assessment.\nTechnical debt analysis.\nDependency mapping.\nData migration.\nArchitecture redesign.\nSecurity assessment.\nTesting.\nPhased deployment.\nRollback planning.\nADD: Before and After Examples\nShow actual modernization projects, architecture changes and results.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 12,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.3.5",
+      "sourceStartLine": 1138,
+      "service": "Managed Engineering Services",
+      "discipline": "Enterprise",
+      "slug": "managed-engineering-services",
+      "existingUrl": "/services/managed-engineering-services",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Managed Engineering Models",
+          "cards": [
+            "Dedicated Development Teams",
+            "Software Development Outsourcing",
+            "Offshore Development",
+            "IT Outsourcing",
+            "Managed IT Services",
+            "Staff Augmentation",
+            "Product Engineering Teams",
+            "Application Maintenance and Support",
+            "Cloud and DevOps Teams",
+            "QA and Test Automation Teams"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/managed-engineering-services\nADD: Our Managed Engineering Models\nDedicated Development Teams.\nSoftware Development Outsourcing.\nOffshore Development.\nIT Outsourcing.\nManaged IT Services.\nStaff Augmentation.\nProduct Engineering Teams.\nApplication Maintenance and Support.\nCloud and DevOps Teams.\nQA and Test Automation Teams.\nADD: Team Composition\nExplain available roles:\nSoftware developers.\nSolution architects.\nUI/UX designers.\nQA engineers.\nDevOps engineers.\nAI/ML engineers.\nProject managers.\nProduct managers.\nADD: Engagement Process\nRequirement assessment.\nTeam selection.\nOnboarding.\nKnowledge transfer.\nSprint and task management.\nProgress reporting.\nPerformance review.\nScaling and replacement.\nADD: Engagement Comparison\nCreate a comparison table:\nDedicated team.\nStaff augmentation.\nFixed-price outsourcing.\nTime-and-material.\nManaged engineering.\nExplain when a client should choose each model.\nNEW PAGES\nDedicated Development Team.\nStaff Augmentation.\nSoftware Development Outsourcing.\nManaged IT Services.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.4.1",
+      "sourceStartLine": 1186,
+      "service": "UI/UX Design",
+      "discipline": "Experience Design",
+      "slug": "ui-ux-design",
+      "existingUrl": "/services/ui-ux-design",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our UI/UX Design Services",
+          "cards": [
+            "UX Research",
+            "UI Design",
+            "Mobile-First Design",
+            "UX Audit and Review",
+            "User Journey Mapping",
+            "Wireframing",
+            "Interactive Prototyping",
+            "Usability Testing",
+            "Design System Development",
+            "Accessibility Design",
+            "Conversion-Focused Design"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/ui-ux-design\nADD: Our UI/UX Design Services\nUX Research.\nUI Design.\nMobile-First Design.\nUX Audit and Review.\nUser Journey Mapping.\nWireframing.\nInteractive Prototyping.\nUsability Testing.\nDesign System Development.\nAccessibility Design.\nConversion-Focused Design.\nADD: Design Deliverables\nShow:\nResearch reports.\nPersonas.\nUser journeys.\nWireframes.\nInteractive prototypes.\nUI kits.\nDesign systems.\nUsability findings.\nADD: Design Results\nExplain measurable improvements from actual projects:\nConversion rate.\nTask completion.\nReduced drop-off.\nImproved onboarding.\nUser satisfaction.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 11,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.4.2",
+      "sourceStartLine": 1219,
+      "service": "Product Design",
+      "discipline": "Experience Design",
+      "slug": "product-design",
+      "existingUrl": "/services/product-design",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Product Design Services",
+          "cards": [
+            "Product Ideation",
+            "Digital Product Consulting",
+            "Concept Development",
+            "Product Strategy",
+            "Product Roadmapping",
+            "MVP Definition",
+            "Product Prototyping",
+            "Product Validation",
+            "Design System Development"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/product-design\nADD: Our Product Design Services\nProduct Ideation.\nDigital Product Consulting.\nConcept Development.\nProduct Strategy.\nProduct Roadmapping.\nMVP Definition.\nProduct Prototyping.\nProduct Validation.\nDesign System Development.\nADD: Product Management\nAdd:\nProduct discovery and strategy.\nMVP prioritization.\nProduct roadmap.\nBacklog management.\nSprint planning.\nProduct delivery.\nProduct analytics.\nClarify which activities belong to Product Design and which belong to Product Management.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 9,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.4.3",
+      "sourceStartLine": 1243,
+      "service": "Research & Insights",
+      "discipline": "Experience Design",
+      "slug": "research-insights",
+      "existingUrl": "/services/research-insights",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Research Services",
+          "cards": [
+            "User Research",
+            "Market Research",
+            "Competitor Analysis",
+            "User Interviews",
+            "Customer Behaviour Analysis",
+            "Usability Research",
+            "UX Audits",
+            "Product Research",
+            "Business Analysis",
+            "Product Feasibility Assessment"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/research-insights.\nADD: Our Research Services\nUser Research.\nMarket Research.\nCompetitor Analysis.\nUser Interviews.\nCustomer Behaviour Analysis.\nUsability Research.\nUX Audits.\nProduct Research.\nBusiness Analysis.\nProduct Feasibility Assessment.\nADD: Research Deliverables\nUser personas.\nUser journey maps.\nCompetitor analysis.\nResearch reports.\nProduct requirement documents.\nOpportunity assessment.\nProduct recommendations.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.4.4",
+      "sourceStartLine": 1266,
+      "service": "Service Design",
+      "discipline": "Experience Design",
+      "slug": "service-design",
+      "existingUrl": "/services/service-design",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Service Design Capabilities",
+          "cards": [
+            "Customer Journey Mapping",
+            "Service Blueprinting",
+            "Omnichannel Experience Design",
+            "Customer Touchpoint Design",
+            "Employee Experience Design",
+            "Service Process Optimization",
+            "Service Experience Strategy"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/service-design\nEXPAND: Our Service Design Capabilities\nCustomer Journey Mapping.\nService Blueprinting.\nOmnichannel Experience Design.\nCustomer Touchpoint Design.\nEmployee Experience Design.\nService Process Optimization.\nService Experience Strategy.\nAdd examples of how frontstage customer interactions and backstage operational processes work together.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 7,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.4.5",
+      "sourceStartLine": 1279,
+      "service": "3D & Digital Experience",
+      "discipline": "Experience Design",
+      "slug": "3d-digital-experience",
+      "existingUrl": "/services/3d-digital-experience",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our 3D, AR and VR Services",
+          "cards": [
+            "3D Application Development",
+            "Augmented Reality Development",
+            "Virtual Reality Development",
+            "Mixed Reality",
+            "3D Product Visualization",
+            "Interactive Digital Experiences",
+            "Virtual Showrooms",
+            "3D Simulation",
+            "Immersive Training Applications",
+            "Web-Based 3D Experiences"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/3d-digital-experience\nADD: Our 3D, AR and VR Services\n3D Application Development.\nAugmented Reality Development.\nVirtual Reality Development.\nMixed Reality.\n3D Product Visualization.\nInteractive Digital Experiences.\nVirtual Showrooms.\n3D Simulation.\nImmersive Training Applications.\nWeb-Based 3D Experiences.\nADD: Industry Applications\nRetail product visualization.\nReal estate virtual tours.\nManufacturing simulations.\nEducation and training.\nHealthcare visualization.\nIndustrial inspection.\nOnly include specific capabilities that Codeaxes can deliver.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.5.1",
+      "sourceStartLine": 1303,
+      "service": "Cloud Engineering",
+      "discipline": "Digital Engineering",
+      "slug": "cloud-engineering",
+      "existingUrl": "/services/cloud-engineering",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Cloud Consulting Services",
+          "cards": [
+            "Cloud Strategy Consulting",
+            "Cloud Assessment",
+            "Cloud Architecture",
+            "Cloud Security Consulting",
+            "Cloud Migration Consulting",
+            "Cloud Optimization",
+            "Cloud Transformation",
+            "Cloud DevOps Consulting",
+            "Cloud Analytics Consulting",
+            "Site Reliability Engineering"
+          ]
+        },
+        {
+          "heading": "Cloud Migration Services",
+          "cards": [
+            "Cloud Migration Strategy",
+            "Cloud Application Migration",
+            "Cloud Data Migration",
+            "Data Warehouse Migration",
+            "Cloud Implementation",
+            "Disaster Recovery"
+          ]
+        },
+        {
+          "heading": "Managed Cloud Services",
+          "cards": [
+            "Cloud Monitoring",
+            "Incident Management",
+            "CloudOps",
+            "FinOps",
+            "Cloud Reporting and Reviews",
+            "Cloud SecOps",
+            "DevOps-as-a-Service"
+          ]
+        },
+        {
+          "heading": "Cloud Security Services",
+          "cards": [
+            "Cloud Security Assessment",
+            "Cloud Security Architecture",
+            "Cloud Application Security",
+            "Managed Cloud Security",
+            "Cloud Workload Protection",
+            "Cloud Security Posture Management",
+            "Infrastructure Security",
+            "Network Security",
+            "Secure Access Service Edge"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/cloud-engineering\nADD: Our Cloud Consulting Services\nCloud Strategy Consulting.\nCloud Assessment.\nCloud Architecture.\nCloud Security Consulting.\nCloud Migration Consulting.\nCloud Optimization.\nCloud Transformation.\nCloud DevOps Consulting.\nCloud Analytics Consulting.\nSite Reliability Engineering.\nADD: Cloud Migration Services\nCloud Migration Strategy.\nCloud Application Migration.\nCloud Data Migration.\nData Warehouse Migration.\nCloud Implementation.\nDisaster Recovery.\nADD: Managed Cloud Services\nCloud Monitoring.\nIncident Management.\nCloudOps.\nFinOps.\nCloud Reporting and Reviews.\nCloud SecOps.\nDevOps-as-a-Service.\nADD: Cloud Security Services\nCloud Security Assessment.\nCloud Security Architecture.\nCloud Application Security.\nManaged Cloud Security.\nCloud Workload Protection.\nCloud Security Posture Management.\nInfrastructure Security.\nNetwork Security.\nSecure Access Service Edge.\nADD: Cloud Technology Stack\nExplain AWS, Azure and Google Cloud services with platform-specific implementation examples.\nNEW PAGES\nCloud Consulting.\nCloud Migration.\nManaged Cloud Services.\nCloud Security.\nLink these from the existing Cloud Engineering page.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 32,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.5.2",
+      "sourceStartLine": 1351,
+      "service": "Cybersecurity & Digital Trust",
+      "discipline": "Digital Engineering",
+      "slug": "cybersecurity-digital-trust",
+      "existingUrl": "/services/cybersecurity-digital-trust",
+      "phase": 1,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Cybersecurity Consulting Services",
+          "cards": [
+            "Cybersecurity Compliance Consulting",
+            "Data Security Consulting",
+            "AI Security",
+            "Application Security Consulting",
+            "IT and Infrastructure Security",
+            "Virtual CISO Services",
+            "Cybersecurity Strategy and Roadmap",
+            "Cyber Maturity Assessment",
+            "Cyber Risk Management",
+            "DevSecOps Advisory",
+            "Security Architecture Consulting"
+          ]
+        },
+        {
+          "heading": "Penetration Testing Services",
+          "cards": [
+            "Web Application Penetration Testing",
+            "Mobile Application Penetration Testing",
+            "API Penetration Testing",
+            "Network Penetration Testing",
+            "Cloud Penetration Testing",
+            "Vulnerability Assessment",
+            "Security Validation"
+          ]
+        },
+        {
+          "heading": "Security Operations Services",
+          "cards": [
+            "SIEM Implementation",
+            "Security Monitoring",
+            "Threat Detection",
+            "Incident Management",
+            "Security Event Analysis",
+            "Security Automation",
+            "Response Playbooks",
+            "Security Reporting"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/cybersecurity-digital-trust\nADD: Our Cybersecurity Consulting Services\nCybersecurity Compliance Consulting.\nData Security Consulting.\nAI Security.\nApplication Security Consulting.\nIT and Infrastructure Security.\nVirtual CISO Services.\nCybersecurity Strategy and Roadmap.\nCyber Maturity Assessment.\nCyber Risk Management.\nDevSecOps Advisory.\nSecurity Architecture Consulting.\nADD: Penetration Testing Services\nWeb Application Penetration Testing.\nMobile Application Penetration Testing.\nAPI Penetration Testing.\nNetwork Penetration Testing.\nCloud Penetration Testing.\nVulnerability Assessment.\nSecurity Validation.\nADD: Security Operations Services\nSIEM Implementation.\nSecurity Monitoring.\nThreat Detection.\nIncident Management.\nSecurity Event Analysis.\nSecurity Automation.\nResponse Playbooks.\nSecurity Reporting.\nADD: Security Frameworks\nExplain relevant frameworks and standards:\nISO 27001.\nNIST.\nGDPR.\nHIPAA.\nPCI DSS.\nSOC 2.\nDistinguish certification, compliance implementation, consulting experience and general familiarity.\nADD: Cybersecurity Case Studies\nShow:\nSecurity challenge.\nAssessment.\nVulnerabilities identified.\nRecommended controls.\nImplementation.\nMeasurable results.\nNEW PAGES\nCybersecurity Consulting.\nPenetration Testing.\nSecurity Operations / SecOps.\nDo not claim continuous SOC coverage or 24/7 monitoring unless Codeaxes genuinely provides it.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 26,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.5.3",
+      "sourceStartLine": 1406,
+      "service": "DevOps & MLOps",
+      "discipline": "Digital Engineering",
+      "slug": "devops-mlops",
+      "existingUrl": "/services/devops-mlops",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our DevOps Services",
+          "cards": [
+            "DevOps Consulting",
+            "CI/CD Pipeline Development",
+            "Infrastructure as Code",
+            "Cloud DevOps",
+            "Containerization",
+            "Kubernetes Management",
+            "Deployment Automation",
+            "DevSecOps",
+            "Monitoring and Observability",
+            "Site Reliability Engineering",
+            "Infrastructure Automation"
+          ]
+        },
+        {
+          "heading": "Our MLOps Services",
+          "cards": [
+            "ML Pipeline Development",
+            "Model Deployment",
+            "Model Monitoring",
+            "Model Versioning",
+            "Model Retraining",
+            "Model Governance",
+            "ML Infrastructure Management"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/devops-mlops\nADD: Our DevOps Services\nDevOps Consulting.\nCI/CD Pipeline Development.\nInfrastructure as Code.\nCloud DevOps.\nContainerization.\nKubernetes Management.\nDeployment Automation.\nDevSecOps.\nMonitoring and Observability.\nSite Reliability Engineering.\nInfrastructure Automation.\nADD: Our MLOps Services\nML Pipeline Development.\nModel Deployment.\nModel Monitoring.\nModel Versioning.\nModel Retraining.\nModel Governance.\nML Infrastructure Management.\nADD: DevOps Technology Stack\nExplain tools and platforms actually used:\nDocker.\nKubernetes.\nJenkins.\nGitHub Actions.\nGitLab CI/CD.\nTerraform.\nPrometheus.\nGrafana.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 18,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.5.4",
+      "sourceStartLine": 1440,
+      "service": "Quality Engineering",
+      "discipline": "Digital Engineering",
+      "slug": "quality-engineering",
+      "existingUrl": "/services/quality-engineering",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Quality Assurance and Testing Services",
+          "cards": [
+            "QA Consulting",
+            "Manual Testing",
+            "Functional Testing",
+            "Automated Testing",
+            "API Testing",
+            "Integration Testing",
+            "Performance Testing",
+            "Load and Stress Testing",
+            "On-Device Testing",
+            "Mobile Application Testing",
+            "Visual QA",
+            "User Acceptance Testing",
+            "Regression Testing",
+            "Security Testing",
+            "Accessibility Testing",
+            "Agile Testing"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/quality-engineering\nADD: Our Quality Assurance and Testing Services\nQA Consulting.\nManual Testing.\nFunctional Testing.\nAutomated Testing.\nAPI Testing.\nIntegration Testing.\nPerformance Testing.\nLoad and Stress Testing.\nOn-Device Testing.\nMobile Application Testing.\nVisual QA.\nUser Acceptance Testing.\nRegression Testing.\nSecurity Testing.\nAccessibility Testing.\nAgile Testing.\nADD: Testing Process\nExplain:\nTest strategy.\nTest planning.\nTest case creation.\nAutomation.\nExecution.\nDefect management.\nRegression.\nFinal release validation.\nADD: Testing Technology Stack\nShow actual tools used for:\nUI automation.\nAPI testing.\nPerformance testing.\nMobile testing.\nTest management.\nContinuous testing.\nADD: Quality Metrics\nWhere measurable, show:\nTest coverage.\nAutomated test coverage.\nDefect leakage.\nRelease readiness.\nRegression execution time.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 16,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.5.5",
+      "sourceStartLine": 1486,
+      "service": "Digital Platforms & Integration",
+      "discipline": "Digital Engineering",
+      "slug": "digital-platforms-integration",
+      "existingUrl": "/services/digital-platforms-integration",
+      "phase": 2,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Enterprise Integration Services",
+          "cards": [
+            "Enterprise Application Integration",
+            "API Management",
+            "Middleware Development",
+            "iPaaS Integration",
+            "ERP and CRM Integration",
+            "Legacy Platform Integration",
+            "Event-Driven Architecture",
+            "Enterprise Messaging",
+            "Data Synchronization",
+            "Microservices Integration",
+            "Integration Monitoring",
+            "Third-Party System Integration"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/digital-platforms-integration\nADD: Our Enterprise Integration Services\nEnterprise Application Integration.\nAPI Management.\nMiddleware Development.\niPaaS Integration.\nERP and CRM Integration.\nLegacy Platform Integration.\nEvent-Driven Architecture.\nEnterprise Messaging.\nData Synchronization.\nMicroservices Integration.\nIntegration Monitoring.\nThird-Party System Integration.\nADD: Integration Architecture\nExplain:\nMiddleware.\nAPI gateways.\nEvent buses.\nMessage brokers.\nData mapping.\nSystem synchronization.\nIntegration security.\nError handling.\nImportant: Avoid making this page a duplicate of API Development & System Integration. This page should focus on enterprise platform integration and interconnected systems; the API page should focus on API design, development and management.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 12,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.6.1",
+      "sourceStartLine": 1515,
+      "service": "Industrial IoT & Industry 4.0",
+      "discipline": "Advanced Engineering",
+      "slug": "industrial-iot-industry-4-0",
+      "existingUrl": "/services/industrial-iot-industry-4-0",
+      "phase": 3,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our IoT Development Services",
+          "cards": [
+            "IoT Consulting",
+            "IoT Application Development",
+            "IoT Platform Development",
+            "Industrial IoT",
+            "Wearable Connectivity",
+            "IoT Testing and Maintenance",
+            "AIoT",
+            "IoMT",
+            "IoT Data Analytics",
+            "Edge Computing",
+            "IoT Device Management",
+            "IoT Cloud Integration",
+            "IoT Security"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/industrial-iot-industry-4-0\nADD: Our IoT Development Services\nIoT Consulting.\nIoT Application Development.\nIoT Platform Development.\nIndustrial IoT.\nWearable Connectivity.\nIoT Testing and Maintenance.\nAIoT.\nIoMT.\nIoT Data Analytics.\nEdge Computing.\nIoT Device Management.\nIoT Cloud Integration.\nIoT Security.\nADD: IoT Architecture\nShow:\nSensors and devices.\nConnectivity and protocols.\nEdge processing.\nCloud platform.\nData analytics.\nEnterprise integration.\nADD: Industry Use Cases\nInclude:\nManufacturing.\nHealthcare.\nAutomotive.\nLogistics.\nAgriculture.\nEnergy.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 13,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.6.2",
+      "sourceStartLine": 1549,
+      "service": "Embedded Systems & Firmware Engineering",
+      "discipline": "Advanced Engineering",
+      "slug": "embedded-systems-firmware-engineering",
+      "existingUrl": "/services/embedded-systems-firmware-engineering",
+      "phase": 3,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Embedded Engineering Services",
+          "cards": [
+            "Embedded Software Development",
+            "Firmware Development",
+            "RTOS Development",
+            "Device Driver Development",
+            "Hardware and Software Integration",
+            "Board-Level Software Development",
+            "Embedded Connectivity",
+            "Firmware Testing",
+            "OTA Firmware Updates",
+            "Embedded Security"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/embedded-systems-firmware-engineering\nEXPAND: Our Embedded Engineering Services\nEmbedded Software Development.\nFirmware Development.\nRTOS Development.\nDevice Driver Development.\nHardware and Software Integration.\nBoard-Level Software Development.\nEmbedded Connectivity.\nFirmware Testing.\nOTA Firmware Updates.\nEmbedded Security.\nADD: Technical Platforms and Protocols\nShow supported:\nMicrocontrollers.\nEmbedded processors.\nRTOS.\nCommunication protocols.\nDebugging platforms.\nHardware validation tools.\nAdd actual device and firmware case studies.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.6.3",
+      "sourceStartLine": 1573,
+      "service": "Industrial Automation & Robotics",
+      "discipline": "Advanced Engineering",
+      "slug": "industrial-automation-robotics",
+      "existingUrl": "/services/industrial-automation-robotics",
+      "phase": 3,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Industrial Automation Services",
+          "cards": [
+            "Industrial Automation Consulting",
+            "PLC Programming",
+            "SCADA Development",
+            "HMI Development",
+            "Robotics Integration",
+            "Machine Vision",
+            "Smart Factory Automation",
+            "Production Line Automation",
+            "Industrial Control Systems",
+            "Predictive Maintenance"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/industrial-automation-robotics\nEXPAND: Industrial Automation Services\nIndustrial Automation Consulting.\nPLC Programming.\nSCADA Development.\nHMI Development.\nRobotics Integration.\nMachine Vision.\nSmart Factory Automation.\nProduction Line Automation.\nIndustrial Control Systems.\nPredictive Maintenance.\nADD: Integration and Architecture\nExplain:\nPLC and SCADA integration.\nMES integration.\nERP integration.\nIndustrial protocols.\nOT security.\nMonitoring and analytics.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.6.4",
+      "sourceStartLine": 1596,
+      "service": "Digital Twins & Simulation",
+      "discipline": "Advanced Engineering",
+      "slug": "digital-twins-simulation",
+      "existingUrl": "/services/digital-twins-simulation",
+      "phase": 3,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Our Digital Twin Services",
+          "cards": [
+            "Digital Twin Development",
+            "Industrial Digital Twins",
+            "Asset Digital Twins",
+            "Process Simulation",
+            "Predictive Simulation",
+            "Virtual Commissioning",
+            "3D Visualization",
+            "Real-Time IoT Data Integration",
+            "Digital Twin Analytics",
+            "CAD and PLM Integration"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/digital-twins-simulation\nEXPAND: Our Digital Twin Services\nDigital Twin Development.\nIndustrial Digital Twins.\nAsset Digital Twins.\nProcess Simulation.\nPredictive Simulation.\nVirtual Commissioning.\n3D Visualization.\nReal-Time IoT Data Integration.\nDigital Twin Analytics.\nCAD and PLM Integration.\nADD: Digital Twin Architecture\nExplain:\nPhysical assets.\nSensor integration.\nData pipelines.\nVirtual representation.\nSimulation.\nMonitoring.\nPredictive insights.\nAdd actual industrial use cases and project examples.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    },
+    {
+      "reportSection": "3.6.5",
+      "sourceStartLine": 1621,
+      "service": "Drones & Autonomous Systems",
+      "discipline": "Advanced Engineering",
+      "slug": "drones-autonomous-systems",
+      "existingUrl": "/services/drones-autonomous-systems",
+      "phase": 3,
+      "action": "Expand existing parent; preserve canonical URL",
+      "namedOfferingGroups": [
+        {
+          "heading": "Autonomous Systems Development",
+          "cards": [
+            "Drone Software Development",
+            "Flight Control Software",
+            "Autonomous Navigation",
+            "Mission Planning Software",
+            "Fleet Management",
+            "Telemetry and Monitoring",
+            "Computer Vision for Autonomous Systems",
+            "Edge AI",
+            "Mapping and Inspection Applications",
+            "Autonomous Systems Simulation"
+          ]
+        }
+      ],
+      "clientRequirements": "Codeaxes page:\nhttps://www.codeaxes.com/services/drones-autonomous-systems\nEXPAND: Autonomous Systems Development\nDrone Software Development.\nFlight Control Software.\nAutonomous Navigation.\nMission Planning Software.\nFleet Management.\nTelemetry and Monitoring.\nComputer Vision for Autonomous Systems.\nEdge AI.\nMapping and Inspection Applications.\nAutonomous Systems Simulation.\nADD: Industry Use Cases\nAgriculture.\nInfrastructure inspection.\nIndustrial inspection.\nLogistics.\nMapping and surveying.\nEnvironmental monitoring.\nAdd relevant sensor, navigation and autonomy architecture details and actual project proof.",
+      "implementation": {
+        "status": "Expanded",
+        "offerings": 10,
+        "modules": [
+          "named service disclosures",
+          "deliverables and capabilities",
+          "reference architecture",
+          "service-specific delivery process",
+          "evaluation and security boundaries"
+        ]
+      }
+    }
+  ],
+  "optionalChildPageCandidates": [
+    {
+      "requestedParent": "Artificial Intelligence",
+      "name": "AI Consulting",
+      "canonicalOwner": "artificial-intelligence",
+      "proposedUrl": "/services/artificial-intelligence/ai-consulting",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Artificial Intelligence",
+      "name": "Machine Learning Development",
+      "canonicalOwner": "artificial-intelligence",
+      "proposedUrl": "/services/artificial-intelligence/machine-learning-development",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Artificial Intelligence",
+      "name": "Computer Vision Development",
+      "canonicalOwner": "artificial-intelligence",
+      "proposedUrl": "/services/artificial-intelligence/computer-vision-development",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Artificial Intelligence",
+      "name": "AI Chatbot Development",
+      "canonicalOwner": "artificial-intelligence",
+      "proposedUrl": "/services/artificial-intelligence/ai-chatbot-development",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Artificial Intelligence",
+      "name": "AI Integration",
+      "canonicalOwner": "artificial-intelligence",
+      "proposedUrl": "/services/artificial-intelligence/ai-integration",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Artificial Intelligence",
+      "name": "AI Copilot Development",
+      "canonicalOwner": "artificial-intelligence",
+      "proposedUrl": "/services/artificial-intelligence/ai-copilot-development",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Artificial Intelligence",
+      "name": "AI Voice Agent Development",
+      "canonicalOwner": "artificial-intelligence",
+      "proposedUrl": "/services/artificial-intelligence/ai-voice-agent-development",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Generative AI & LLM",
+      "name": "RAG Development",
+      "canonicalOwner": "generative-ai-llm-engineering",
+      "proposedUrl": "/services/generative-ai-llm-engineering/rag-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Agentic AI",
+      "name": "AI Agent Development",
+      "canonicalOwner": "agentic-ai-ai-automation",
+      "proposedUrl": "/services/agentic-ai-ai-automation/ai-agent-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Agentic AI",
+      "name": "RPA Development",
+      "canonicalOwner": "agentic-ai-ai-automation",
+      "proposedUrl": "/services/agentic-ai-ai-automation/rpa-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Data Transformation",
+      "name": "Big Data Engineering",
+      "canonicalOwner": "data-transformation",
+      "proposedUrl": "/services/data-transformation/big-data-engineering",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Data Transformation",
+      "name": "Data Migration",
+      "canonicalOwner": "data-transformation",
+      "proposedUrl": "/services/data-transformation/data-migration",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Data Analytics",
+      "name": "Business Intelligence",
+      "canonicalOwner": "data-analytics-intelligence",
+      "proposedUrl": "/services/data-analytics-intelligence/business-intelligence",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Software Engineering",
+      "name": "Custom Software Development",
+      "canonicalOwner": "software-engineering",
+      "proposedUrl": "/services/software-engineering/custom-software-development",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Software Engineering",
+      "name": "White Label Software Development",
+      "canonicalOwner": "software-engineering",
+      "proposedUrl": "/services/software-engineering/white-label-software-development",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Software Engineering",
+      "name": "Software Development Outsourcing",
+      "canonicalOwner": "managed-engineering-services",
+      "proposedUrl": "/services/managed-engineering-services/software-development-outsourcing",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Web Application Development",
+      "name": "Progressive Web App Development",
+      "canonicalOwner": "web-application-development",
+      "proposedUrl": "/services/web-application-development/progressive-web-app-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Mobile Application Development",
+      "name": "iOS App Development",
+      "canonicalOwner": "mobile-application-development",
+      "proposedUrl": "/services/mobile-application-development/ios-app-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Mobile Application Development",
+      "name": "Android App Development",
+      "canonicalOwner": "mobile-application-development",
+      "proposedUrl": "/services/mobile-application-development/android-app-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Mobile Application Development",
+      "name": "Mobile App Consulting",
+      "canonicalOwner": "mobile-application-development",
+      "proposedUrl": "/services/mobile-application-development/mobile-app-consulting",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Enterprise Solutions",
+      "name": "IT Consulting",
+      "canonicalOwner": "enterprise-solutions",
+      "proposedUrl": "/services/enterprise-solutions/it-consulting",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Enterprise Solutions",
+      "name": "Software Consulting",
+      "canonicalOwner": "enterprise-solutions",
+      "proposedUrl": "/services/enterprise-solutions/software-consulting",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Enterprise Solutions",
+      "name": "IT Audit",
+      "canonicalOwner": "enterprise-solutions",
+      "proposedUrl": "/services/enterprise-solutions/it-audit",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "ERP & CRM",
+      "name": "ERP Development",
+      "canonicalOwner": "erp-crm-solutions",
+      "proposedUrl": "/services/erp-crm-solutions/erp-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "ERP & CRM",
+      "name": "CRM Development",
+      "canonicalOwner": "erp-crm-solutions",
+      "proposedUrl": "/services/erp-crm-solutions/crm-development",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Managed Engineering",
+      "name": "Dedicated Development Team",
+      "canonicalOwner": "managed-engineering-services",
+      "proposedUrl": "/services/managed-engineering-services/dedicated-development-team",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Managed Engineering",
+      "name": "Staff Augmentation",
+      "canonicalOwner": "managed-engineering-services",
+      "proposedUrl": "/services/managed-engineering-services/staff-augmentation",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Managed Engineering",
+      "name": "IT Outsourcing",
+      "canonicalOwner": "managed-engineering-services",
+      "proposedUrl": "/services/managed-engineering-services/it-outsourcing",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cloud Engineering",
+      "name": "Cloud Consulting",
+      "canonicalOwner": "cloud-engineering",
+      "proposedUrl": "/services/cloud-engineering/cloud-consulting",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cloud Engineering",
+      "name": "Cloud Migration",
+      "canonicalOwner": "cloud-engineering",
+      "proposedUrl": "/services/cloud-engineering/cloud-migration",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cloud Engineering",
+      "name": "Managed Cloud Services",
+      "canonicalOwner": "cloud-engineering",
+      "proposedUrl": "/services/cloud-engineering/managed-cloud-services",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cloud Engineering",
+      "name": "Cloud Security",
+      "canonicalOwner": "cloud-engineering",
+      "proposedUrl": "/services/cloud-engineering/cloud-security",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cybersecurity",
+      "name": "Cybersecurity Consulting",
+      "canonicalOwner": "cybersecurity-digital-trust",
+      "proposedUrl": "/services/cybersecurity-digital-trust/cybersecurity-consulting",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cybersecurity",
+      "name": "Penetration Testing",
+      "canonicalOwner": "cybersecurity-digital-trust",
+      "proposedUrl": "/services/cybersecurity-digital-trust/penetration-testing",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cybersecurity",
+      "name": "Security Operations",
+      "canonicalOwner": "cybersecurity-digital-trust",
+      "proposedUrl": "/services/cybersecurity-digital-trust/security-operations",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Digital Engineering / QA",
+      "name": "Test Automation",
+      "canonicalOwner": "quality-engineering",
+      "proposedUrl": "/services/quality-engineering/test-automation",
+      "status": "Published as a focused child page",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    },
+    {
+      "requestedParent": "Cloud/DevOps",
+      "name": "DevOps Consulting",
+      "canonicalOwner": "devops-mlops",
+      "proposedUrl": "/services/devops-mlops/devops-consulting",
+      "status": "Covered inline or linked to the canonical owner; no separate child page in this release",
+      "note": "Owner delegated page selection on 18 December. Separate pages were selected for distinct scope and useful original content; remaining offerings stay on their parent pages."
+    }
+  ],
+  "additionalChildMentions": [
+    {
+      "name": "Enterprise AI Automation",
+      "owner": "agentic-ai-ai-automation",
+      "decision": "Consider only if distinct from the existing automation parent and independently sold"
+    },
+    {
+      "name": "Mobile App Modernization",
+      "owner": "mobile-application-development",
+      "decision": "Cross-link Platform Modernisation; create a mobile-specific child only if independently sold"
+    },
+    {
+      "name": "Managed IT Services",
+      "owner": "managed-engineering-services",
+      "decision": "Validate staffing, service hours and operational scope before presenting an independent offer"
+    },
+    {
+      "name": "Data Engineering Services",
+      "owner": "data-transformation",
+      "decision": "Link to the existing parent by default; avoid a duplicate parent service"
+    },
+    {
+      "name": "Big Data Development",
+      "owner": "data-transformation",
+      "decision": "Treat as naming variant of Big Data Engineering, not a second page"
+    }
+  ],
+  "industries": [
+    {
+      "name": "Education",
+      "slug": "education",
+      "existingUrl": "/about/industries/education",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Learning Management System Development",
+        "E-Learning Application Development",
+        "School Management Software",
+        "Student Information Systems",
+        "Virtual Classroom Solutions",
+        "Education AI",
+        "Online Assessment Platforms",
+        "Education Analytics"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 8,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Games & Sports",
+      "slug": "games-sports",
+      "existingUrl": "/about/industries/games-sports",
+      "phase": 2,
+      "namedSolutionsFromReport": [],
+      "action": "Develop specific solution cards from the existing sector brief; do not clone another industry",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 6,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "IT Security & Cybersecurity",
+      "slug": "it-security-cybersecurity",
+      "existingUrl": "/about/industries/it-security-cybersecurity",
+      "phase": 2,
+      "namedSolutionsFromReport": [],
+      "action": "Develop specific solution cards from the existing sector brief; do not clone another industry",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 6,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Real Estate",
+      "slug": "real-estate",
+      "existingUrl": "/about/industries/real-estate",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Property Management Systems",
+        "Property Listing Platforms",
+        "Real Estate CRM",
+        "Transaction Management",
+        "Property Analytics"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 5,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Entertainment & Media",
+      "slug": "entertainment-media",
+      "existingUrl": "/about/industries/entertainment-media",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "OTT Platform Development",
+        "Video Streaming Applications",
+        "Media Management Software",
+        "Content Management Systems",
+        "Social Media Applications",
+        "Audience Analytics",
+        "Recommendation Engines",
+        "Digital Engagement Platforms"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 8,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Travel & Tourism",
+      "slug": "travel-tourism",
+      "existingUrl": "/about/industries/travel-tourism",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Travel Booking Platforms",
+        "Reservation Management",
+        "Travel Marketplace",
+        "Itinerary Management"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 4,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Aviation",
+      "slug": "aviation",
+      "existingUrl": "/about/industries/aviation",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Flight Operations Management",
+        "Aircraft Health Monitoring",
+        "Airline Booking Systems",
+        "Aircraft Maintenance and MRO"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 4,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Government & Public Sector",
+      "slug": "government-public-sector",
+      "existingUrl": "/about/industries/government-public-sector",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "E-Governance",
+        "Citizen Portals",
+        "Public Service Platforms",
+        "Workflow Automation"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 4,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Manufacturing",
+      "slug": "manufacturing",
+      "existingUrl": "/about/industries/manufacturing",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Manufacturing Software Development",
+        "Smart Factory Solutions",
+        "Industrial IoT",
+        "Manufacturing Execution Systems",
+        "Predictive Maintenance",
+        "Production Management Software",
+        "Digital Twin Solutions",
+        "Quality Management Systems"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 8,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Healthcare & Life Sciences",
+      "slug": "healthcare-life-sciences",
+      "existingUrl": "/about/industries/healthcare-life-sciences",
+      "phase": 1,
+      "namedSolutionsFromReport": [
+        "Telemedicine App Development",
+        "Healthcare App Development",
+        "Healthcare AI Development",
+        "Healthcare Software Development",
+        "Healthcare IT Consulting",
+        "Healthcare IT Services and Solutions",
+        "Mental Health App Development",
+        "Medical Device Software Development",
+        "EHR Software Development",
+        "EMR/EHR Integration"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 10,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Finance & Accounting",
+      "slug": "finance-accounting",
+      "existingUrl": "/about/industries/finance-accounting",
+      "phase": 2,
+      "namedSolutionsFromReport": [],
+      "action": "Develop specific solution cards from the existing sector brief; do not clone another industry",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 6,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Banking & FinTech",
+      "slug": "banking-fintech",
+      "existingUrl": "/about/industries/banking-fintech",
+      "phase": 1,
+      "namedSolutionsFromReport": [
+        "FinTech App Development",
+        "FinTech Software Development",
+        "Investment Software Development",
+        "FinTech AI Development",
+        "Banking Software Development",
+        "Payment Software Development",
+        "Lending Software Development",
+        "Trading Software Development",
+        "Insurance Software Development",
+        "eWallet Development",
+        "Cryptocurrency Wallet Development",
+        "Cryptocurrency Exchange Development"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 12,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Retail & eCommerce",
+      "slug": "retail-e-commerce",
+      "existingUrl": "/about/industries/retail-e-commerce",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "eCommerce App Development",
+        "Marketplace Development",
+        "Omnichannel Commerce",
+        "Retail POS Software",
+        "Inventory Management",
+        "Order Management",
+        "Customer Loyalty Platforms",
+        "Retail Analytics"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 8,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Logistics & Supply Chain",
+      "slug": "logistics-supply-chain",
+      "existingUrl": "/about/industries/logistics-supply-chain",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Logistics Software Development",
+        "Transportation Management Systems",
+        "Warehouse Management Systems",
+        "Fleet Management Software",
+        "Route Optimization",
+        "Supply Chain Management",
+        "Shipment Tracking",
+        "Logistics Analytics"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 8,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Automotive & Mobility",
+      "slug": "automotive-mobility",
+      "existingUrl": "/about/industries/automotive-mobility",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Automotive Software Development",
+        "Connected Vehicle Solutions",
+        "Fleet Management",
+        "EV Fleet Management",
+        "EV Charging Management",
+        "Automotive IoT",
+        "Vehicle Tracking Systems",
+        "Remote Vehicle Diagnostics"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 8,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Energy & EV Mobility",
+      "slug": "energy-ev-mobility",
+      "existingUrl": "/about/industries/energy-ev-mobility",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Energy Management Software",
+        "Energy Monitoring",
+        "Renewable Energy Software",
+        "Smart Grid Solutions",
+        "EV Charging Software",
+        "Battery Management",
+        "Oil and Gas Software",
+        "Predictive Asset Monitoring"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 8,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "ESG & Sustainability",
+      "slug": "esg-sustainability",
+      "existingUrl": "/about/industries/esg-sustainability",
+      "phase": 2,
+      "namedSolutionsFromReport": [],
+      "action": "Develop specific solution cards from the existing sector brief; do not clone another industry",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 6,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Legal & Compliance Tech",
+      "slug": "legal-compliance-tech",
+      "existingUrl": "/about/industries/legal-compliance-tech",
+      "phase": 2,
+      "namedSolutionsFromReport": [],
+      "action": "Develop specific solution cards from the existing sector brief; do not clone another industry",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 6,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "HR & Workforce Management",
+      "slug": "hr-workforce-management",
+      "existingUrl": "/about/industries/hr-workforce-management",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "HRMS",
+        "Payroll Management",
+        "Workforce Management",
+        "Recruitment Platforms"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 4,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Events & Ticketing",
+      "slug": "events-ticketing",
+      "existingUrl": "/about/industries/events-ticketing",
+      "phase": 2,
+      "namedSolutionsFromReport": [],
+      "action": "Develop specific solution cards from the existing sector brief; do not clone another industry",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 6,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Marketplace & Subscription Platforms",
+      "slug": "marketplace-subscription-platforms",
+      "existingUrl": "/about/industries/marketplace-subscription-platforms",
+      "phase": 2,
+      "namedSolutionsFromReport": [],
+      "action": "Develop specific solution cards from the existing sector brief; do not clone another industry",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 6,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Restaurants & Food Tech",
+      "slug": "restaurants-food-tech",
+      "existingUrl": "/about/industries/restaurants-food-tech",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Restaurant Management Systems",
+        "Online Ordering",
+        "Food Delivery Platforms",
+        "Restaurant CRM",
+        "Kitchen Management"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 5,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    },
+    {
+      "name": "Agriculture & AgriTech",
+      "slug": "agriculture-agritech",
+      "existingUrl": "/about/industries/agriculture-agritech",
+      "phase": 2,
+      "namedSolutionsFromReport": [
+        "Farm Management",
+        "Precision Agriculture",
+        "AgriTech AI",
+        "Agricultural IoT"
+      ],
+      "action": "Expand existing solution cards and domain content",
+      "implementation": {
+        "status": "Expanded",
+        "namedSolutions": 4,
+        "modules": [
+          "named software solutions",
+          "segments",
+          "AI and automation context",
+          "domain security",
+          "existing workflow, integrations and project links"
+        ]
+      }
+    }
+  ],
+  "constructionDecision": {
+    "namedSolutions": [
+      "Construction Management",
+      "Project Management",
+      "Site Monitoring",
+      "Asset Management"
+    ],
+    "existingDedicatedPage": false,
+    "recommendation": "Cover relevant construction use cases under Real Estate/enterprise workflows initially; create a separate industry page only with confirmed distinct commercial scope and unique content"
+  },
+  "priorityTechnologyGuides": [
+    {
+      "name": "React.js",
+      "existingSlug": "react",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Next.js",
+      "existingSlug": "nextjs",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Angular",
+      "existingSlug": null,
+      "action": "New individual guide, subject to actual capability; retain catalogue entry",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Vue.js",
+      "existingSlug": null,
+      "action": "New individual guide, subject to actual capability; retain catalogue entry",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Node.js",
+      "existingSlug": "nodejs",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Python",
+      "existingSlug": "python",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Flutter",
+      "existingSlug": "flutter",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "React Native",
+      "existingSlug": "react-native",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "AWS",
+      "existingSlug": "aws",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Microsoft Azure",
+      "existingSlug": "azure",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Google Cloud",
+      "existingSlug": "google-cloud",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "PostgreSQL",
+      "existingSlug": "postgresql",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "MongoDB",
+      "existingSlug": "mongodb",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "OpenAI",
+      "existingSlug": "openai",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Anthropic Claude",
+      "existingSlug": null,
+      "action": "New individual guide, subject to actual capability; retain catalogue entry",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "TensorFlow",
+      "existingSlug": null,
+      "action": "New individual guide, subject to actual capability; retain catalogue entry",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "PyTorch",
+      "existingSlug": null,
+      "action": "New individual guide, subject to actual capability; retain catalogue entry",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Kubernetes",
+      "existingSlug": "kubernetes",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    },
+    {
+      "name": "Docker",
+      "existingSlug": "docker",
+      "action": "Expand existing guide",
+      "implementation": "Published/enriched with architecture, security, performance and resource links"
+    }
+  ],
+  "booking": {
+    "requested": "Custom Calendly-style consultation booking with Brevo emails to visitor and internal team",
+    "proposedPublicRoute": "/book-consultation",
+    "placement": [
+      "Hero Book consultation CTA",
+      "Shared booking CTA dialog",
+      "Contact-page booking section"
+    ],
+    "providerAccount": "Client will supply Brevo later",
+    "storage": "Durable database with atomic overlap prevention",
+    "existingEnquiryDelivery": "Retain existing Formspree enquiries unless migration is explicitly requested",
+    "activationDependencies": [
+      "Brevo account/API key configured server-side",
+      "Registered sender and domain configuration",
+      "Internal recipients",
+      "Working hours, host timezone, duration, buffers, notice period, booking horizon",
+      "Calendar busy-data source and meeting location/link policy",
+      "Durable database and scheduler configuration"
+    ],
+    "acceptance": [
+      "Two simultaneous requests cannot reserve overlapping time for the same host",
+      "Timezone and daylight-saving handling is correct",
+      "Both visitor and internal notifications are delivered and failure/retry states are visible operationally",
+      "Cancellation and rescheduling are authorised and update slot availability",
+      "Existing enquiries and no-JavaScript enquiry fallback continue working",
+      "Private booking tokens and personal data are excluded from analytics and public indexing"
+    ]
+  },
+  "implementation": {
+    "date": "2026-12-18",
+    "register": "client-update-completion-2026-12-18.md",
+    "parentServices": 31,
+    "namedOfferings": 367,
+    "industryPages": 23,
+    "namedIndustrySolutions": 150,
+    "priorityTechnologyGuidesEnriched": 19,
+    "totalTechnologyGuides": 41,
+    "newResourceArticles": 18,
+    "totalResourceArticles": 21,
+    "publishedChildPages": [
+      "/services/artificial-intelligence/ai-consulting",
+      "/services/generative-ai-llm-engineering/rag-development",
+      "/services/agentic-ai-ai-automation/ai-agent-development",
+      "/services/agentic-ai-ai-automation/rpa-development",
+      "/services/web-application-development/progressive-web-app-development",
+      "/services/mobile-application-development/android-app-development",
+      "/services/mobile-application-development/ios-app-development",
+      "/services/erp-crm-solutions/erp-development",
+      "/services/erp-crm-solutions/crm-development",
+      "/services/cloud-engineering/cloud-migration",
+      "/services/cybersecurity-digital-trust/penetration-testing",
+      "/services/managed-engineering-services/dedicated-development-team",
+      "/services/quality-engineering/test-automation"
+    ],
+    "booking": "Implemented and tested using an isolated local PostgreSQL database and mocked Brevo delivery; public activation awaits deployment account settings and real inbox verification.",
+    "remainingInputs": [
+      "Brevo sender/API credentials and delivery verification",
+      "Dedicated production booking database and worker",
+      "Approved company history/business metrics",
+      "Approved project visuals, measured outcomes and attributed testimonials",
+      "Account access for analytics, search and CRM activation"
+    ]
+  }
+}

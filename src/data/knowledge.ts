@@ -1,3 +1,6 @@
+import {getOfferingGroups} from './service-offerings';
+import {getIndustrySolutions} from './industry-solutions';
+import {childServices,childServiceUrl} from './child-services';
 import { technologyReadiness } from './technology-readiness';
 import { site } from './site';
 import { services, serviceGroups } from './services';
@@ -72,6 +75,7 @@ export function buildKnowledge(): KnowledgeDoc[] {
         service.capabilities.map((item) => `${item.title}: ${item.body}`).join(' '),
         serviceDelivery[service.slug].design,
         serviceDelivery[service.slug].useCases.join(' '),
+        getOfferingGroups(service.slug,serviceDelivery[service.slug].useCases[0]).flatMap(g=>g.offerings).map(o=>`${o.name}: ${o.summary} Deliverables: ${o.deliverables.join(', ')}`).join(' '),
       ]),
     });
   }
@@ -89,6 +93,7 @@ export function buildKnowledge(): KnowledgeDoc[] {
         industry.workflows.map(workflow => `${workflow.title}: ${workflow.body}`).join(' '),
         `Integration options: ${industry.integrations.join(', ')}.`,
         industry.solutions.join(' '),
+        getIndustrySolutions(industry).map(s=>`${s.name}: ${s.summary} ${s.features.join(', ')}`).join(' '),
       ]),
     });
   }
@@ -189,6 +194,10 @@ export function buildKnowledge(): KnowledgeDoc[] {
     });
   }
 
+  for(const item of childServices)docs.push({id:`child-${item.parent}-${item.slug}`,title:item.name,url:childServiceUrl(item),category:'service',tags:[item.name,item.parent,...item.stack],body:[item.summary,item.challenge,...item.scope,...item.deliverables,...item.checks].join(' ')});
+  docs.push({id:'how-we-work',title:'How we work',url:'/about/how-we-work',category:'company',tags:['delivery','engagement','governance'],body:'Discovery, architecture, incremental engineering, validation and handover. Agree roles, acceptance criteria, commercial model, scope and support responsibilities before delivery.'});
+  docs.push({id:'security-compliance',title:'Security and compliance',url:'/about/security-compliance',category:'company',tags:['security','compliance','access','assurance'],body:'Scope secure development, access controls, data protection, vulnerability review, incident ownership and continuity with the project. Framework consideration does not establish certification.'});
+  docs.push({id:'booking',title:'Book consultation',url:'/book-consultation',category:'company',tags:['consultation','booking','schedule'],body:'Arrange a consultation about your project. Online time selection is available only when scheduling is configured. Otherwise use the working enquiry form and the team will arrange a time by email.'});
   return docs;
 }
 

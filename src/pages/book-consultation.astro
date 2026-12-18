@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import BookingWidget from '../components/booking/BookingWidget.astro';
+---
+
+<BaseLayout
+  title="Book an engineering consultation"
+  description="Arrange a Codeaxes consultation to discuss your software, AI, integration or engineering requirements, scope and practical next steps."
+  path="/book-consultation"
+>
+  <PageHero
+    title="Find a practical starting point."
+    body="Discuss the system, the constraint and what a useful first increment would look like."
+    eyebrow="Consultation"
+    layout="rail"
+  />
+  <Section title="Arrange your consultation.">
+    <BookingWidget />
+    <noscript>
+      <p>Use the enquiry form above to request a consultation. Online scheduling requires JavaScript.</p>
+    </noscript>
+  </Section>
+</BaseLayout>

@@ -23,13 +23,19 @@ for (const path of ['index.html', 'kuroaxe/index.html', 'contact/index.html', 'k
   }
 }
 
-for (const path of ['/api/chat', '/api/jobs', '/api/jobs/example', '/api/contact', '/api/newsletter']) {
+for (const path of ['/api/chat', '/api/jobs', '/api/jobs/example', '/api/contact', '/api/newsletter', '/api/booking/availability', '/api/booking/create', '/api/booking/worker', '/api/booking/webhook']) {
   assert.ok(config.routes.some((route) => route.src && new RegExp(route.src).test(path) && route.dest === '_render'), `No function route for ${path}`);
 }
 const redirects = JSON.parse(await readFile('src/data/service-redirects.json', 'utf8'));
 for (const [oldSlug, target] of Object.entries(redirects)) {
   assert.ok(config.routes.some((route) => route.src && new RegExp(route.src).test(`/services/${oldSlug}`) && route.status === 301 && route.headers?.Location === `/services${target ? `/${target}` : ''}`), `Missing service redirect: ${oldSlug}`);
 }
+
+const catalogue=JSON.parse(await readFile('src/data/client-catalogue.json','utf8'));
+for(const industry of catalogue.industries){
+  assert.ok(config.routes.some(route=>route.src&&new RegExp(route.src).test(`/industries/${industry.slug}`)&&route.status===301&&route.headers?.Location===`/about/industries/${industry.slug}`),`Missing industry alias: ${industry.slug}`);
+}
+assert.ok(config.routes.some(route=>route.src&&new RegExp(route.src).test('/industries/healthcare')&&route.status===301&&route.headers?.Location==='/about/industries/healthcare-life-sciences'));
 
 const functionDir = `${output}/functions/_render.func`;
 await assert.rejects(access(`${functionDir}/node_modules/vite/package.json`), { code: 'ENOENT' }, 'Request handlers must not load the Vite build tool in production');
@@ -54,6 +60,11 @@ try {
   const contact = await app.fetch(new Request('https://example.com/api/contact'));
   assert.ok([404, 405].includes(contact.status), 'Contact module must load even when the request method is unsupported');
   await contact.body?.cancel();
+  const booking = await app.fetch(new Request('https://example.com/api/booking/availability'));
+  assert.equal(booking.status, 200);
+  assert.equal((await booking.json()).enabled, false, 'No unconfigured public slots');
+  const create = await app.fetch(new Request('https://example.com/api/booking/create', {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}));
+  assert.equal(create.status, 503, 'Unconfigured scheduling must not create an appointment');
 } finally {
   process.chdir(root);
 }

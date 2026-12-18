@@ -1,0 +1,72 @@
+---
+import { engagementModels } from '../../data/engagement-models';
+---
+
+<div class="engagement-comparison">
+  {engagementModels.map((model) => (
+    <details>
+      <summary>{model.name}</summary>
+      <div>
+        <p>{model.fit}</p>
+        <dl>
+          <dt>Team and collaboration</dt>
+          <dd>{model.team}</dd>
+          <dt>Commercial basis</dt>
+          <dd>{model.billing}</dd>
+          <dt>Responsibilities</dt>
+          <dd>{model.responsibility}</dd>
+        </dl>
+      </div>
+    </details>
+  ))}
+</div>
+<style>
+  .engagement-comparison {
+    display: grid;
+    gap: 1rem;
+  }
+  details {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--ink);
+  }
+  summary {
+    padding: 1.2rem;
+    color: var(--paper);
+    font-size: 1.15rem;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--axis);
+    outline-offset: 3px;
+  }
+  details > div {
+    border-top: 1px solid var(--line);
+    padding: 1.2rem;
+    color: var(--mist);
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+  p {
+    max-width: 65ch;
+  }
+  dl {
+    margin-top: 1.25rem;
+  }
+  dt {
+    margin-top: 1rem;
+    color: var(--paper);
+    font-weight: 550;
+  }
+  dd {
+    margin-top: 0.3rem;
+  }
+  @media (min-width: 760px) {
+    .engagement-comparison {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+</style>

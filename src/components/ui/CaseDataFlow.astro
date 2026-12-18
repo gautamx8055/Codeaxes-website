@@ -1,0 +1,89 @@
+---
+import flows from '../../data/case-data-flows.json';
+const { slug, title } = Astro.props as { slug: keyof typeof flows; title: string };
+---
+
+<figure class="case-data-flow">
+  <ol aria-label={`Logical workflow for ${title}`}>
+    {flows[slug].map((step, index) => (
+      <li>
+        <span class="flow-index">{index + 1}</span>
+        <strong>{step}</strong>
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    Logical workflow based on the documented project scope. This illustration is not a product screenshot or
+    an infrastructure deployment diagram.
+  </figcaption>
+</figure>
+<style>
+  .case-data-flow ol {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .case-data-flow li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.4rem;
+    background: var(--void);
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+  }
+  .case-data-flow li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 2rem;
+    height: 1rem;
+    border-left: 2px solid var(--axis);
+  }
+  .flow-index {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid var(--axis);
+    border-radius: 50%;
+    color: var(--axis);
+    font-size: 0.8rem;
+  }
+  .case-data-flow strong {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    font-weight: 550;
+  }
+  .case-data-flow figcaption {
+    max-width: 75ch;
+    margin-top: 1.5rem;
+    color: var(--mist);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  @media (min-width: 1000px) {
+    .case-data-flow ol {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .case-data-flow li {
+      display: block;
+    }
+    .flow-index {
+      margin-bottom: 1rem;
+    }
+    .case-data-flow li:not(:last-child)::after {
+      left: auto;
+      right: -1rem;
+      bottom: 50%;
+      height: 0;
+      width: 1rem;
+      border-left: 0;
+      border-top: 2px solid var(--axis);
+    }
+  }
+</style>

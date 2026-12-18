@@ -1,0 +1,148 @@
+---
+import profiles from '../../data/service-blueprints.json';
+import type { ServiceSlug } from '../../types';
+const { slug } = Astro.props as { slug: ServiceSlug };
+const profile = profiles[slug];
+---
+
+<div class="blueprint">
+  <figure aria-label="Reference architecture for discussion">
+    <figcaption>A starting architecture to assess with your team</figcaption>
+    <ol>
+      {profile.flow.map((stage, index) => (
+        <li>
+          <span class="blueprint-node" aria-hidden="true">
+            {index + 1}
+          </span>
+          <strong>{stage}</strong>
+        </li>
+      ))}
+    </ol>
+  </figure>
+  <div class="blueprint-decisions">
+    <div>
+      <h3>Measures to agree</h3>
+      <ul>
+        {profile.measures.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <p>These are evaluation measures for a proposed engagement, rather than reported project results.</p>
+    </div>
+    <div>
+      <h3>Security and operating boundaries</h3>
+      <p>{profile.security}</p>
+      <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/about/security-compliance`}>
+        Explore security and delivery practices
+      </a>
+    </div>
+  </div>
+</div>
+<style>
+  .blueprint {
+    margin-top: 2.5rem;
+  }
+  figure {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    background: var(--ink);
+  }
+  figcaption {
+    color: var(--mist);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+  ol {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    min-width: 0;
+  }
+  ol li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-left: 2px solid var(--axis);
+    padding-left: 0.8rem;
+  }
+  .blueprint-node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: #e6eff9;
+    color: #173b65;
+    font-size: 0.75rem;
+  }
+  ol strong {
+    color: var(--paper);
+    font-size: 0.95rem;
+    font-weight: 550;
+    line-height: 1.5;
+  }
+  .blueprint-decisions {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  h3 {
+    color: var(--paper);
+    font-size: 1.2rem;
+    font-weight: 550;
+    margin-bottom: 1rem;
+  }
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1rem;
+    list-style: disc;
+    color: var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  p {
+    max-width: 65ch;
+    color: var(--mist);
+    font-size: 0.87rem;
+    line-height: 1.8;
+    margin-top: 0.8rem;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.6rem;
+    color: var(--axis);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 0.87rem;
+  }
+  @media (min-width: 760px) {
+    ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    ol li {
+      display: block;
+      border-left: 0;
+      border-top: 2px solid var(--axis);
+      padding: 1rem 0 0;
+    }
+    ol strong {
+      display: block;
+      margin-top: 0.7rem;
+    }
+    .blueprint-decisions {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -24,12 +24,12 @@ const tone = study.visual === 'devices' || study.visual === 'workflow' ? 'signal
   </div>
   <div class="study-card-body">
     <p class="study-card-industry">{study.industry}</p>
-    <Heading class="study-card-title">{study.client}</Heading>
+    <Heading class="study-card-title">{study.title}</Heading>
     <p class="study-card-summary">{study.summary}</p>
     <ul class="study-card-stack">
       {study.stack.slice(0, 3).map((item) => <li>{item}</li>)}
     </ul>
-    <p class="study-card-detail">{study.technicalDetails.length} technical areas{study.scale ? ` · ${study.scale}` : ''}</p>
+    <p class="study-card-detail">Delivery focus: {study.technicalDetails[0].title}{study.scale ? ` · ${study.scale}` : ''}</p>
     <p class="study-card-open">Open study</p>
   </div>
 </a>

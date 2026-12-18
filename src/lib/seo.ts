@@ -1,3 +1,4 @@
+import catalogue from '../data/client-catalogue.json';
 import { site } from '../data/site';
 
 export function withBase(path: string) {
@@ -31,7 +32,7 @@ export function breadcrumbsFor(path: string, title: string): Breadcrumb[] {
   const parts = path.split('/').filter(Boolean);
   const labels: Record<string, string> = { about: 'About', services: 'Services', industries: 'Industries', technologies: 'Technologies', 'case-studies': 'Case studies', insights: 'Insights', careers: 'Careers' };
   const items: Breadcrumb[] = [{ label: 'Home', href: '/' }];
-  parts.forEach((part, index) => items.push({ label: index === parts.length - 1 ? title : labels[part] || part.replace(/-/g, ' '), href: `/${parts.slice(0, index + 1).join('/')}` }));
+  parts.forEach((part, index) => items.push({ label: index === parts.length - 1 ? title : part === 'booking' ? 'Consultation' : labels[part] || catalogue.serviceGroups.flatMap(group => group.services).find(service => service.slug === part)?.name || part.replace(/-/g, ' '), href: part === 'booking' ? '/book-consultation' : `/${parts.slice(0, index + 1).join('/')}` }));
   return items;
 }
 

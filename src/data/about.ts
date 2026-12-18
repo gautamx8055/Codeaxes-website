@@ -20,3 +20,5 @@ export const aboutStory = {
     { value: String(catalogueCounts.technologyCategories), label: 'categories in our technology ecosystem' },
   ],
 };
+
+export const companyMetrics = approvals.companyMetrics as {value:string;label:string;source:string;asOf:string}[];

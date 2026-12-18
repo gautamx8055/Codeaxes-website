@@ -26,6 +26,9 @@ export const primaryNav: NavItem[] = [
     label: 'About',
     href: '/about',
     children: [
+      { label: 'How We Work', href: '/about/how-we-work', description: 'Discovery, delivery and operational handover' },
+      { label: 'Security & Compliance', href: '/about/security-compliance', description: 'Requirements, controls and evidence' },
+      { label: 'Engineering Insights', href: '/insights', description: 'Guides and technical decisions' },
       { label: 'Our Clients', href: '/about/clients', description: 'Engagements across industries' },
       { label: 'Testimonials', href: '/about/testimonials', description: 'How teams describe working with us' },
       { label: 'Case Studies', href: '/about/case-studies', description: 'Problems, systems, and outcomes' },

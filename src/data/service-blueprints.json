@@ -1,0 +1,994 @@
+{
+  "artificial-intelligence": {
+    "flow": [
+      "Operational decision",
+      "Prepared features",
+      "Evaluated model",
+      "Human or system action"
+    ],
+    "measures": [
+      "Prediction error by task",
+      "Inference latency and cost",
+      "Override and failure rates"
+    ],
+    "process": [
+      {
+        "title": "Define the decision",
+        "body": "Agree the target, user and consequence of an incorrect output."
+      },
+      {
+        "title": "Assess data",
+        "body": "Review source ownership, quality and representative labels."
+      },
+      {
+        "title": "Compare models",
+        "body": "Evaluate a baseline and candidate against agreed examples."
+      },
+      {
+        "title": "Integrate and observe",
+        "body": "Release a bounded workflow with monitoring and human fallback."
+      }
+    ],
+    "security": "Data access, sensitive features, model output boundaries and accountable review."
+  },
+  "generative-ai-llm-engineering": {
+    "flow": [
+      "Question and access policy",
+      "Retrieval and context",
+      "Model and tools",
+      "Validated answer"
+    ],
+    "measures": [
+      "Grounded-answer quality",
+      "Retrieval relevance and access isolation",
+      "Response latency and operating cost"
+    ],
+    "process": [
+      {
+        "title": "Scope the assistant",
+        "body": "Identify questions, source owners and permitted output."
+      },
+      {
+        "title": "Prepare knowledge",
+        "body": "Design ingestion, document permissions and refresh rules."
+      },
+      {
+        "title": "Evaluate the system",
+        "body": "Test retrieval, citations, uncertainty and adversarial examples."
+      },
+      {
+        "title": "Release with feedback",
+        "body": "Monitor answer quality, cost and escalation paths."
+      }
+    ],
+    "security": "Document permissions, prompt injection, source provenance and output validation."
+  },
+  "agentic-ai-ai-automation": {
+    "flow": [
+      "User objective",
+      "Orchestrator and state",
+      "Approved tools",
+      "Approval and result"
+    ],
+    "measures": [
+      "Task completion",
+      "Failed or repeated actions",
+      "Human intervention and recovery"
+    ],
+    "process": [
+      {
+        "title": "Map the task",
+        "body": "Separate decisions, approvals and deterministic steps."
+      },
+      {
+        "title": "Define the tools",
+        "body": "Specify permissions, inputs, outputs and side effects."
+      },
+      {
+        "title": "Exercise failure paths",
+        "body": "Test retries, ambiguous tasks and denied actions."
+      },
+      {
+        "title": "Deploy bounded automation",
+        "body": "Record outcomes and retain an operator intervention path."
+      }
+    ],
+    "security": "Tool permissions, action limits, approval gates, audit history and recovery."
+  },
+  "data-transformation": {
+    "flow": [
+      "Source systems",
+      "Ingestion and contracts",
+      "Transform and validate",
+      "Governed data products"
+    ],
+    "measures": [
+      "Data freshness",
+      "Reconciliation accuracy",
+      "Recovery and backfill time"
+    ],
+    "process": [
+      {
+        "title": "Inventory the records",
+        "body": "Agree authoritative sources and business definitions."
+      },
+      {
+        "title": "Design the pipeline",
+        "body": "Specify mappings, schema evolution and update schedules."
+      },
+      {
+        "title": "Reconcile samples",
+        "body": "Test counts, relationships, late data and exceptions."
+      },
+      {
+        "title": "Operate the data product",
+        "body": "Monitor freshness, quality, lineage and ownership."
+      }
+    ],
+    "security": "Source credentials, dataset access, sensitive fields, lineage and retention."
+  },
+  "data-analytics-intelligence": {
+    "flow": [
+      "Operational records",
+      "Semantic measures",
+      "Role-based reports",
+      "Business decisions"
+    ],
+    "measures": [
+      "Metric reconciliation",
+      "Report freshness",
+      "Time to answer a business question"
+    ],
+    "process": [
+      {
+        "title": "Define the measures",
+        "body": "Agree each KPI, grain, owner and business decision."
+      },
+      {
+        "title": "Model the sources",
+        "body": "Reconcile source records and calculation logic."
+      },
+      {
+        "title": "Build decision views",
+        "body": "Review reports with the people who use them."
+      },
+      {
+        "title": "Validate and maintain",
+        "body": "Track refresh, calculation changes and adoption."
+      }
+    ],
+    "security": "Role-based reporting, row-level access, export permissions and data minimisation."
+  },
+  "software-engineering": {
+    "flow": [
+      "User or system request",
+      "Domain services",
+      "Transactional records",
+      "Operations and feedback"
+    ],
+    "measures": [
+      "Critical task completion",
+      "Change failure and recovery",
+      "Maintainability and service latency"
+    ],
+    "process": [
+      {
+        "title": "Frame the domain",
+        "body": "Map users, rules, state changes and dependencies."
+      },
+      {
+        "title": "Define the contracts",
+        "body": "Agree service boundaries, data models and interfaces."
+      },
+      {
+        "title": "Build vertical slices",
+        "body": "Verify real workflows with automated checks."
+      },
+      {
+        "title": "Prepare operational ownership",
+        "body": "Document deployments, monitoring and handover."
+      }
+    ],
+    "security": "Authorization, input validation, data integrity, dependency hygiene and secret handling."
+  },
+  "web-application-development": {
+    "flow": [
+      "Browser experience",
+      "Identity and API layer",
+      "Business services",
+      "Data and integrations"
+    ],
+    "measures": [
+      "Task and form completion",
+      "Page and API responsiveness",
+      "Reliability across browsers"
+    ],
+    "process": [
+      {
+        "title": "Map the journeys",
+        "body": "Define roles, navigation, errors and responsive states."
+      },
+      {
+        "title": "Design the application",
+        "body": "Agree components, APIs, data and access boundaries."
+      },
+      {
+        "title": "Build and validate",
+        "body": "Test browser behaviour, accessibility and performance."
+      },
+      {
+        "title": "Release and improve",
+        "body": "Monitor real tasks, failures and deployment health."
+      }
+    ],
+    "security": "Sessions, authorization, request validation, browser security and accessible error states."
+  },
+  "mobile-application-development": {
+    "flow": [
+      "Device experience",
+      "Local state and sync",
+      "Secure application APIs",
+      "Platform and business services"
+    ],
+    "measures": [
+      "Crash-free usage",
+      "Startup and interaction latency",
+      "Offline and sync correctness"
+    ],
+    "process": [
+      {
+        "title": "Choose the platforms",
+        "body": "Review users, devices and native integration needs."
+      },
+      {
+        "title": "Design state and APIs",
+        "body": "Define offline data, identity and sync behaviour."
+      },
+      {
+        "title": "Verify on devices",
+        "body": "Test permissions, interruptions, networks and platform rules."
+      },
+      {
+        "title": "Prepare store release",
+        "body": "Plan review assets, monitoring and maintenance."
+      }
+    ],
+    "security": "Device storage, authentication, permissions, network transport and sensitive telemetry."
+  },
+  "saas-platform-engineering": {
+    "flow": [
+      "Tenant identity",
+      "Entitlements and APIs",
+      "Tenant-aware services",
+      "Billing and operating data"
+    ],
+    "measures": [
+      "Tenant isolation",
+      "Subscription reconciliation",
+      "Capacity and cost per workload"
+    ],
+    "process": [
+      {
+        "title": "Define the tenancy",
+        "body": "Agree tenants, roles, subscription plans and data boundaries."
+      },
+      {
+        "title": "Design shared services",
+        "body": "Model entitlements, billing events and operational controls."
+      },
+      {
+        "title": "Prove isolation",
+        "body": "Test cross-tenant access, limits and payment exceptions."
+      },
+      {
+        "title": "Operate the platform",
+        "body": "Monitor usage, cost, support and tenant lifecycle."
+      }
+    ],
+    "security": "Tenant isolation, privilege boundaries, billing integrity and deletion/retention behaviour."
+  },
+  "api-development-system-integration": {
+    "flow": [
+      "Consumer contract",
+      "Authentication and gateway",
+      "Domain interfaces",
+      "State and provider responses"
+    ],
+    "measures": [
+      "Contract compatibility",
+      "Error and retry rates",
+      "Latency and reconciliation"
+    ],
+    "process": [
+      {
+        "title": "Identify the consumers",
+        "body": "Agree use cases, contracts and ownership."
+      },
+      {
+        "title": "Specify behaviour",
+        "body": "Define authorization, validation, versioning and error responses."
+      },
+      {
+        "title": "Prove interoperability",
+        "body": "Test consumer contracts, idempotency and provider failures."
+      },
+      {
+        "title": "Operate the API",
+        "body": "Publish documentation, monitoring and change procedures."
+      }
+    ],
+    "security": "Consumer identity, scopes, quotas, input limits and provider-secret handling."
+  },
+  "enterprise-product-development": {
+    "flow": [
+      "Employee or customer portal",
+      "Roles and workflow",
+      "Enterprise application services",
+      "Systems of record"
+    ],
+    "measures": [
+      "Workflow completion",
+      "Approval and exception time",
+      "Operational reliability"
+    ],
+    "process": [
+      {
+        "title": "Map the operation",
+        "body": "Capture roles, handoffs, records and business exceptions."
+      },
+      {
+        "title": "Define architecture",
+        "body": "Agree modules, authorization and authoritative systems."
+      },
+      {
+        "title": "Implement operational slices",
+        "body": "Review complete workflows with their owners."
+      },
+      {
+        "title": "Roll out with governance",
+        "body": "Prepare migration, training, support and reporting."
+      }
+    ],
+    "security": "Role segregation, approval authority, audit records and enterprise data access."
+  },
+  "enterprise-solutions": {
+    "flow": [
+      "Current-state evidence",
+      "Architecture and risk review",
+      "Options and roadmap",
+      "Implementation decision"
+    ],
+    "measures": [
+      "Clarity of ownership",
+      "Dependency and risk coverage",
+      "Readiness for a delivery estimate"
+    ],
+    "process": [
+      {
+        "title": "Assess the current state",
+        "body": "Review systems, users, contracts and operational constraints."
+      },
+      {
+        "title": "Compare feasible options",
+        "body": "Evaluate change, integration and replacement approaches."
+      },
+      {
+        "title": "Sequence the roadmap",
+        "body": "Prioritise dependencies, value and assurance requirements."
+      },
+      {
+        "title": "Agree decision evidence",
+        "body": "Document assumptions, owners and implementation checkpoints."
+      }
+    ],
+    "security": "Procurement evidence, data boundaries, architecture risks and decision authority."
+  },
+  "erp-crm-solutions": {
+    "flow": [
+      "Business modules",
+      "Master and customer records",
+      "Approvals and automation",
+      "Finance and customer reporting"
+    ],
+    "measures": [
+      "Record reconciliation",
+      "Approval turnaround",
+      "Operational data completeness"
+    ],
+    "process": [
+      {
+        "title": "Map the business modules",
+        "body": "Separate finance and operations from customer workflows."
+      },
+      {
+        "title": "Define records and interfaces",
+        "body": "Agree master data, roles and integration contracts."
+      },
+      {
+        "title": "Validate business scenarios",
+        "body": "Test balances, stock, lead states and reporting."
+      },
+      {
+        "title": "Migrate and hand over",
+        "body": "Reconcile data and prepare operator responsibilities."
+      }
+    ],
+    "security": "Financial roles, customer access, approval segregation, audit trails and migration integrity."
+  },
+  "digital-transformation": {
+    "flow": [
+      "Operating model",
+      "Prioritised change roadmap",
+      "Connected delivery initiatives",
+      "Business measures and adoption"
+    ],
+    "measures": [
+      "Adoption of changed workflows",
+      "Manual handoffs and exception volume",
+      "Agreed operational measures"
+    ],
+    "process": [
+      {
+        "title": "Assess maturity",
+        "body": "Map processes, systems, users and business constraints."
+      },
+      {
+        "title": "Prioritise the changes",
+        "body": "Sequence opportunities against dependencies and value."
+      },
+      {
+        "title": "Deliver a bounded initiative",
+        "body": "Implement and validate an agreed workflow."
+      },
+      {
+        "title": "Review adoption",
+        "body": "Measure behaviour, handoffs and operational ownership."
+      }
+    ],
+    "security": "Change governance, data ownership, migration risk and access across connected systems."
+  },
+  "platform-modernisation": {
+    "flow": [
+      "Existing behaviour",
+      "Compatibility boundary",
+      "Incremental replacement",
+      "Reconciled target platform"
+    ],
+    "measures": [
+      "Behavioural compatibility",
+      "Cutover and recovery evidence",
+      "Performance and operating cost"
+    ],
+    "process": [
+      {
+        "title": "Inventory dependencies",
+        "body": "Identify consumers, data, jobs and unsupported components."
+      },
+      {
+        "title": "Choose the approach",
+        "body": "Compare rehost, replatform, refactor, replacement and retirement."
+      },
+      {
+        "title": "Rehearse the transition",
+        "body": "Validate data, contracts, parallel runs and rollback."
+      },
+      {
+        "title": "Retire responsibilities safely",
+        "body": "Monitor cutover and document retained dependencies."
+      }
+    ],
+    "security": "Legacy access, dependency risk, data reconciliation and rollback authority."
+  },
+  "managed-engineering-services": {
+    "flow": [
+      "Agreed outcome and skills",
+      "Onboarding and access",
+      "Shared delivery workflow",
+      "Review and knowledge transfer"
+    ],
+    "measures": [
+      "Delivery visibility",
+      "Quality and acceptance evidence",
+      "Capacity and continuity"
+    ],
+    "process": [
+      {
+        "title": "Define the engagement",
+        "body": "Agree outcomes, skills, availability and responsibilities."
+      },
+      {
+        "title": "Onboard deliberately",
+        "body": "Review systems, access, standards and product context."
+      },
+      {
+        "title": "Manage reviewable delivery",
+        "body": "Use a shared backlog, reviews and risk reporting."
+      },
+      {
+        "title": "Review and transition",
+        "body": "Adjust capacity and keep handover material current."
+      }
+    ],
+    "security": "Access onboarding/offboarding, confidentiality, review standards and responsibility boundaries."
+  },
+  "ui-ux-design": {
+    "flow": [
+      "User evidence",
+      "Journey and interaction states",
+      "Components and prototypes",
+      "Usability and accessibility findings"
+    ],
+    "measures": [
+      "Task completion",
+      "Onboarding friction",
+      "Accessibility and user feedback"
+    ],
+    "process": [
+      {
+        "title": "Understand the tasks",
+        "body": "Review users, evidence and difficult interaction states."
+      },
+      {
+        "title": "Shape the experience",
+        "body": "Create journeys, wireframes and component rules."
+      },
+      {
+        "title": "Test the prototype",
+        "body": "Observe task completion, errors and accessibility barriers."
+      },
+      {
+        "title": "Specify for delivery",
+        "body": "Document responsive states, behaviour and acceptance needs."
+      }
+    ],
+    "security": "Research consent, sensitive content, accessible authentication and permission-aware interface states."
+  },
+  "product-design": {
+    "flow": [
+      "Product hypothesis",
+      "Prioritised user value",
+      "Prototype and scope",
+      "Validation and roadmap"
+    ],
+    "measures": [
+      "Evidence for the product hypothesis",
+      "Usability of critical tasks",
+      "Scope and dependency clarity"
+    ],
+    "process": [
+      {
+        "title": "Frame the opportunity",
+        "body": "Identify users, constraints and a testable product hypothesis."
+      },
+      {
+        "title": "Define the first release",
+        "body": "Prioritise outcomes and the smallest useful scope."
+      },
+      {
+        "title": "Prototype and validate",
+        "body": "Test assumptions and technical feasibility."
+      },
+      {
+        "title": "Prepare the product backlog",
+        "body": "Connect findings to roadmap and delivery decisions."
+      }
+    ],
+    "security": "Research permissions, data needs, product risk and transparent decision records."
+  },
+  "research-insights": {
+    "flow": [
+      "Research questions",
+      "Consented evidence",
+      "Analysis and synthesis",
+      "Opportunity and requirement decisions"
+    ],
+    "measures": [
+      "Coverage of key user questions",
+      "Evidence quality and limitations",
+      "Actionability of findings"
+    ],
+    "process": [
+      {
+        "title": "Set the research questions",
+        "body": "Identify decisions, participants and available evidence."
+      },
+      {
+        "title": "Collect responsibly",
+        "body": "Use appropriate interviews, observation and source review."
+      },
+      {
+        "title": "Analyse the patterns",
+        "body": "Separate evidence from assumptions and conflicting findings."
+      },
+      {
+        "title": "Translate into decisions",
+        "body": "Document opportunities, requirements and further questions."
+      }
+    ],
+    "security": "Participant consent, personal-data minimisation, secure notes and evidence provenance."
+  },
+  "service-design": {
+    "flow": [
+      "Customer touchpoints",
+      "Frontline interactions",
+      "Backstage operations",
+      "Connected service measures"
+    ],
+    "measures": [
+      "Handoff reliability",
+      "Customer and employee effort",
+      "Service exception patterns"
+    ],
+    "process": [
+      {
+        "title": "Map the journey",
+        "body": "Follow the user across channels and service boundaries."
+      },
+      {
+        "title": "Blueprint the operation",
+        "body": "Connect people, systems, policies and backstage work."
+      },
+      {
+        "title": "Design better handoffs",
+        "body": "Review ownership, exceptions and employee tools."
+      },
+      {
+        "title": "Test the service change",
+        "body": "Observe an end-to-end scenario before wider adoption."
+      }
+    ],
+    "security": "Access to customer records, employee responsibilities, research consent and channel consistency."
+  },
+  "3d-digital-experience": {
+    "flow": [
+      "User task and scene",
+      "3D assets and interaction",
+      "Device or browser runtime",
+      "Measured experience"
+    ],
+    "measures": [
+      "Rendering and interaction performance",
+      "Task usability",
+      "Device and asset constraints"
+    ],
+    "process": [
+      {
+        "title": "Define the experience",
+        "body": "Agree the task, audience and deployment environment."
+      },
+      {
+        "title": "Build a prototype",
+        "body": "Review assets, interactions and runtime feasibility."
+      },
+      {
+        "title": "Validate the experience",
+        "body": "Test devices, rendering, usability and accessibility alternatives."
+      },
+      {
+        "title": "Prepare delivery",
+        "body": "Document asset pipelines, distribution and maintenance."
+      }
+    ],
+    "security": "Asset rights, device permissions, data capture and safe user interaction."
+  },
+  "cloud-engineering": {
+    "flow": [
+      "Identity and network",
+      "Application and data services",
+      "Delivery and observability",
+      "Operations and recovery"
+    ],
+    "measures": [
+      "Service objectives",
+      "Resource cost and utilisation",
+      "Recovery capability"
+    ],
+    "process": [
+      {
+        "title": "Assess the workload",
+        "body": "Map dependencies, risk, scale and operating ownership."
+      },
+      {
+        "title": "Design the environment",
+        "body": "Choose services, identity, network and recovery boundaries."
+      },
+      {
+        "title": "Migrate or implement",
+        "body": "Rehearse changes and validate security, data and performance."
+      },
+      {
+        "title": "Operate and optimise",
+        "body": "Agree monitoring, incident response, cost reviews and handover."
+      }
+    ],
+    "security": "Cloud identities, network boundaries, encryption, configuration review and recovery access."
+  },
+  "cybersecurity-digital-trust": {
+    "flow": [
+      "Assets and trust boundaries",
+      "Assessment and evidence",
+      "Prioritised controls",
+      "Verification and response"
+    ],
+    "measures": [
+      "Remediation status",
+      "Control effectiveness evidence",
+      "Detection and response workflow quality"
+    ],
+    "process": [
+      {
+        "title": "Agree authorization",
+        "body": "Define assets, scope, contacts and rules of engagement."
+      },
+      {
+        "title": "Assess the controls",
+        "body": "Gather reproducible findings and review business risk."
+      },
+      {
+        "title": "Prioritise remediation",
+        "body": "Assign owners and document proportionate corrective actions."
+      },
+      {
+        "title": "Verify and operationalise",
+        "body": "Retest changes and agree ongoing review responsibilities."
+      }
+    ],
+    "security": "Written scope, evidence handling, disclosure boundaries and explicit operating hours."
+  },
+  "devops-mlops": {
+    "flow": [
+      "Versioned code and models",
+      "Build and evaluation gates",
+      "Controlled environments",
+      "Observed services and model quality"
+    ],
+    "measures": [
+      "Lead time and change failure",
+      "Restore time",
+      "Model/data quality and drift"
+    ],
+    "process": [
+      {
+        "title": "Assess the delivery path",
+        "body": "Review environments, manual steps and model/data dependencies."
+      },
+      {
+        "title": "Automate with controls",
+        "body": "Version pipelines, infrastructure, tests and approvals."
+      },
+      {
+        "title": "Prove release and recovery",
+        "body": "Exercise deployment, evaluation and rollback paths."
+      },
+      {
+        "title": "Operate with signals",
+        "body": "Track service health and model behaviour against agreed objectives."
+      }
+    ],
+    "security": "Secret boundaries, build provenance, environment permissions and model/data lineage."
+  },
+  "quality-engineering": {
+    "flow": [
+      "Requirements and risk",
+      "Test strategy and data",
+      "Execution and defect evidence",
+      "Release acceptance"
+    ],
+    "measures": [
+      "Risk and test coverage",
+      "Defect leakage",
+      "Regression reliability and duration"
+    ],
+    "process": [
+      {
+        "title": "Define the risk",
+        "body": "Identify critical tasks, platforms and failure consequences."
+      },
+      {
+        "title": "Plan the evidence",
+        "body": "Choose test levels, environments, data and acceptance criteria."
+      },
+      {
+        "title": "Execute and investigate",
+        "body": "Record reproducible failures and prioritise fixes."
+      },
+      {
+        "title": "Verify release readiness",
+        "body": "Retest changes and document unresolved risks."
+      }
+    ],
+    "security": "Safe test data, environment access, security-test authorization and traceable release evidence."
+  },
+  "digital-platforms-integration": {
+    "flow": [
+      "Systems of record",
+      "Middleware and event layer",
+      "Business orchestration",
+      "Reconciliation and operations"
+    ],
+    "measures": [
+      "Cross-system consistency",
+      "Failed-message recovery",
+      "End-to-end workflow latency"
+    ],
+    "process": [
+      {
+        "title": "Map the connected estate",
+        "body": "Identify authoritative systems, owners and events."
+      },
+      {
+        "title": "Define contracts and mapping",
+        "body": "Agree identifiers, state transitions and integration security."
+      },
+      {
+        "title": "Prove exception handling",
+        "body": "Test replay, duplication, timeouts and reconciliation."
+      },
+      {
+        "title": "Operate the integration",
+        "body": "Provide traceability, runbooks and change ownership."
+      }
+    ],
+    "security": "System credentials, event access, record ownership, retention and replay authority."
+  },
+  "industrial-iot-industry-4-0": {
+    "flow": [
+      "Sensors and device identity",
+      "Connectivity and edge",
+      "Cloud data and commands",
+      "Enterprise operational workflows"
+    ],
+    "measures": [
+      "Telemetry completeness",
+      "Command acknowledgement",
+      "Connectivity and operating reliability"
+    ],
+    "process": [
+      {
+        "title": "Define the physical scope",
+        "body": "Review devices, environment, protocols and specialist requirements."
+      },
+      {
+        "title": "Design the data path",
+        "body": "Map telemetry, edge processing, cloud services and commands."
+      },
+      {
+        "title": "Validate with equipment",
+        "body": "Test connectivity, timing, device faults and safe behaviour."
+      },
+      {
+        "title": "Prepare operational support",
+        "body": "Document device provisioning, updates and incident ownership."
+      }
+    ],
+    "security": "Device identities, network segmentation, command authorization and update integrity."
+  },
+  "embedded-systems-firmware-engineering": {
+    "flow": [
+      "Hardware interfaces",
+      "Drivers and RTOS",
+      "Device application and connectivity",
+      "Update and diagnostic workflow"
+    ],
+    "measures": [
+      "Timing and resource use",
+      "Fault recovery",
+      "Update and interface correctness"
+    ],
+    "process": [
+      {
+        "title": "Establish hardware constraints",
+        "body": "Review processors, peripherals, timing and power requirements."
+      },
+      {
+        "title": "Design firmware boundaries",
+        "body": "Specify drivers, tasks, interfaces and connectivity."
+      },
+      {
+        "title": "Verify on the bench",
+        "body": "Test timing, hardware integration, faults and recovery."
+      },
+      {
+        "title": "Prepare controlled updates",
+        "body": "Plan diagnostics, firmware integrity and handover."
+      }
+    ],
+    "security": "Boot/update integrity, debug access, key storage and hardware-specific safety requirements."
+  },
+  "industrial-automation-robotics": {
+    "flow": [
+      "Plant equipment",
+      "PLC and control logic",
+      "SCADA and operator HMI",
+      "MES or enterprise integration"
+    ],
+    "measures": [
+      "Operating cycle behaviour",
+      "Alarm and exception handling",
+      "Commissioning evidence"
+    ],
+    "process": [
+      {
+        "title": "Survey the control environment",
+        "body": "Review equipment, interlocks, protocols and operating constraints."
+      },
+      {
+        "title": "Design control integration",
+        "body": "Specify PLC, HMI, SCADA and enterprise boundaries."
+      },
+      {
+        "title": "Validate safely",
+        "body": "Use simulation and controlled commissioning with responsible specialists."
+      },
+      {
+        "title": "Hand over operations",
+        "body": "Document controls, alarms, recovery and change responsibilities."
+      }
+    ],
+    "security": "OT segmentation, control authority, commissioning authorization and safe-state behaviour."
+  },
+  "digital-twins-simulation": {
+    "flow": [
+      "Physical asset and assumptions",
+      "Sensor and engineering data",
+      "Virtual model and simulation",
+      "Validated engineering insight"
+    ],
+    "measures": [
+      "Model-to-asset agreement",
+      "Data freshness",
+      "Decision usefulness and simulation limits"
+    ],
+    "process": [
+      {
+        "title": "Define the modelling decision",
+        "body": "Agree asset boundaries, assumptions and intended use."
+      },
+      {
+        "title": "Connect relevant data",
+        "body": "Map sensor, CAD, PLM and operational records."
+      },
+      {
+        "title": "Calibrate and validate",
+        "body": "Compare outputs with observed behaviour and known limits."
+      },
+      {
+        "title": "Integrate engineering workflows",
+        "body": "Document model ownership, update cadence and review."
+      }
+    ],
+    "security": "Asset-data access, model provenance, integration permissions and validation limits."
+  },
+  "drones-autonomous-systems": {
+    "flow": [
+      "Mission and operating domain",
+      "Sensors and navigation",
+      "Control and edge processing",
+      "Telemetry and operator intervention"
+    ],
+    "measures": [
+      "Mission behaviour in simulation",
+      "Sensor and navigation error",
+      "Intervention and recovery effectiveness"
+    ],
+    "process": [
+      {
+        "title": "Define the operating domain",
+        "body": "Agree tasks, conditions, sensors and responsible specialists."
+      },
+      {
+        "title": "Develop bounded functions",
+        "body": "Specify navigation, control, perception and telemetry interfaces."
+      },
+      {
+        "title": "Validate progressively",
+        "body": "Use simulation, controlled tests and documented failure cases."
+      },
+      {
+        "title": "Prepare operator handover",
+        "body": "Define intervention, diagnostics, maintenance and update controls."
+      }
+    ],
+    "security": "Operator authority, control/telemetry access, geospatial data and domain-specific assurance."
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "react": {
+    "flow": [
+      "Component state",
+      "Rendered interface",
+      "Application APIs",
+      "Business records"
+    ],
+    "architecture": "Separate client-visible state from server authorization. Reuse components around tasks and stable interaction contracts.",
+    "security": "Review untrusted HTML, session boundaries, authorization on APIs and safe handling of application data.",
+    "performance": "Measure shipped JavaScript, rendering work, loading boundaries and real user interactions.",
+    "source": "https://react.dev/learn"
+  },
+  "nextjs": {
+    "flow": [
+      "Request and route",
+      "Server/client rendering boundary",
+      "Application services",
+      "Cache and data stores"
+    ],
+    "architecture": "Choose rendering and data-access boundaries deliberately. Review which work belongs on the server and which interaction needs browser code.",
+    "security": "Keep server credentials out of client modules; authorize each data operation and review cache boundaries.",
+    "performance": "Measure route loading, rendering, caching and the amount of client code rather than assuming a framework makes every route fast.",
+    "source": "https://nextjs.org/docs"
+  },
+  "angular": {
+    "flow": [
+      "Components and routes",
+      "Services and dependency injection",
+      "API contracts",
+      "Business records"
+    ],
+    "architecture": "Organize shared responsibilities as services and define clear component, form and navigation boundaries.",
+    "security": "Validate on the server, protect session/access rules and review any handling of untrusted markup.",
+    "performance": "Assess loading boundaries, change/render work and the behaviour of large forms and lists.",
+    "source": "https://angular.dev/overview"
+  },
+  "vue": {
+    "flow": [
+      "Reactive components",
+      "Application state and routes",
+      "Service interfaces",
+      "Business records"
+    ],
+    "architecture": "Choose an incremental or full-application approach and keep component responsibilities and shared state explicit.",
+    "security": "Review third-party components, untrusted content and server-side authorization independently of interface visibility.",
+    "performance": "Measure rendering, bundle loading and interaction performance on the intended devices.",
+    "source": "https://vuejs.org/guide/introduction"
+  },
+  "nodejs": {
+    "flow": [
+      "HTTP or event boundary",
+      "Application services",
+      "Asynchronous I/O",
+      "Records and providers"
+    ],
+    "architecture": "Separate validation, domain rules and external I/O. Define timeouts and failure behaviour for each provider boundary.",
+    "security": "Enforce input limits, authorization, dependency review and server-only secrets.",
+    "performance": "Avoid blocking the event loop; measure I/O concurrency, queueing and resource use under representative load.",
+    "source": "https://nodejs.org/en/learn"
+  },
+  "python": {
+    "flow": [
+      "Input and data preparation",
+      "Application or model logic",
+      "Service/job interface",
+      "Storage and operations"
+    ],
+    "architecture": "Choose explicit service, batch and model boundaries, with reproducible environments and data contracts.",
+    "security": "Validate inputs and serialization, isolate credentials and review access to files, processes and external services.",
+    "performance": "Profile the workload before choosing concurrency, native libraries, caching or separate workers.",
+    "source": "https://docs.python.org/3/"
+  },
+  "flutter": {
+    "flow": [
+      "Widgets and state",
+      "Platform services",
+      "Application API",
+      "Shared business data"
+    ],
+    "architecture": "Separate interface state, platform-specific integrations and the network/data layer. Define offline and interruption behaviour.",
+    "security": "Protect device data and credentials, request only relevant permissions and enforce authorization on the server.",
+    "performance": "Test startup, frame rendering, memory and native integration on representative devices.",
+    "source": "https://docs.flutter.dev/"
+  },
+  "react-native": {
+    "flow": [
+      "React interface",
+      "Native platform integration",
+      "Application services",
+      "Business data"
+    ],
+    "architecture": "Identify shared UI/business code and the modules that need platform-specific behaviour or native integration.",
+    "security": "Review device storage, native dependencies, permissions and server-side access boundaries.",
+    "performance": "Profile startup, interaction work and native/module boundaries on real devices.",
+    "source": "https://reactnative.dev/docs/getting-started"
+  },
+  "aws": {
+    "flow": [
+      "Identity and network",
+      "Workload services",
+      "Data and integrations",
+      "Operations and recovery"
+    ],
+    "architecture": "Select managed services around workload requirements and assign the operational responsibilities that remain with the team.",
+    "security": "Review identities, network exposure, encryption, configuration, audit signals and recovery access.",
+    "performance": "Model workload capacity, service objectives, data transfer and operating cost with a representative test.",
+    "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+  },
+  "azure": {
+    "flow": [
+      "Identity and governance",
+      "Workload services",
+      "Application/data integration",
+      "Operations and recovery"
+    ],
+    "architecture": "Fit the workload to the organization\u2019s identity, governance and operating model, with explicit service and data boundaries.",
+    "security": "Review access roles, configuration, network paths, data protection and recovery responsibilities.",
+    "performance": "Measure workload behaviour, scaling, reliability and cost against agreed objectives.",
+    "source": "https://learn.microsoft.com/en-us/azure/well-architected/"
+  },
+  "google-cloud": {
+    "flow": [
+      "Identity and organization",
+      "Application/data services",
+      "Workload integration",
+      "Operations and recovery"
+    ],
+    "architecture": "Agree project, service, data and operational ownership before choosing infrastructure or managed platforms.",
+    "security": "Review identity, network/service access, configuration, encryption and audit/incident responsibilities.",
+    "performance": "Assess latency, capacity, data processing and cost against the actual workload and region requirements.",
+    "source": "https://cloud.google.com/architecture/framework"
+  },
+  "postgresql": {
+    "flow": [
+      "Data contracts",
+      "Schema and constraints",
+      "Queries and transactions",
+      "Backup and operations"
+    ],
+    "architecture": "Use schemas, constraints and transaction boundaries to express data integrity rather than depending only on application checks.",
+    "security": "Review roles, connection protection, sensitive data, audit needs and backup access.",
+    "performance": "Use measured query plans, indexes, connection limits and realistic data before changing the design.",
+    "source": "https://www.postgresql.org/docs/current/"
+  },
+  "mongodb": {
+    "flow": [
+      "Application access patterns",
+      "Document boundaries",
+      "Indexes and query paths",
+      "Operations and recovery"
+    ],
+    "architecture": "Model documents around access and update patterns, with explicit consistency and transaction requirements.",
+    "security": "Review database roles, network exposure, validation, sensitive fields and backup/restore permissions.",
+    "performance": "Measure query patterns, document growth, indexes and resource use before assuming a data model will scale.",
+    "source": "https://www.mongodb.com/docs/manual/"
+  },
+  "openai": {
+    "flow": [
+      "Permitted task and context",
+      "Model/API interface",
+      "Validation and tool policy",
+      "Review and monitoring"
+    ],
+    "architecture": "Treat the model as one component of an application with independent permissions, evaluations and operational controls.",
+    "security": "Minimise submitted data, review provider terms and enforce tool authorization and output validation outside the model.",
+    "performance": "Evaluate quality, latency, token usage and cost on representative tasks and failure cases.",
+    "source": "https://developers.openai.com/api/docs/"
+  },
+  "anthropic-claude": {
+    "flow": [
+      "Permitted task and context",
+      "Model/API interface",
+      "Controlled tools",
+      "Review and evaluation"
+    ],
+    "architecture": "Define which tools the application may execute and keep authority separate from the generated request.",
+    "security": "Review permitted context, data handling, untrusted instructions and independently enforced tool access.",
+    "performance": "Compare task quality, response time and operating cost with realistic evaluations and bounded workflows.",
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
+  },
+  "tensorflow": {
+    "flow": [
+      "Prepared data",
+      "Model training and evaluation",
+      "Export and serving",
+      "Monitoring and feedback"
+    ],
+    "architecture": "Keep model development, versioned evaluation and the deployment target connected through reproducible artifacts.",
+    "security": "Review training data access, model artifacts, service permissions and sensitive outputs.",
+    "performance": "Profile data loading, training and inference for the actual deployment target and resource budget.",
+    "source": "https://www.tensorflow.org/guide"
+  },
+  "pytorch": {
+    "flow": [
+      "Prepared data and tensors",
+      "Model and optimization",
+      "Evaluation and export",
+      "Serving and monitoring"
+    ],
+    "architecture": "Define how a reproducible model experiment becomes a reviewed release artifact and an observable service.",
+    "security": "Control data/model access, dependency execution and the boundary between experiments and production systems.",
+    "performance": "Measure the relevant training, compilation, export and inference path rather than relying on experiment speed.",
+    "source": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  "kubernetes": {
+    "flow": [
+      "Declared workloads",
+      "Scheduling and service access",
+      "Configuration and policy",
+      "Observed cluster operations"
+    ],
+    "architecture": "Clarify application and cluster ownership, deployment configuration and how services are exposed and recovered.",
+    "security": "Review workload identities, secrets, policy, image provenance and control-plane access.",
+    "performance": "Test requests/limits, scheduling, scaling and service behaviour under load and node/workload failure.",
+    "source": "https://kubernetes.io/docs/concepts/"
+  },
+  "docker": {
+    "flow": [
+      "Build context",
+      "Versioned image",
+      "Configured runtime",
+      "Application and service interfaces"
+    ],
+    "architecture": "Treat the image as a reproducible artifact and keep environment configuration and persistent data outside the image lifecycle.",
+    "security": "Review image sources, dependencies, runtime privileges, secret injection and network exposure.",
+    "performance": "Measure image size, startup, resource use and the application workload in its intended environment.",
+    "source": "https://docs.docker.com/get-started/"
+  }
+}

@@ -1,11 +1,12 @@
 ---
+import {companyMetrics} from '../../data/about';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import Section from '../../components/ui/Section.astro';
 import Button from '../../components/ui/Button.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import { aboutStory } from '../../data/about';
-import { companyMilestones, leadership, awards } from '../../data/about';
+import { companyMilestones } from '../../data/about';
 import { caseStudies } from '../../data/case-studies';
 import { clientLogos } from '../../data/client-logos';
 import { testimonials } from '../../data/testimonials';
@@ -13,6 +14,7 @@ import CaseStudyCard from '../../components/ui/CaseStudyCard.astro';
 import ClientLogoStrip from '../../components/ui/ClientLogoStrip.astro';
 import TestimonialSlider from '../../components/ui/TestimonialSlider.astro';
 import { whyCodeaxes } from '../../data/why';
+import EngagementComparison from '../../components/ui/EngagementComparison.astro';
 import { site } from '../../data/site';
 import { withBase } from '../../lib/seo';
 ---
@@ -21,12 +23,13 @@ import { withBase } from '../../lib/seo';
   title="About"
   description={aboutStory.lede}
   path="/about"
-  jsonLd={leadership.map(person => ({ '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role, description: person.bio, ...(person.profileUrl ? { url: person.profileUrl } : {}), worksFor: { '@type': 'Organization', name: site.name } }))}
+
 >
   <PageHero eyebrow={aboutStory.eyebrow} title={aboutStory.title} body={aboutStory.lede} layout="rail">
-    <Button slot="actions" href="/contact">Book consultation</Button>
+    <Button slot="actions" href="/book-consultation">Book consultation</Button>
     <Button slot="actions" href="/about/case-studies" variant="secondary">See the work</Button>
   </PageHero>
+  {companyMetrics.length>0&&<Section title="Our impact in numbers."><dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{companyMetrics.map(metric=><div><dt class="text-mist">{metric.label}</dt><dd class="mt-3 text-4xl text-axis">{metric.value}</dd><p class="mt-2 text-sm text-mist">As of {metric.asOf}. {metric.source}</p></div>)}</dl></Section>}
   <Section tone="muted" index="01">
     <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
       <div class="space-y-5 text-lg leading-relaxed text-mist">
@@ -45,8 +48,6 @@ import { withBase } from '../../lib/seo';
     </div>
   </Section>
   {companyMilestones.length > 0 && <Section id="company-journey" title="The company journey."><ol class="grid gap-6 md:grid-cols-3">{companyMilestones.map(item => <li class="border-t border-line pt-5"><p class="text-sm text-axis">{item.date}</p><h3 class="mt-3 font-display text-xl text-paper">{item.title}</h3><p class="mt-3 text-mist">{item.body}</p></li>)}</ol></Section>}
-  {leadership.length > 0 && <Section id="leadership" title="People leading the work." tone="muted"><div class="grid gap-8 md:grid-cols-3">{leadership.map(person => <article><h3 class="font-display text-2xl text-paper">{person.name}</h3><p class="mt-2 text-sm text-axis">{person.role}</p><p class="mt-3 text-mist">{person.bio}</p>{person.profileUrl && <a class="mt-4 inline-flex min-h-11 items-center text-sm text-axis underline" href={person.profileUrl}>Professional profile</a>}</article>)}</div></Section>}
-  {awards.length > 0 && <Section id="recognition" title="Awards and recognition."><ul class="grid gap-5 md:grid-cols-2">{awards.map(award => <li class="rounded-xl border border-line p-6"><h3 class="font-display text-xl text-paper">{award.title}</h3><p class="mt-2 text-mist">{award.issuer}, {award.date}</p><a class="mt-4 inline-flex min-h-11 items-center text-axis underline" href={award.sourceUrl}>View the recognition</a></li>)}</ul></Section>}
   {clientLogos.length > 0 && <ClientLogoStrip clients={clientLogos} />}
   <Section id="portfolio" eyebrow="Project contexts" title="Explore the systems behind the work." tone="muted"><div class="grid gap-5 md:grid-cols-2">{caseStudies.slice(0, 2).map(study => <CaseStudyCard study={study} />)}</div><div class="mt-8"><Button href="/about/case-studies" variant="secondary">All project profiles</Button></div></Section>
   {testimonials.length > 0 && <Section title="Client perspectives."><TestimonialSlider items={testimonials} /></Section>}
@@ -62,10 +63,15 @@ import { withBase } from '../../lib/seo';
       }
     </div>
   </Section>
+  <Section title="Work together across locations." eyebrow="Collaboration" tone="muted"><p class="max-w-3xl leading-relaxed text-mist">Our published contact hours are Monday–Friday, 09:00–18:00 India Standard Time. We agree timezone overlap, review windows, decision owners and handover expectations during engagement planning. Distributed delivery needs a shared record of decisions and a clear escalation path.</p><div class="mt-8"><Button href="/about/how-we-work" variant="secondary">How we work</Button></div></Section>
+  <Section title="Choose the right engagement." eyebrow="Delivery models"><EngagementComparison /></Section>
   <Section index="03" tone="muted" eyebrow="Explore" title="Company pages.">
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {
         [
+          ['How we work', '/about/how-we-work', 'Discovery, architecture, delivery and governance'],
+          ['Security and compliance', '/about/security-compliance', 'Security controls and scoped assurance'],
+          ['Engineering resources', '/insights', 'Guides, comparisons and planning methods'],
           ['Our clients', '/about/clients', 'Logos, sectors, engagement types'],
           ['Testimonials', '/about/testimonials', 'Quotes, roles, project types'],
           ['Case studies', '/about/case-studies', 'Challenge through outcome'],

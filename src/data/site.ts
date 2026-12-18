@@ -34,7 +34,7 @@ export const site = {
     label: 'Marketing services by our partner brand',
   },
   cta: {
-    primary: { label: 'Book consultation', href: '/contact' },
+    primary: { label: 'Book consultation', href: '/book-consultation' },
     secondary: { label: 'Explore our work', href: '/about/case-studies' },
   },
 } as const;

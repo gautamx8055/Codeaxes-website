@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "route": "/",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/services/mobile-application-development",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/services/cloud-engineering",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/services/erp-crm-solutions",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/about/technologies/angular",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/about/case-studies/bmtc-tata-ev-fleet",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/about/how-we-work",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/about/security-compliance",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/insights",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/insights/flutter-vs-react-native",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/contact",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/book-consultation",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/booking/manage",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "route": "/",
+      "viewport": 390,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile-application-development",
+      "viewport": 390,
+      "overflow": false
+    },
+    {
+      "route": "/services/erp-crm-solutions",
+      "viewport": 390,
+      "overflow": false
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "viewport": 390,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "viewport": 390,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "viewport": 390,
+      "overflow": false
+    },
+    {
+      "route": "/",
+      "viewport": 768,
+      "overflow": false
+    },
+    {
+      "route": "/services/mobile-application-development",
+      "viewport": 768,
+      "overflow": false
+    },
+    {
+      "route": "/services/erp-crm-solutions",
+      "viewport": 768,
+      "overflow": false
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "viewport": 768,
+      "overflow": false
+    },
+    {
+      "route": "/insights",
+      "viewport": 768,
+      "overflow": false
+    },
+    {
+      "route": "/contact",
+      "viewport": 768,
+      "overflow": false
+    },
+    {
+      "bookingUI": "passed",
+      "conflictPreservesInputs": true,
+      "actualReservation": false,
+      "actualEmailSent": false
+    }
+  ],
+  "consoleErrors": []
+}

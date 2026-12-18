@@ -10,7 +10,7 @@ import Button from '../ui/Button.astro';
 const year = new Date().getFullYear();
 const groups = [
   { title: 'Company', links: [
-    { label: 'About Codeaxes', href: '/about' }, { label: 'How we work', href: '/#process' },
+    { label: 'About Codeaxes', href: '/about' }, { label: 'How we work', href: '/about/how-we-work' },
     { label: 'Our clients', href: '/about/clients' }, { label: 'Careers', href: '/careers' },
     { label: 'Contact', href: '/contact' }, { label: 'FAQs', href: '/faq' },
   ] },
@@ -26,9 +26,9 @@ const groups = [
   ], more: { label: 'Technology ecosystem', href: '/about/technologies' } },
   { title: 'Industries', links: industries.filter(industry => /education|healthcare|banking|retail|logistics|media|entertainment/.test(industry.slug)).slice(0, 6).map(industry => ({ label: industry.name, href: `/about/industries/${industry.slug}` })), more: { label: 'All industries', href: '/about/industries' } },
   { title: 'Resources', links: [
-    { label: 'Engineering insights', href: '/insights' }, { label: 'Delivery approach', href: '/#process' },
+    { label: 'Engineering insights', href: '/insights' }, { label: 'Delivery approach', href: '/about/how-we-work' },
     { label: 'Privacy notice', href: '/privacy' }, { label: 'Website terms', href: '/terms' },
-    { label: 'Sitemap', href: '/sitemap' },
+    { label: 'Security and compliance', href: '/about/security-compliance' }, { label: 'Sitemap', href: '/sitemap' },
   ] },
 ];
 ---

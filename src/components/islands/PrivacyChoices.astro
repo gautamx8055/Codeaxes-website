@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../../lib/seo';
-const candidate = String(import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || '').trim();
+const {disableAnalytics=false}=Astro.props;
+const candidate = disableAnalytics ? '' : String(import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || '').trim();
 const measurementId = /^G-[A-Z0-9]+$/.test(candidate) ? candidate : '';
 ---
 <div class="privacy-banner" data-cookie-banner hidden role="region" aria-labelledby="privacy-banner-title">

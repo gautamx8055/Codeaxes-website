@@ -1,0 +1,621 @@
+{
+  "artificial-intelligence": [
+    {
+      "heading": "Our AI Development Services",
+      "cards": [
+        "AI Consulting",
+        "Machine Learning Development",
+        "Computer Vision Development",
+        "AI Chatbot Development",
+        "AI Integration Services",
+        "AI Copilot Development",
+        "AI Voice Agent Development",
+        "AI Governance Consulting",
+        "AI Product Engineering",
+        "AI Model Development and Deployment"
+      ]
+    }
+  ],
+  "generative-ai-llm-engineering": [
+    {
+      "heading": "Our Generative AI Development Services",
+      "cards": [
+        "Generative AI Consulting",
+        "LLM Application Development",
+        "RAG Development",
+        "LLM Fine-Tuning",
+        "Enterprise Knowledge Assistants",
+        "Multimodal AI Development",
+        "Generative AI Integration",
+        "AI Content Generation",
+        "Vector Database Integration",
+        "LLM Evaluation and Guardrails"
+      ]
+    }
+  ],
+  "agentic-ai-ai-automation": [
+    {
+      "heading": "Our Agentic AI Services",
+      "cards": [
+        "AI Agent Development",
+        "Multi-Agent Systems",
+        "Enterprise AI Agents",
+        "AI Workflow Automation",
+        "RPA Development",
+        "AI Agent Integration",
+        "Autonomous Decision Systems",
+        "Human-in-the-Loop Automation",
+        "AI Agent Monitoring and Governance"
+      ]
+    }
+  ],
+  "data-transformation": [
+    {
+      "heading": "Our Data Engineering Services",
+      "cards": [
+        "Big Data Engineering",
+        "Data Pipeline Development",
+        "Data Integration",
+        "ETL and ELT Development",
+        "Data Migration",
+        "Data Warehouse Development",
+        "Data Lake and Lakehouse Development",
+        "Real-Time Data Processing",
+        "Data Governance",
+        "Data Quality Management"
+      ]
+    }
+  ],
+  "data-analytics-intelligence": [
+    {
+      "heading": "Our Data Analytics Services",
+      "cards": [
+        "Data Analytics Consulting",
+        "Business Intelligence",
+        "BI Dashboard Development",
+        "Predictive Analytics",
+        "Real-Time Analytics",
+        "Data Visualization",
+        "Data Science",
+        "Big Data Analytics",
+        "Advanced Reporting",
+        "Analytics Platform Development"
+      ]
+    }
+  ],
+  "software-engineering": [
+    {
+      "heading": "Our Software Engineering Services",
+      "cards": [
+        "Product Engineering",
+        "Platform Engineering",
+        "Legacy Software Modernization",
+        "Custom Software Development",
+        "Software QA and Testing",
+        "Cloud Engineering",
+        "Embedded Systems Development"
+      ]
+    }
+  ],
+  "web-application-development": [
+    {
+      "heading": "Our Web Application Development Services",
+      "cards": [
+        "Web Application Consulting",
+        "UI/UX Design",
+        "Custom Web Application Development",
+        "Frontend Development",
+        "Backend Development",
+        "API Development",
+        "Cloud Architecture and Migration",
+        "Progressive Web App Development",
+        "QA and Testing",
+        "DevOps and Continuous Deployment",
+        "Web Application Modernization",
+        "Maintenance and Support"
+      ]
+    }
+  ],
+  "mobile-application-development": [
+    {
+      "heading": "Our Mobile Application Development Services",
+      "cards": [
+        "Custom Mobile App Development",
+        "Mobile App Consulting",
+        "AI-Powered Mobile App Development",
+        "Legacy Mobile App Modernization",
+        "Enterprise Application Integration",
+        "Cross-Platform App Development",
+        "Android App Development",
+        "iOS App Development"
+      ]
+    }
+  ],
+  "saas-platform-engineering": [
+    {
+      "heading": "Our SaaS Development Services",
+      "cards": [
+        "SaaS Product Development",
+        "SaaS Consulting",
+        "SaaS MVP Development",
+        "Multi-Tenant Architecture",
+        "SaaS Platform Modernization",
+        "SaaS Migration",
+        "SaaS API Development",
+        "Subscription and Billing Integration",
+        "SaaS Security",
+        "SaaS Maintenance and Support"
+      ]
+    }
+  ],
+  "api-development-system-integration": [
+    {
+      "heading": "Our API and Integration Services",
+      "cards": [
+        "Custom API Development",
+        "API Integration",
+        "Enterprise Application Integration",
+        "ERP Integration",
+        "CRM Integration",
+        "Third-Party API Integration",
+        "Legacy System Integration",
+        "Middleware Development",
+        "API Management",
+        "Microservices Integration",
+        "Event-Driven Integration",
+        "Data Synchronization"
+      ]
+    }
+  ],
+  "enterprise-product-development": [
+    {
+      "heading": "Our Enterprise Product Development Services",
+      "cards": [
+        "Enterprise Application Development",
+        "Enterprise Portal Development",
+        "Workflow Management Systems",
+        "Business Process Automation",
+        "Enterprise Collaboration Platforms",
+        "Document Management Systems",
+        "Enterprise Mobile Applications",
+        "Enterprise Application Integration",
+        "Scalable Enterprise Architecture"
+      ]
+    }
+  ],
+  "enterprise-solutions": [
+    {
+      "heading": "Our Enterprise Consulting Services",
+      "cards": [
+        "IT Consulting",
+        "Software Development Consulting",
+        "Enterprise Architecture Consulting",
+        "IT Audit and Assessment",
+        "Technology Strategy",
+        "IT Infrastructure Consulting",
+        "Application Integration Consulting",
+        "Enterprise Automation Consulting"
+      ]
+    }
+  ],
+  "erp-crm-solutions": [
+    {
+      "heading": "ERP Development Services",
+      "cards": [
+        "Custom ERP Development",
+        "ERP Implementation",
+        "ERP Integration",
+        "ERP Customization",
+        "ERP Migration",
+        "ERP Modernization",
+        "Cloud ERP",
+        "ERP Maintenance"
+      ]
+    },
+    {
+      "heading": "CRM Development Services",
+      "cards": [
+        "Custom CRM Development",
+        "CRM Implementation",
+        "CRM Integration",
+        "CRM Customization",
+        "CRM Migration",
+        "Sales Automation",
+        "Customer Support Automation",
+        "CRM Analytics"
+      ]
+    }
+  ],
+  "digital-transformation": [
+    {
+      "heading": "Our Digital Transformation Consulting Services",
+      "cards": [
+        "Digital Maturity Assessment",
+        "Digital Transformation Strategy",
+        "Business Consulting",
+        "Technology Roadmap",
+        "Business Process Transformation",
+        "Legacy System Modernization",
+        "Cloud Transformation",
+        "Data Transformation",
+        "AI-Led Transformation",
+        "Digital Operations Modernization"
+      ]
+    }
+  ],
+  "platform-modernisation": [
+    {
+      "heading": "Our Legacy Application Modernization Services",
+      "cards": [
+        "Application Modernization Consulting",
+        "Legacy Application Assessment",
+        "Application Reengineering",
+        "Application Refactoring",
+        "Application Containerization",
+        "Mainframe Modernization",
+        "Infrastructure Modernization",
+        "Cloud Migration",
+        "Cloud-Native Application Development",
+        "Database Modernization",
+        "Monolith to Microservices Migration",
+        "Application Performance Optimization"
+      ]
+    }
+  ],
+  "managed-engineering-services": [
+    {
+      "heading": "Our Managed Engineering Models",
+      "cards": [
+        "Dedicated Development Teams",
+        "Software Development Outsourcing",
+        "Offshore Development",
+        "IT Outsourcing",
+        "Managed IT Services",
+        "Staff Augmentation",
+        "Product Engineering Teams",
+        "Application Maintenance and Support",
+        "Cloud and DevOps Teams",
+        "QA and Test Automation Teams"
+      ]
+    }
+  ],
+  "ui-ux-design": [
+    {
+      "heading": "Our UI/UX Design Services",
+      "cards": [
+        "UX Research",
+        "UI Design",
+        "Mobile-First Design",
+        "UX Audit and Review",
+        "User Journey Mapping",
+        "Wireframing",
+        "Interactive Prototyping",
+        "Usability Testing",
+        "Design System Development",
+        "Accessibility Design",
+        "Conversion-Focused Design"
+      ]
+    }
+  ],
+  "product-design": [
+    {
+      "heading": "Our Product Design Services",
+      "cards": [
+        "Product Ideation",
+        "Digital Product Consulting",
+        "Concept Development",
+        "Product Strategy",
+        "Product Roadmapping",
+        "MVP Definition",
+        "Product Prototyping",
+        "Product Validation",
+        "Design System Development"
+      ]
+    }
+  ],
+  "research-insights": [
+    {
+      "heading": "Our Research Services",
+      "cards": [
+        "User Research",
+        "Market Research",
+        "Competitor Analysis",
+        "User Interviews",
+        "Customer Behaviour Analysis",
+        "Usability Research",
+        "UX Audits",
+        "Product Research",
+        "Business Analysis",
+        "Product Feasibility Assessment"
+      ]
+    }
+  ],
+  "service-design": [
+    {
+      "heading": "Our Service Design Capabilities",
+      "cards": [
+        "Customer Journey Mapping",
+        "Service Blueprinting",
+        "Omnichannel Experience Design",
+        "Customer Touchpoint Design",
+        "Employee Experience Design",
+        "Service Process Optimization",
+        "Service Experience Strategy"
+      ]
+    }
+  ],
+  "3d-digital-experience": [
+    {
+      "heading": "Our 3D, AR and VR Services",
+      "cards": [
+        "3D Application Development",
+        "Augmented Reality Development",
+        "Virtual Reality Development",
+        "Mixed Reality",
+        "3D Product Visualization",
+        "Interactive Digital Experiences",
+        "Virtual Showrooms",
+        "3D Simulation",
+        "Immersive Training Applications",
+        "Web-Based 3D Experiences"
+      ]
+    }
+  ],
+  "cloud-engineering": [
+    {
+      "heading": "Our Cloud Consulting Services",
+      "cards": [
+        "Cloud Strategy Consulting",
+        "Cloud Assessment",
+        "Cloud Architecture",
+        "Cloud Security Consulting",
+        "Cloud Migration Consulting",
+        "Cloud Optimization",
+        "Cloud Transformation",
+        "Cloud DevOps Consulting",
+        "Cloud Analytics Consulting",
+        "Site Reliability Engineering"
+      ]
+    },
+    {
+      "heading": "Cloud Migration Services",
+      "cards": [
+        "Cloud Migration Strategy",
+        "Cloud Application Migration",
+        "Cloud Data Migration",
+        "Data Warehouse Migration",
+        "Cloud Implementation",
+        "Disaster Recovery"
+      ]
+    },
+    {
+      "heading": "Managed Cloud Services",
+      "cards": [
+        "Cloud Monitoring",
+        "Incident Management",
+        "CloudOps",
+        "FinOps",
+        "Cloud Reporting and Reviews",
+        "Cloud SecOps",
+        "DevOps-as-a-Service"
+      ]
+    },
+    {
+      "heading": "Cloud Security Services",
+      "cards": [
+        "Cloud Security Assessment",
+        "Cloud Security Architecture",
+        "Cloud Application Security",
+        "Managed Cloud Security",
+        "Cloud Workload Protection",
+        "Cloud Security Posture Management",
+        "Infrastructure Security",
+        "Network Security",
+        "Secure Access Service Edge"
+      ]
+    }
+  ],
+  "cybersecurity-digital-trust": [
+    {
+      "heading": "Our Cybersecurity Consulting Services",
+      "cards": [
+        "Cybersecurity Compliance Consulting",
+        "Data Security Consulting",
+        "AI Security",
+        "Application Security Consulting",
+        "IT and Infrastructure Security",
+        "Virtual CISO Services",
+        "Cybersecurity Strategy and Roadmap",
+        "Cyber Maturity Assessment",
+        "Cyber Risk Management",
+        "DevSecOps Advisory",
+        "Security Architecture Consulting"
+      ]
+    },
+    {
+      "heading": "Penetration Testing Services",
+      "cards": [
+        "Web Application Penetration Testing",
+        "Mobile Application Penetration Testing",
+        "API Penetration Testing",
+        "Network Penetration Testing",
+        "Cloud Penetration Testing",
+        "Vulnerability Assessment",
+        "Security Validation"
+      ]
+    },
+    {
+      "heading": "Security Operations Services",
+      "cards": [
+        "SIEM Implementation",
+        "Security Monitoring",
+        "Threat Detection",
+        "Incident Management",
+        "Security Event Analysis",
+        "Security Automation",
+        "Response Playbooks",
+        "Security Reporting"
+      ]
+    }
+  ],
+  "devops-mlops": [
+    {
+      "heading": "Our DevOps Services",
+      "cards": [
+        "DevOps Consulting",
+        "CI/CD Pipeline Development",
+        "Infrastructure as Code",
+        "Cloud DevOps",
+        "Containerization",
+        "Kubernetes Management",
+        "Deployment Automation",
+        "DevSecOps",
+        "Monitoring and Observability",
+        "Site Reliability Engineering",
+        "Infrastructure Automation"
+      ]
+    },
+    {
+      "heading": "Our MLOps Services",
+      "cards": [
+        "ML Pipeline Development",
+        "Model Deployment",
+        "Model Monitoring",
+        "Model Versioning",
+        "Model Retraining",
+        "Model Governance",
+        "ML Infrastructure Management"
+      ]
+    }
+  ],
+  "quality-engineering": [
+    {
+      "heading": "Our Quality Assurance and Testing Services",
+      "cards": [
+        "QA Consulting",
+        "Manual Testing",
+        "Functional Testing",
+        "Automated Testing",
+        "API Testing",
+        "Integration Testing",
+        "Performance Testing",
+        "Load and Stress Testing",
+        "On-Device Testing",
+        "Mobile Application Testing",
+        "Visual QA",
+        "User Acceptance Testing",
+        "Regression Testing",
+        "Security Testing",
+        "Accessibility Testing",
+        "Agile Testing"
+      ]
+    }
+  ],
+  "digital-platforms-integration": [
+    {
+      "heading": "Our Enterprise Integration Services",
+      "cards": [
+        "Enterprise Application Integration",
+        "API Management",
+        "Middleware Development",
+        "iPaaS Integration",
+        "ERP and CRM Integration",
+        "Legacy Platform Integration",
+        "Event-Driven Architecture",
+        "Enterprise Messaging",
+        "Data Synchronization",
+        "Microservices Integration",
+        "Integration Monitoring",
+        "Third-Party System Integration"
+      ]
+    }
+  ],
+  "industrial-iot-industry-4-0": [
+    {
+      "heading": "Our IoT Development Services",
+      "cards": [
+        "IoT Consulting",
+        "IoT Application Development",
+        "IoT Platform Development",
+        "Industrial IoT",
+        "Wearable Connectivity",
+        "IoT Testing and Maintenance",
+        "AIoT",
+        "IoMT",
+        "IoT Data Analytics",
+        "Edge Computing",
+        "IoT Device Management",
+        "IoT Cloud Integration",
+        "IoT Security"
+      ]
+    }
+  ],
+  "embedded-systems-firmware-engineering": [
+    {
+      "heading": "Our Embedded Engineering Services",
+      "cards": [
+        "Embedded Software Development",
+        "Firmware Development",
+        "RTOS Development",
+        "Device Driver Development",
+        "Hardware and Software Integration",
+        "Board-Level Software Development",
+        "Embedded Connectivity",
+        "Firmware Testing",
+        "OTA Firmware Updates",
+        "Embedded Security"
+      ]
+    }
+  ],
+  "industrial-automation-robotics": [
+    {
+      "heading": "Industrial Automation Services",
+      "cards": [
+        "Industrial Automation Consulting",
+        "PLC Programming",
+        "SCADA Development",
+        "HMI Development",
+        "Robotics Integration",
+        "Machine Vision",
+        "Smart Factory Automation",
+        "Production Line Automation",
+        "Industrial Control Systems",
+        "Predictive Maintenance"
+      ]
+    }
+  ],
+  "digital-twins-simulation": [
+    {
+      "heading": "Our Digital Twin Services",
+      "cards": [
+        "Digital Twin Development",
+        "Industrial Digital Twins",
+        "Asset Digital Twins",
+        "Process Simulation",
+        "Predictive Simulation",
+        "Virtual Commissioning",
+        "3D Visualization",
+        "Real-Time IoT Data Integration",
+        "Digital Twin Analytics",
+        "CAD and PLM Integration"
+      ]
+    }
+  ],
+  "drones-autonomous-systems": [
+    {
+      "heading": "Autonomous Systems Development",
+      "cards": [
+        "Drone Software Development",
+        "Flight Control Software",
+        "Autonomous Navigation",
+        "Mission Planning Software",
+        "Fleet Management",
+        "Telemetry and Monitoring",
+        "Computer Vision for Autonomous Systems",
+        "Edge AI",
+        "Mapping and Inspection Applications",
+        "Autonomous Systems Simulation"
+      ]
+    }
+  ]
+}

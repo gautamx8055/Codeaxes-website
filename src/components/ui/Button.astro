@@ -22,6 +22,13 @@ if (consultation) {
   attributes['aria-controls'] = 'consultation-dialog';
 }
 
+if (href?.split(/[?#]/)[0] === '/book-consultation' && !external) {
+  attributes['data-booking-open'] = true;
+  attributes['data-astro-prefetch'] = 'false';
+  attributes['aria-haspopup'] = 'dialog';
+  attributes['aria-controls'] = 'booking-dialog';
+}
+
 const classes = {
   primary: 'btn-sheen text-white',
   secondary: 'btn-outline border border-line bg-transparent text-paper',

@@ -1,0 +1,182 @@
+---
+import type { Industry } from '../../types';
+import { industryCaseStudies } from '../../data/industries';
+import { getCaseStudy } from '../../data/case-studies';
+import { getIndustrySolutions } from '../../data/industry-solutions';
+import { getService } from '../../data/services';
+import { withBase } from '../../lib/seo';
+const { industry } = Astro.props as { industry: Industry };
+const solutions = getIndustrySolutions(industry);
+---
+
+<section class="industry-solutions" id="industry-software-solutions" aria-labelledby="solutions-title">
+  <div class="solutions-inner">
+    <h2 id="solutions-title">Industry-Specific Software Solutions</h2>
+    <p class="solutions-intro">
+      Explore the products and operating workflows relevant to {industry.name.toLowerCase()}. Features,
+      integrations and assurance requirements are scoped to the organization.
+    </p>
+    <div class="solutions-grid">
+      {solutions.map((item) => (
+        <details>
+          <summary>
+            <span>
+              <strong>{item.name}</strong>
+              <span class="solution-summary">{item.summary}</span>
+            </span>
+            <span class="solution-toggle" aria-hidden="true">
+              +
+            </span>
+          </summary>
+          <div class="solution-body">
+            <p>{item.problem}</p>
+            <ul>
+              {item.features.map((feature) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+            <p>
+              <strong>Technology options:</strong> {item.stack.join(', ')}.
+            </p>
+            <p>
+              <strong>Connected systems:</strong> {industry.integrations.slice(0, 2).join(', ')}. Interface
+              access and data contracts need review.
+            </p>
+            <a href={withBase(`/services/${item.service}`)}>
+              Explore {getService(item.service)?.name.toLowerCase()}
+            </a>
+            <a
+              href={withBase(`/contact?industry=${industry.slug}&service=${item.service}`)}
+              data-consultation-open
+            >
+              Discuss this solution
+            </a>
+          </div>
+        </details>
+      ))}
+    </div>
+    {industryCaseStudies[industry.slug]?.length > 0 && (
+      <p class="solutions-intro">
+        Related project context:{' '}
+        {industryCaseStudies[industry.slug].map((slug) => (
+          <a href={withBase(`/about/case-studies/${slug}`)}>{getCaseStudy(slug)?.title}</a>
+        ))}
+      </p>
+    )}
+  </div>
+</section>
+<style>
+  .industry-solutions {
+    padding: clamp(3rem, 6vw, 6rem) 1.25rem;
+    background: #edf4f8;
+    scroll-margin-top: 7rem;
+  }
+  .solutions-inner {
+    max-width: 72rem;
+    margin: auto;
+  }
+  h2 {
+    max-width: 28ch;
+    color: #102543;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+  }
+  .solutions-intro {
+    max-width: 65ch;
+    margin-top: 1.25rem;
+    color: #52617a;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .solutions-grid {
+    display: grid;
+    align-items: start;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  details {
+    min-width: 0;
+    border: 1px solid #cfdee5;
+    border-radius: 0.7rem;
+    background: white;
+  }
+  details[open] {
+    border-color: #4e7f89;
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+    padding: 1.4rem;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary strong {
+    display: block;
+    color: #123d4a;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .solution-summary {
+    display: block;
+    margin-top: 0.7rem;
+    color: #52617a;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .solution-toggle {
+    color: #246b67;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  details[open] .solution-toggle {
+    transform: rotate(45deg);
+  }
+  .solution-body {
+    border-top: 1px solid #dfebef;
+    padding: 1.4rem;
+    color: #52617a;
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  .solution-body p + p {
+    margin-top: 1rem;
+  }
+  ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 1rem 0;
+    padding-left: 1rem;
+    list-style: disc;
+  }
+  .solution-body strong {
+    color: #123d4a;
+    font-weight: 550;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 1rem 1rem 0 0;
+    color: #245b9b;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  summary:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #2f62a8;
+    outline-offset: 2px;
+  }
+  @media (min-width: 760px) {
+    .solutions-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

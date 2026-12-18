@@ -1,0 +1,6 @@
+{
+  "checked": 186,
+  "passed": true,
+  "errors": [],
+  "note": "All published HTML routes served successfully; /404 returns 404. The explicit branded /kuroaxe/404 document is a static noindex page and returns 200."
+}

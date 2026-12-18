@@ -1,0 +1,382 @@
+---
+import type { ServiceSlug } from '../../types';
+import Section from './Section.astro';
+import EngagementComparison from './EngagementComparison.astro';
+const { slug } = Astro.props as { slug: ServiceSlug };
+const mobile = [
+  {
+    name: 'Android',
+    technology: 'Kotlin and Android SDKs',
+    scope:
+      'Native UI and application architecture, device integrations, background work and Play Store preparation.',
+    checks: 'Device/OS compatibility, permissions, connectivity, lifecycle and performance.',
+  },
+  {
+    name: 'iOS',
+    technology: 'Swift and Apple SDKs',
+    scope:
+      'Native application architecture, Apple ecosystem integration, secure device capabilities and App Store preparation.',
+    checks:
+      'Device and OS behaviour, privacy permissions, interruptions, accessibility and release validation.',
+  },
+  {
+    name: 'Cross-platform',
+    technology: 'Flutter or React Native',
+    scope:
+      'Shared application code with explicit native bridges, platform-specific states and integration boundaries.',
+    checks: 'Cross-device behaviour, native integrations, rendering, startup and offline synchronization.',
+  },
+];
+const erp = [
+  'Finance and accounting',
+  'Inventory',
+  'Procurement',
+  'Supply chain',
+  'Manufacturing',
+  'HR and payroll',
+  'Reporting and analytics',
+];
+const crm = [
+  'Lead management',
+  'Contact management',
+  'Sales pipeline',
+  'Customer service',
+  'Marketing automation',
+  'Reporting and dashboards',
+];
+const approaches = [
+  [
+    'Rehost',
+    'Move a workload with limited application change when continuity and migration speed matter more than redesign.',
+  ],
+  [
+    'Replatform',
+    'Change selected platform components while preserving most application behaviour. Validate compatibility and operations.',
+  ],
+  [
+    'Refactor',
+    'Improve selected code or data structures within a stable business boundary. Use regression evidence to protect behaviour.',
+  ],
+  [
+    'Rearchitect',
+    'Change system boundaries when the existing design cannot meet the required operating model. Plan incremental transition.',
+  ],
+  [
+    'Replace',
+    'Adopt a different product or implementation where retaining the existing system is not useful. Review data and integration migration.',
+  ],
+  [
+    'Retire',
+    'Remove a system or responsibility that is no longer needed, with evidence that downstream users and obligations are covered.',
+  ],
+];
+---
+
+{slug === 'mobile-application-development' && (
+  <Section title="Choose the platform around the experience.">
+    <div class="specific-grid">
+      {mobile.map((item) => (
+        <article>
+          <h3>{item.name}</h3>
+          <p class="specific-tech">{item.technology}</p>
+          <p>{item.scope}</p>
+          <h4>Verification focus</h4>
+          <p>{item.checks}</p>
+        </article>
+      ))}
+    </div>
+    <div class="specific-band">
+      <h3>Capabilities to define in the app scope</h3>
+      <p>
+        Offline functionality, push notifications, payment workflows, location and mapping, secure device
+        storage, analytics, and operational monitoring. Wearable and specialist device integrations need a
+        separate device/API feasibility review.
+      </p>
+    </div>
+  </Section>
+)}
+{slug === 'erp-crm-solutions' && (
+  <Section title="Separate operational resources from customer relationships." tone="muted">
+    <div class="specific-grid is-two">
+      <article>
+        <h3>ERP modules</h3>
+        <p>
+          Connect operational and financial records through explicit master data, approvals and
+          reconciliation.
+        </p>
+        <ul>
+          {erp.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+      <article>
+        <h3>CRM modules</h3>
+        <p>Connect the customer journey to accountable ownership, pipeline state and service activity.</p>
+        <ul>
+          {crm.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+    <div class="specific-band">
+      <h3>Integrate the business records</h3>
+      <p>
+        Payment providers, accounting systems, HR, inventory, commerce and third-party applications need
+        agreed data ownership, field mappings, error handling and reconciliation.
+      </p>
+    </div>
+  </Section>
+)}
+{slug === 'platform-modernisation' && (
+  <Section title="Choose what to change, and what to retire.">
+    <div class="specific-grid is-two">
+      {approaches.map(([title, body]) => (
+        <article>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+)}
+{slug === 'managed-engineering-services' && (
+  <Section
+    title="Compare ways of working."
+    kicker="Skills, availability, operating hours and commercial terms are agreed for the engagement."
+    tone="muted"
+  >
+    <EngagementComparison />
+    <div class="specific-band">
+      <h3>A role mix shaped by the roadmap</h3>
+      <p>
+        A proposed team can combine engineering, architecture, design, QA, DevOps, AI/ML and delivery/product
+        management. Actual roles and capacity are confirmed during scoping, followed by onboarding, knowledge
+        transfer, regular reviews and a documented transition path.
+      </p>
+    </div>
+  </Section>
+)}
+{slug === 'product-design' && (
+  <Section title="Design decisions and product management have different outputs." tone="muted">
+    <div class="specific-grid is-two">
+      <article>
+        <h3>Product design</h3>
+        <p>
+          Research, journeys, interaction models, prototypes, UI specifications and design-system rules help
+          prove what the product should do and how people can use it.
+        </p>
+      </article>
+      <article>
+        <h3>Product management</h3>
+        <p>
+          Discovery decisions, MVP priorities, roadmap, backlog, sprint planning and product analytics
+          coordinate what to deliver and how to assess the result. Ownership and responsibilities are defined
+          in the engagement.
+        </p>
+      </article>
+    </div>
+  </Section>
+)}
+{slug === 'saas-platform-engineering' && (
+  <Section title="Support the commercial model as well as the software.">
+    <div class="specific-grid is-two">
+      {[
+        [
+          'B2B and enterprise SaaS',
+          'Model organizations, administrators, access policies, audit needs and commercial entitlements.',
+        ],
+        [
+          'B2C subscriptions',
+          'Keep account access, billing, renewals and support states understandable for individual customers.',
+        ],
+        [
+          'Marketplace platforms',
+          'Separate participant roles, listings, transactions and operational controls.',
+        ],
+        [
+          'Subscription-based products',
+          'Reconcile payment-provider events with the rights the product actually grants.',
+        ],
+      ].map(([title, body]) => (
+        <article>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+)}
+{slug === 'data-analytics-intelligence' && (
+  <Section title="Make the reporting tool serve the decision." tone="muted">
+    <div class="specific-grid">
+      {[
+        [
+          'Power BI',
+          'Review the semantic model, data refresh, workspaces, row-level access and distribution requirements.',
+        ],
+        [
+          'Tableau',
+          'Design decision-focused analytical views with governed data sources and understandable interaction states.',
+        ],
+        [
+          'Looker',
+          'Agree shared measures, model ownership, permissions and how reports connect to operational decisions.',
+        ],
+      ].map(([title, body]) => (
+        <article>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+)}
+{slug === 'cloud-engineering' && (
+  <Section
+    title="Compare the platform around a workload."
+    tone="muted"
+    kicker="Illustrative implementation options. Region, identity, security, licensing and operating cost need review for the actual project."
+  >
+    <div class="specific-grid">
+      {[
+        [
+          'AWS',
+          'A transactional application can run through API Gateway/Lambda or container services, with RDS for structured records and S3 for objects. IAM, CloudWatch and backup/recovery choices belong in the same design.',
+          'https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html',
+        ],
+        [
+          'Microsoft Azure',
+          'An enterprise application can combine App Service or AKS with Azure SQL and Blob Storage. Plan Microsoft Entra identities, Key Vault, Azure Monitor and private connectivity against the organization’s environment.',
+          'https://learn.microsoft.com/en-us/azure/well-architected/',
+        ],
+        [
+          'Google Cloud',
+          'A service can use Cloud Run or GKE, Cloud SQL for transactional records and Pub/Sub for decoupled work. Assess IAM, Secret Manager, Cloud Monitoring and recovery alongside application behaviour.',
+          'https://cloud.google.com/architecture/framework',
+        ],
+      ].map(([name, body, url]) => (
+        <article>
+          <h3>{name}</h3>
+          <p>{body}</p>
+          <a class="inline-flex min-h-11 items-center text-axis underline" href={url}>
+            Architecture reference
+          </a>
+        </article>
+      ))}
+    </div>
+  </Section>
+)}
+{slug === 'cybersecurity-digital-trust' && (
+  <Section title="Match the framework to the actual requirement." tone="muted">
+    <div class="specific-grid is-two">
+      {[
+        [
+          'ISO/IEC 27001',
+          'Requirements for an information security management system. Certification needs a valid credential with its defined organizational scope.',
+          'https://www.iso.org/standard/27001',
+        ],
+        [
+          'NIST Cybersecurity Framework',
+          'A framework for organizing cybersecurity risk-management outcomes. It can inform a control and improvement discussion.',
+          'https://www.nist.gov/cyberframework',
+        ],
+        [
+          'GDPR',
+          'EU personal-data protection legislation. Applicable obligations and legal responsibilities need review for the actual processing context.',
+          'https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en',
+        ],
+        [
+          'HIPAA',
+          'US health-information requirements, including the Security Rule for electronic protected health information in covered settings. Applicability needs domain and legal review.',
+          'https://www.hhs.gov/hipaa/for-professionals/security/index.html',
+        ],
+        [
+          'PCI DSS',
+          'A payment-account-data security standard. Assessment scope depends on the payment environment and the organizations responsible for it.',
+          'https://www.pcisecuritystandards.org/standards/pci-dss/',
+        ],
+        [
+          'SOC 2',
+          'An independent assurance-reporting engagement concerning a service organization’s controls. A software implementation alone is not a SOC 2 attestation.',
+          'https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services',
+        ],
+      ].map(([name, body, url]) => (
+        <article>
+          <h3>{name}</h3>
+          <p>{body}</p>
+          <a class="inline-flex min-h-11 items-center text-axis underline" href={url}>
+            Official reference
+          </a>
+        </article>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-mist">
+      These descriptions support scoping. They do not establish Codeaxes certification, prior assessment
+      experience or a compliance guarantee.
+    </p>
+  </Section>
+)}
+
+<style>
+  .specific-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  article {
+    min-width: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
+  }
+  h3 {
+    color: var(--paper);
+    font-size: 1.4rem;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+  }
+  h4 {
+    margin-top: 1.3rem;
+    color: var(--paper);
+    font-size: 0.95rem;
+    font-weight: 550;
+  }
+  p {
+    max-width: 65ch;
+    margin-top: 0.9rem;
+    color: var(--mist);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  .specific-tech {
+    color: var(--axis);
+    font-size: 0.87rem;
+    font-weight: 550;
+  }
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    padding-left: 1rem;
+    list-style: disc;
+    color: var(--mist);
+    line-height: 1.7;
+  }
+  .specific-band {
+    margin-top: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 1.5rem;
+    background: var(--ink);
+  }
+  @media (min-width: 760px) {
+    .specific-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .specific-grid.is-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

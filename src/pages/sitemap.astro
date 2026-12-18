@@ -7,10 +7,12 @@ import { industries } from '../data/industries';
 import { caseStudies } from '../data/case-studies';
 import { technologies } from '../data/technologies';
 import { insights } from '../data/insights';
+import {childServices,childServiceUrl} from '../data/child-services';
 import { withBase } from '../lib/seo';
 const groups = [
-  { title: 'Company and resources', links: [['About', '/about'], ['Contact', '/contact'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Technology ecosystem', '/about/technologies'], ['Kuroaxe marketing services', '/kuroaxe']] },
+  { title: 'Company and resources', links: [['About', '/about'], ['How we work', '/about/how-we-work'], ['Security and compliance', '/about/security-compliance'], ['Book consultation', '/book-consultation'], ['Resources', '/insights'], ['Contact', '/contact'], ['Careers', '/careers'], ['FAQs', '/faq'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Technology ecosystem', '/about/technologies'], ['Kuroaxe marketing services', '/kuroaxe']] },
   { title: 'Engineering services', links: services.map(item => [item.name, `/services/${item.slug}`]) },
+  { title: 'Specialist service guides', links: childServices.map(item => [item.name, childServiceUrl(item)]) },
   { title: 'Industry applications', links: industries.map(item => [item.name, `/about/industries/${item.slug}`]) },
   { title: 'Project profiles', links: caseStudies.map(item => [item.title, `/about/case-studies/${item.slug}`]) },
   { title: 'Technology guides', links: technologies.map(item => [item.name, `/about/technologies/${item.slug}`]) },

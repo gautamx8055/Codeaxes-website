@@ -1,0 +1,160 @@
+---
+import ContactForm from '../islands/ContactForm.astro';
+import { services } from '../../data/services';
+import { industries } from '../../data/industries';
+import { withBase } from '../../lib/seo';
+const { prefix = 'booking', manage = false, inlineFallback = false } = Astro.props;
+---
+
+<div
+  class="booking-widget"
+  data-booking-widget
+  data-mode={manage ? 'manage' : 'create'}
+  data-endpoint={withBase('/api/booking/')}
+>
+  <p data-booking-status role="status" aria-live="polite">
+    {manage ? 'Loading appointment details…' : 'Checking consultation times…'}
+  </p>
+  <div data-booking-fallback hidden={manage}>
+    <p class="booking-note">
+      Share your requirements and preferred time. We’ll arrange a consultation by email.
+    </p>
+    {inlineFallback ? (
+      <a href="#enquiry">Use the project enquiry form above</a>
+    ) : (
+      <ContactForm prefix={`${prefix}-enquiry`} source="Consultation scheduling enquiry" consultation />
+    )}
+  </div>
+  <div data-booking-success tabindex="-1" hidden></div>
+  <div data-booking-scheduler hidden>
+    <p class="booking-note" data-booking-duration></p>
+    <label for={`${prefix}-timezone`}>Your timezone</label>
+    <select id={`${prefix}-timezone`} data-booking-timezone></select>
+    <div
+      class="booking-calendar"
+      data-booking-dates
+      role="group"
+      aria-label="Available consultation dates"
+    ></div>
+    <label for={`${prefix}-date`}>Choose a date</label>
+    <select id={`${prefix}-date`} data-booking-date>
+      <option value="">Choose a date</option>
+    </select>
+    <fieldset class="booking-times">
+      <legend>Available times in your timezone</legend>
+      <div data-booking-times class="booking-time-list"></div>
+    </fieldset>
+    <p data-booking-selection aria-live="polite">
+      Choose a date and time.
+    </p>
+    {!manage && (
+      <form data-booking-form>
+        <div class="booking-fields">
+          <label for={`${prefix}-name`}>
+            Your name
+            <input
+              id={`${prefix}-name`}
+              name="name"
+              autocomplete="name"
+              required
+              minlength="2"
+              maxlength="100"
+            />
+          </label>
+          <label for={`${prefix}-email`}>
+            Work email
+            <input
+              id={`${prefix}-email`}
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+            />
+          </label>
+          <label for={`${prefix}-company`}>
+            Company
+            <input
+              id={`${prefix}-company`}
+              name="company"
+              autocomplete="organization"
+              required
+              minlength="2"
+              maxlength="150"
+            />
+          </label>
+          <label for={`${prefix}-service`}>
+            Service
+            <select id={`${prefix}-service`} name="service" required>
+              <option value="not-sure">Help me choose</option>
+              {services.map((s) => (
+                <option value={s.slug}>{s.name}</option>
+              ))}
+            </select>
+          </label>
+          <label for={`${prefix}-industry`}>
+            Industry
+            <select id={`${prefix}-industry`} name="industry" required>
+              <option value="not-sure">To discuss</option>
+              {industries.map((s) => (
+                <option value={s.slug}>{s.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <label for={`${prefix}-details`}>
+          What would you like to discuss?
+          <textarea
+            id={`${prefix}-details`}
+            name="details"
+            required
+            minlength="20"
+            maxlength="4000"
+            rows="4"
+          ></textarea>
+        </label>
+        <div class="booking-honeypot" aria-hidden="true">
+          <label>
+            Website
+            <input name="website" autocomplete="off" tabindex="-1" />
+          </label>
+        </div>
+        <label class="booking-consent">
+          <input type="checkbox" name="consent" required />
+          <span>
+            I agree to be contacted about this consultation. <a href={withBase('/privacy')}>Privacy policy</a>
+          </span>
+        </label>
+        <button type="submit" class="booking-primary">
+          Review consultation
+        </button>
+      </form>
+    )}
+    <div data-booking-review hidden tabindex="-1">
+      <h3>Review your consultation</h3>
+      <p data-booking-review-text></p>
+      <div class="booking-actions">
+        <button type="button" class="booking-primary" data-booking-confirm>
+          {manage ? 'Confirm new time' : 'Confirm booking'}
+        </button>
+        <button type="button" data-booking-edit>
+          Edit details
+        </button>
+      </div>
+    </div>
+    {manage && (
+      <div class="booking-actions">
+        <button type="button" class="booking-primary" data-booking-reschedule>
+          Review new time
+        </button>
+        <button type="button" data-booking-cancel>
+          Cancel appointment
+        </button>
+      </div>
+    )}
+  </div>
+</div>
+<script>
+  import { initBooking } from './booking-controller';
+  document.querySelectorAll<HTMLElement>('[data-booking-widget]').forEach((root) => initBooking(root));
+</script>

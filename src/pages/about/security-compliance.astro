@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import Button from '../../components/ui/Button.astro';
+import Accordion from '../../components/ui/Accordion.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+import { faqSchema } from '../../lib/seo';
+const controls = [
+  [
+    'Information security planning',
+    'Identify assets, trust boundaries, relevant threats, decision owners and the evidence required for the engagement. Record accepted risks and review them as scope changes.',
+  ],
+  [
+    'Data privacy and protection',
+    'Agree data categories, authorised uses, retention, deletion, residency and access requirements with the business and its legal or compliance owners. Use representative non-production data where practical.',
+  ],
+  [
+    'Encryption and access management',
+    'Specify transport and storage protection, identity controls, role boundaries and secret management for the chosen environment. Plan access review and offboarding responsibilities.',
+  ],
+  [
+    'Secure software development',
+    'Connect code review, dependency assessment, validation, testing and release controls to the product’s risk. Keep environments and credentials separated according to the architecture.',
+  ],
+  [
+    'Vulnerability management',
+    'Define assessment scope, findings triage, remediation owners, retesting and exception handling. Penetration testing requires written authorization and agreed rules of engagement.',
+  ],
+  [
+    'Incident response',
+    'Document the signals, contacts, escalation, containment and recovery steps relevant to the system. Operating hours, responsibilities and response targets are contractual decisions.',
+  ],
+  [
+    'Cloud security',
+    'Review identities, networks, configuration, workloads, data access, logging and recovery boundaries. Assign responsibilities between the client, delivery team and cloud provider.',
+  ],
+  [
+    'Business continuity',
+    'Agree recovery objectives, backup/restore requirements, operational dependencies and rehearsals. A recovery claim should be supported by a tested procedure and retained evidence.',
+  ],
+  [
+    'Framework and regulatory requirements',
+    'Map applicable requirements to controls and evidence with the client’s domain specialists. ISO 27001, NIST, GDPR, HIPAA, PCI DSS and SOC 2 references do not establish a certification or guarantee compliance.',
+  ],
+  [
+    'Security governance',
+    'Name control owners, review cadence, evidence retention, risk decisions and supplier responsibilities. Keep changes and approvals traceable through the delivery and operating lifecycle.',
+  ],
+];
+const faqs = [
+  {
+    question: 'Does this page state that Codeaxes is ISO 27001 or SOC 2 certified?',
+    answer:
+      'No. This page explains security planning and framework considerations. Any certification or attestation must be established by its actual credential, scope, validity and issuing body.',
+  },
+  {
+    question: 'How do we agree security requirements for a project?',
+    answer:
+      'Share the system context, data categories, operating environment and procurement requirements. We can define the relevant controls, evidence, responsibilities and acceptance criteria during discovery.',
+  },
+  {
+    question: 'Can we send credentials or sensitive records through the enquiry form?',
+    answer:
+      'Please do not. Start with a description of the requirement. Any confidential exchange, access or production data handling should follow an agreed channel, permissions and appropriate contractual terms.',
+  },
+  {
+    question: 'Do security operations imply continuous monitoring?',
+    answer:
+      'No. Availability, monitoring coverage, escalation and response obligations must be explicitly agreed for the service. A general security-operations description does not promise 24/7 coverage.',
+  },
+];
+---
+
+<BaseLayout
+  title="Security and compliance: practices and project requirements"
+  description="How Codeaxes scopes security requirements, privacy, access, secure delivery, vulnerability management, incident response, cloud security and assurance evidence."
+  path="/about/security-compliance"
+  jsonLd={faqSchema(faqs)}
+>
+  <PageHero
+    eyebrow="Security and compliance"
+    title="Build security into the delivery decisions."
+    body="Start with the system, the data and the people responsible for operating it. Define the controls and evidence appropriate to the actual risk."
+    layout="rail"
+  >
+    <Button slot="actions" href="/contact?service=cybersecurity-digital-trust">
+      Discuss security requirements
+    </Button>
+  </PageHero>
+  <Section
+    title="What we work through with your team."
+    kicker="These areas inform a project’s agreed security scope and operating responsibilities."
+  >
+    <div class="grid gap-x-10 gap-y-8 md:grid-cols-2">
+      {controls.map(([title, body]) => (
+        <article class="border-t border-line pt-5">
+          <h3 class="font-display text-2xl text-paper">{title}</h3>
+          <p class="mt-4 leading-relaxed text-mist">{body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+  <Section title="Evidence should match the claim." tone="muted">
+    <div class="grid gap-8 md:grid-cols-3">
+      {[
+        [
+          'Credentials held',
+          'Certification requires an identifiable credential and a defined scope. It is distinct from knowledge of a standard.',
+        ],
+        [
+          'Project controls',
+          'Implementation requirements and acceptance evidence are agreed for the system and engagement.',
+        ],
+        [
+          'Website features',
+          'This site uses HTTPS, server-side API validation, bounded requests, protected server credentials and visitor privacy controls. These website features are not an organizational certification.',
+        ],
+      ].map(([title, body]) => (
+        <article>
+          <h3 class="font-display text-xl text-paper">{title}</h3>
+          <p class="mt-4 leading-relaxed text-mist">{body}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+  <Section title="Questions before access is granted.">
+    <Accordion items={faqs} name="security-practices" />
+  </Section>
+  <CtaBand
+    title="Bring the requirements your system must meet."
+    primary={{ label: 'Talk to an engineer', href: '/contact?service=cybersecurity-digital-trust' }}
+    secondary={{ label: 'How we work', href: '/about/how-we-work' }}
+  />
+</BaseLayout>

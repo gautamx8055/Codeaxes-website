@@ -3,11 +3,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/ui/PageHero.astro';
 import Section from '../../components/ui/Section.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import { insights } from '../../data/insights';
-import { withBase } from '../../lib/seo';
+import CatalogueFilter from '../../components/ui/CatalogueFilter.astro';
+import {insights,resourceCategories} from '../../data/insights';
+import {technologies} from '../../data/technologies';
+import {withBase} from '../../lib/seo';
+const technologyGuides=technologies.filter(tech=>['react','flutter','python','aws','openai','postgresql'].includes(tech.slug));
 ---
-<BaseLayout title="Engineering insights for enterprise teams" description="Practical guides to enterprise AI evaluation, platform modernisation, and reliable system integration from the Codeaxes engineering perspective." path="/insights">
-  <PageHero eyebrow="Engineering insights" title="Decisions to make before the build." body="Practical notes for teams planning software, AI, and enterprise platform work." layout="rail" />
-  <Section title="Technical planning guides." tone="muted"><div class="grid gap-6 md:grid-cols-3">{insights.map(insight => <article class="border-t border-line pt-5"><p class="mb-3 text-xs text-mist">Engineering guide</p><h3 class="font-display text-2xl text-paper"><a href={withBase(`/insights/${insight.slug}`)}>{insight.title}</a></h3><p class="mt-4 text-sm leading-relaxed text-mist">{insight.summary}</p><a class="mt-4 inline-flex min-h-11 items-center text-sm text-axis underline underline-offset-4" href={withBase(`/insights/${insight.slug}`)}>Read the guide</a></article>)}</div></Section>
-  <CtaBand title="Apply the questions to your project." primary={{ label: 'Talk to an engineer', href: '/contact' }} />
+<BaseLayout title="Engineering resources, guides and comparisons" description="Explore Codeaxes technology and industry guides, software cost-planning resources, technical tutorials, comparisons and engineering research briefs." path="/insights">
+ <PageHero eyebrow="Engineering resources" title="Make the next engineering decision clearer." body="Practical guides, comparisons and planning questions for teams evaluating software, AI, cloud and operational change." layout="rail" />
+ <Section title="Find a guide for the decision."><CatalogueFilter label="Find an engineering resource" placeholder="Search AI, mobile, migration, costs…" /><nav class="resource-jump" aria-label="Resource categories">{resourceCategories.map(category=><a href={`#${category.id}`}>{category.name}</a>)}</nav></Section>
+ {resourceCategories.map((category,index)=><div data-catalogue-group><Section id={category.id} title={category.name} tone={index%2===0?'muted':'ink'}><div class="resource-grid">{insights.filter(item=>item.category===category.id).map(insight=><article data-catalogue-entry data-search={`${category.name} ${insight.title} ${insight.summary}`}><h3><a href={withBase(`/insights/${insight.slug}`)}>{insight.title}</a></h3><p>{insight.summary}</p><a class="resource-read" href={withBase(`/insights/${insight.slug}`)}>Read the guide</a></article>)}</div>{category.id==='technology-guides'&&<div class="resource-topics"><h3>Explore a technology in depth</h3><ul>{technologyGuides.map(tech=><li><a href={withBase(`/about/technologies/${tech.slug}`)}>{tech.name}</a></li>)}</ul></div>}</Section></div>)}
+ <CtaBand title="Apply the questions to your project." primary={{label:'Talk to an engineer',href:'/contact'}} />
 </BaseLayout>
+<style>
+ .resource-jump { display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem; }.resource-jump a {display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid var(--line);border-radius:2rem;padding:.6rem 1rem;font-size:.85rem;color:var(--axis);}
+ .resource-grid {display:grid;gap:2rem;}article{min-width:0;border-top:1px solid var(--line);padding-top:1.5rem;}h3{color:var(--paper);font-size:1.35rem;font-weight:550;line-height:1.4;letter-spacing:-.02em;}p{margin-top:1rem;color:var(--mist);font-size:.95rem;line-height:1.8;}.resource-read{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:1rem;color:var(--axis);font-size:.87rem;text-decoration:underline;text-underline-offset:4px;}.resource-topics{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);}.resource-topics ul{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;}.resource-topics a{display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid var(--line);border-radius:.65rem;padding:.5rem 1rem;color:var(--axis);font-size:.9rem;}@media(min-width:760px){.resource-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+</style>
