@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-18",
+  "sourceCommit": "26b75a7",
+  "host": "https://www.codeaxes.com",
+  "passed": true,
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "clientsBeforeTechnology": true,
+      "bookingTrigger": true,
+      "allTenClientNames": true
+    },
+    {
+      "path": "/book-consultation",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "status": 200
+    },
+    {
+      "path": "/about/clients",
+      "status": 200
+    },
+    {
+      "path": "/about/how-we-work",
+      "status": 200
+    },
+    {
+      "path": "/about/security-compliance",
+      "status": 200
+    },
+    {
+      "path": "/services/artificial-intelligence",
+      "status": 200
+    },
+    {
+      "path": "/services/generative-ai-llm-engineering/rag-development",
+      "status": 200
+    },
+    {
+      "path": "/services/mobile-application-development",
+      "status": 200
+    },
+    {
+      "path": "/about/industries/healthcare-life-sciences",
+      "status": 200
+    },
+    {
+      "path": "/about/technologies/anthropic-claude",
+      "status": 200
+    },
+    {
+      "path": "/insights/flutter-vs-react-native",
+      "status": 200
+    },
+    {
+      "path": "/booking/manage",
+      "status": 200,
+      "noindex": true
+    },
+    {
+      "path": "/api/booking/availability",
+      "status": 200,
+      "response": {
+        "enabled": false
+      }
+    },
+    {
+      "path": "/industries/healthcare",
+      "status": 301
+    }
+  ],
+  "reservationOrEmailSent": false
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "width": 390,
+      "heroEscape": true,
+      "sectionNavigation": true,
+      "hashNavigation": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "heroEscape": true,
+      "sectionNavigation": true,
+      "hashNavigation": true,
+      "overflow": false
+    }
+  ]
+}

@@ -99,7 +99,11 @@ The other proposed child topics remain useful inline offerings or links to the e
 - Formspree, header, request-safety and catalogue/assistant/filter checks passed. QA did not submit live enquiries.
 - Browser review covered 15 routes on desktop, six affected templates on phone/tablet, the popup, timezone selection, review/confirmation, slot conflict and preserved inputs. No tested WCAG A/AA axe violations or console errors. Screenshots and results: [browser evidence](evidence/client-update-2026-12-18/browser-review.json).
 - Isolated PostgreSQL tests cover simultaneous overlap rejection, buffers, idempotency, DST skipped/repeated times, token forgery/expiry, stale updates, cancellation/release, notification retry, separate recipients, callback precedence and endpoint authorization/input/privacy. Email was strictly mocked: [booking evidence](evidence/client-update-2026-12-18/booking-tests.json).
-- Local standalone homepage Lighthouse: desktop 100/100/100/100; mobile 92/100/100/100 (performance/accessibility/best practices/SEO). Standalone HTML is uncompressed; hosting compression and real-user conditions differ. These are measured lab runs, not live-production or INP guarantees. Final deployment evidence is recorded separately.
+- Local standalone homepage Lighthouse: desktop 100/100/100/100; mobile 92/100/100/100 (performance/accessibility/best practices/SEO). Standalone HTML is uncompressed; hosting compression and real-user conditions differ. The final illustration optimization improved the local mobile result to 95/100/100/100 with 200 ms TBT; individual timing samples vary between runs. These are lab measurements, not real-user INP guarantees. Live route verification is in the evidence folder.
+
+## Production verification
+
+Vercel reported success for code commit `26b75a7`. Fifteen live route/API checks passed, including the private management page’s noindex directive, the short Healthcare redirect, all ten client names above Technologies, and the honest `enabled:false` scheduling state. The full browser review also passed against production with no real form submission or booking. A final follow-up release adds responsive WebP discipline illustrations to reduce initial DOM/rendering cost while retaining the same visual designs.
 
 ## Remaining activation and approved content
 

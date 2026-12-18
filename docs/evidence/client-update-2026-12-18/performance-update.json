@@ -1,0 +1,25 @@
+{
+  "environment": "Local standalone Node server; uncompressed HTML",
+  "change": "Homepage discipline illustrations are responsive, lazy-loaded WebP assets rendered from the existing component designs. Full service pages keep their original diagrams.",
+  "before": {
+    "performance": 92,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "after": {
+    "categories": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "2.0\u00a0s",
+      "largest-contentful-paint": "2.0\u00a0s",
+      "speed-index": "2.0\u00a0s",
+      "total-blocking-time": "200\u00a0ms",
+      "cumulative-layout-shift": "0.009"
+    }
+  }
+}

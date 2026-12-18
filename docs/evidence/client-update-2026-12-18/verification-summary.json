@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-18",
+  "sourceCommit": "26b75a7",
+  "checks": {
+    "astro": [
+      "- 0 errors",
+      "- 0 warnings",
+      "- 0 hints"
+    ],
+    "build": [
+      "15:59:26 [build] Complete!"
+    ],
+    "catalogue": [
+      "Passed: brief matches exactly; 31 services, 115 industry solutions, 10 practices, 367 technology entries; 49778 internal links across 186 pages.",
+      "Passed: assistant routing, 31 enquiry values, knowledge coverage, current service references, and catalogue filter behavior."
+    ],
+    "forms": [
+      "Passed: Formspree destination, all service selections, duplicate prevention, success/error/retry handling, and native POST fallbacks. No live submissions sent."
+    ],
+    "security": [
+      "Passed: streamed request limits, malformed payloads, consent, industry and phone validation, spam trap, and unsupported business-claim guards. No records saved."
+    ],
+    "header": [
+      "Passed: header opening/closing, interrupted and rapid transitions, keyboard exclusion, mobile expansion, and reduced motion."
+    ],
+    "vercel": [
+      "Passed: Vercel root and deep pages, CSS/JS assets, service redirects, API routing, packaged jobs, and function startup."
+    ],
+    "basePath": [
+      "Passed: brief matches exactly; 31 services, 115 industry solutions, 10 practices, 367 technology entries; 49814 internal links across 223 pages."
+    ]
+  },
+  "email": "All delivery tests mocked; no actual emails sent."
+}

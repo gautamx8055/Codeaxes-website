@@ -25,7 +25,14 @@ import EngagementOverview from '../components/ui/EngagementOverview.astro';
 import CaseStudyCard from '../components/ui/CaseStudyCard.astro';
 import ComplianceBand from '../components/ui/ComplianceBand.astro';
 import TestimonialSlider from '../components/ui/TestimonialSlider.astro';
-import ServiceVisual from '../components/visuals/ServiceVisual.astro';
+import {Image} from 'astro:assets';
+import aiPreview from '../assets/discipline-previews/ai-first.webp';
+import productPreview from '../assets/discipline-previews/product-engineering.webp';
+import enterprisePreview from '../assets/discipline-previews/enterprise.webp';
+import designPreview from '../assets/discipline-previews/experience-design.webp';
+import digitalPreview from '../assets/discipline-previews/digital-engineering.webp';
+import advancedPreview from '../assets/discipline-previews/advanced-engineering.webp';
+const servicePreviews={'ai-first':aiPreview,'product-engineering':productPreview,enterprise:enterprisePreview,'experience-design':designPreview,'digital-engineering':digitalPreview,'advanced-engineering':advancedPreview};
 import HeroScroll from '../components/islands/HeroScroll.astro';
 import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
 ---
@@ -49,7 +56,7 @@ import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
         serviceGroups.map((group) => (
           <a href={withBase(`/services#${group.id}`)} data-cover-card data-cover-id={group.id}>
             <CoverFace kicker={`${group.services.length} services`} title={group.name} body={group.summary}>
-              <ServiceVisual kind={group.visual} />
+              <Image src={servicePreviews[group.id]} alt={`${group.name} scope illustration`} width={960} height={640} widths={[480,960]} sizes="(max-width: 640px) 80vw, 720px" loading="lazy" decoding="async" style="object-fit:contain" />
             </CoverFace>
           </a>
         ))
