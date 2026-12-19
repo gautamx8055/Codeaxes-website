@@ -105,6 +105,8 @@ The other proposed child topics remain useful inline offerings or links to the e
 
 Vercel reported success for code commit `26b75a7`. Fifteen live route/API checks passed, including the private management page’s noindex directive, the short Healthcare redirect, all ten client names above Technologies, and the honest `enabled:false` scheduling state. The full browser review also passed against production with no real form submission or booking. A final follow-up release adds responsive WebP discipline illustrations to reduce initial DOM/rendering cost while retaining the same visual designs.
 
+Final production check on **19 December** confirmed Vercel deployment success for `aa5a3fe` and the responsive illustrations, consultation trigger and client-gallery order. Mobile Lighthouse measured **98 performance, 100 accessibility, 100 best practices and 100 SEO**, with 1.4 s FCP, 2.2 s LCP, 20 ms TBT and zero CLS. This is a lab sample, not a field-INP guarantee. See [live audit summary](evidence/client-update-2026-12-18/live-lighthouse-2026-12-19.json).
+
 ## Remaining activation and approved content
 
 1. Configure the dedicated production booking database, verified Brevo sender/API key, private worker schedule and webhook. Confirm the meeting instructions and verify both real inboxes before enabling scheduling. Default availability is 30 minutes, weekdays 09:00–18:00 Asia/Kolkata, 24-hour notice, 15-minute after-buffer, 30-day horizon. Availability is owner-managed; there is no Google/Outlook sync. See [booking operations](consultation-booking.md).
