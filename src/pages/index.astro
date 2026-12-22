@@ -1,6 +1,5 @@
 ---
 import {companyMetrics} from '../data/about';
-import { industries,industryCaseStudies } from '../data/industries';
 import {insights} from '../data/insights';
 import { site } from '../data/site';
 import { serviceGroups } from '../data/services';
@@ -24,6 +23,7 @@ import ProcessTimeline from '../components/ui/ProcessTimeline.astro';
 import EngagementOverview from '../components/ui/EngagementOverview.astro';
 import CaseStudyCard from '../components/ui/CaseStudyCard.astro';
 import ComplianceBand from '../components/ui/ComplianceBand.astro';
+import IndustryShowcase from '../components/ui/IndustryShowcase.astro';
 import TestimonialSlider from '../components/ui/TestimonialSlider.astro';
 import {Image} from 'astro:assets';
 import aiPreview from '../assets/discipline-previews/ai-first.webp';
@@ -99,7 +99,10 @@ import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
      ['Connected operations','Connect physical assets, telemetry and operational decisions.','industrial-iot-industry-4-0']
     ].map(([title,body,slug])=><a href={withBase(`/services/${slug}`)}><h3>{title}</h3><p>{body}</p><span>Explore solution</span></a>)}</div>
   </Section>
-  <Section id="industry-preview" title="Start with your operating context." eyebrow="Industry applications"><div class="industry-previews">{['healthcare-life-sciences','banking-fintech','manufacturing','retail-e-commerce'].map(slug=>{const item=industries.find(i=>i.slug===slug);if(!item)return null;const study=caseStudies.find(c=>industryCaseStudies[slug]?.includes(c.slug));return <article><h3><a href={withBase(`/about/industries/${slug}`)}>{item.name}</a></h3><p>{item.problem}</p><p><strong>Solution focus:</strong> {item.solutions.slice(0,2).join('. ')}</p><p><strong>Technology options:</strong> {item.stack.slice(0,3).join(', ')}</p><p><strong>Integration context:</strong> {item.integrations.slice(0,3).join(', ')}</p>{study&&<a class="project-link" href={withBase(`/about/case-studies/${study.slug}`)}>Project profile: {study.title}</a>}</article>;})}</div><div class="mt-8"><Button href="/about/industries" variant="secondary">All industries</Button></div></Section>
+  <Section id="industry-preview" title="Built around your industry." eyebrow="Industry applications" kicker="Digital systems shaped around your people, workflows and operations.">
+    <IndustryShowcase />
+    <div class="mt-8"><Button href="/about/industries" variant="secondary">All industries</Button></div>
+  </Section>
   <ComplianceBand />
   <div class="mx-auto flex max-w-6xl flex-wrap gap-6 px-6 py-6"><a class="inline-flex min-h-11 items-center text-axis underline" href={withBase('/about/security-compliance')}>Security and compliance approach</a><a class="inline-flex min-h-11 items-center text-axis underline" href={withBase('/about/how-we-work')}>Delivery and engagement models</a></div>
 
@@ -159,7 +162,7 @@ import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
 </BaseLayout>
 
 <style>
-  .solution-links,.industry-previews,.resource-previews{display:grid;gap:1.5rem}.solution-links>a{border-top:2px solid var(--axis);padding:1.4rem 0;display:block}.solution-links h3,.industry-previews h3,.resource-previews h3{font-size:1.4rem;font-weight:550;letter-spacing:-.035em}.solution-links p,.industry-previews p,.resource-previews p{margin-top:.8rem;color:var(--mist);line-height:1.75;font-size:.95rem;max-width:65ch}.solution-links span,.resource-previews span,.project-link{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.5rem;color:var(--axis);font-size:.9rem}.industry-previews article{border-bottom:1px solid var(--line);padding-bottom:1.5rem}.resource-previews>a{padding:1.5rem;border:1px solid var(--line);border-radius:.8rem;background:white}@media(min-width:720px){.solution-links,.industry-previews{grid-template-columns:1fr 1fr}.resource-previews{grid-template-columns:repeat(3,1fr)}}@media(min-width:1100px){.solution-links{grid-template-columns:repeat(4,1fr)}}
+  .solution-links,.resource-previews{display:grid;gap:1.5rem}.solution-links>a{border-top:2px solid var(--axis);padding:1.4rem 0;display:block}.solution-links h3,.resource-previews h3{font-size:1.4rem;font-weight:550;letter-spacing:-.035em}.solution-links p,.resource-previews p{margin-top:.8rem;color:var(--mist);line-height:1.75;font-size:.95rem;max-width:65ch}.solution-links span,.resource-previews span{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:.5rem;color:var(--axis);font-size:.9rem}.resource-previews>a{padding:1.5rem;border:1px solid var(--line);border-radius:.8rem;background:white}@media(min-width:720px){.solution-links{grid-template-columns:1fr 1fr}.resource-previews{grid-template-columns:repeat(3,1fr)}}@media(min-width:1100px){.solution-links{grid-template-columns:repeat(4,1fr)}}
   .home-first-view {
     min-height: 100svh;
   }

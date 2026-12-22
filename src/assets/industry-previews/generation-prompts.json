@@ -1,0 +1,24 @@
+{
+  "created": "2026-12-22",
+  "tool": "Built-in image_gen",
+  "usage": "Illustrative industry contexts, not client/project photographs.",
+  "commonPrompt": "Use case: photorealistic-natural. Asset type: editorial website industry-panel image for Codeaxes, an enterprise software engineering company. Create one original landscape photograph, 3:2 aspect ratio. Premium natural editorial photography, plausible real-world detail, soft daylight, restrained cool blue and neutral tones with subtle green, clean uncluttered composition, clear focal subject, ample context. No logos, brand names, text overlays, watermarks, fake futuristic holograms, collages or readable screen content. Illustrative industry context, not a claimed client project.",
+  "assets": [
+    {
+      "path": "src/assets/industry-previews/healthcare.webp",
+      "prompt": "Scene: a modern healthcare consultation room. A clinician in a white coat reviews a tablet at a desk, three-quarter view with an out-of-focus clinical workspace behind. Human, calm and professional, a natural candid interaction with technology. No visible patient records, no medical procedure."
+    },
+    {
+      "path": "src/assets/industry-previews/finance.webp",
+      "prompt": "Scene: a bright contemporary financial operations workspace. A professional team member at a desk reviews financial charts on a large monitor, with their hands and laptop in the foreground and glass architecture softly blurred behind. Natural professional work, authentic financial technology context, screen information non-readable and subtle."
+    },
+    {
+      "path": "src/assets/industry-previews/manufacturing.webp",
+      "prompt": "Scene: a clean modern factory floor with a robotic assembly arm and a manufacturing engineer wearing appropriate safety glasses, inspecting the equipment with a tablet. Emphasize the physical production equipment, strong depth along the factory aisle, believable industrial detail and daylight."
+    },
+    {
+      "path": "src/assets/industry-previews/retail.webp",
+      "prompt": "Scene: a modern retail fulfilment workspace. A staff member uses a handheld barcode scanner beside neatly packed parcels and product shelving, natural candid composition and realistic warehouse-retail detail. Focus on the hands, scanner and organized order workflow. No visible labels or readable customer information."
+    }
+  ]
+}

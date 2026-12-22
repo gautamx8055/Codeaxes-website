@@ -1,0 +1,218 @@
+---
+import { Image } from 'astro:assets';
+import { withBase } from '../../lib/seo';
+import healthcare from '../../assets/industry-previews/healthcare.webp';
+import finance from '../../assets/industry-previews/finance.webp';
+import manufacturing from '../../assets/industry-previews/manufacturing.webp';
+import retail from '../../assets/industry-previews/retail.webp';
+
+const panels = [
+  {
+    slug: 'healthcare-life-sciences',
+    name: 'Healthcare & Life Sciences',
+    image: healthcare,
+    alt: 'Clinician reviewing a tablet in a consultation room',
+    summary: 'Connect care teams, patient records and daily operations through secure, integrated systems.',
+    capabilities: ['Care coordination', 'Health records', 'System integration'],
+    reference: { label: 'Project profile: Kareman', href: '/about/case-studies/kareman-care-management' },
+  },
+  {
+    slug: 'banking-fintech',
+    name: 'Banking & FinTech',
+    image: finance,
+    alt: 'Financial professional reviewing charts in a modern workspace',
+    summary: 'Bring onboarding, transactions and financial operations into clear, traceable workflows.',
+    capabilities: ['Customer onboarding', 'Payments', 'Reconciliation'],
+    reference: { label: 'Project profile: TraderG', href: '/about/case-studies/traderg-trading' },
+  },
+  {
+    slug: 'manufacturing',
+    name: 'Manufacturing',
+    image: manufacturing,
+    alt: 'Engineer inspecting robotic production equipment with a tablet',
+    summary: 'Connect machines, production data and the people responsible for keeping operations moving.',
+    capabilities: ['Connected assets', 'Production visibility', 'Automation'],
+    reference: { label: 'Explore Industrial IoT engineering', href: '/services/industrial-iot-industry-4-0' },
+  },
+  {
+    slug: 'retail-e-commerce',
+    name: 'Retail & E-commerce',
+    image: retail,
+    alt: 'Retail fulfilment worker scanning parcels beside product shelving',
+    summary: 'Keep storefronts, inventory and fulfilment working together across the customer journey.',
+    capabilities: ['Commerce', 'Inventory', 'Fulfilment'],
+    reference: { label: 'Project profile: BrewLab', href: '/about/case-studies/brewlab-commerce' },
+  },
+];
+---
+
+<div class="industry-showcase">
+  {panels.map((panel) => (
+    <article class="industry-panel">
+      <a
+        class="industry-panel-main"
+        href={withBase(`/about/industries/${panel.slug}`)}
+        aria-labelledby={`${panel.slug}-preview-title`}
+        aria-describedby={`${panel.slug}-preview-summary`}
+      >
+        <div class="industry-panel-image">
+          <Image
+            src={panel.image}
+            alt={panel.alt}
+            width={1200}
+            height={800}
+            widths={[480, 768, 1200]}
+            sizes="(min-width: 1200px) 552px, (min-width: 768px) calc((100vw - 4.5rem) / 2), calc(100vw - 2rem)"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="industry-panel-copy">
+          <h3 id={`${panel.slug}-preview-title`}>{panel.name}</h3>
+          <p id={`${panel.slug}-preview-summary`}>{panel.summary}</p>
+          <ul aria-label={`${panel.name} solution areas`}>
+            {panel.capabilities.map((capability) => (
+              <li>{capability}</li>
+            ))}
+          </ul>
+          <span class="industry-panel-action">
+            Explore industry{' '}
+            <svg
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="M4 12h15m-6-6 6 6-6 6" />
+            </svg>
+          </span>
+        </div>
+      </a>
+      <div class="industry-panel-reference">
+        <a href={withBase(panel.reference.href)}>{panel.reference.label}</a>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .industry-showcase {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .industry-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--ink);
+  }
+  .industry-panel-main {
+    display: block;
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
+  }
+  .industry-panel-main:focus-visible {
+    outline: 3px solid var(--axis);
+    outline-offset: -4px;
+    border-radius: 1rem;
+  }
+  .industry-panel-image {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--slate);
+  }
+  .industry-panel-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 220ms ease;
+  }
+  .industry-panel-main:is(:hover, :focus-visible) img {
+    transform: scale(1.025);
+  }
+  .industry-panel-copy {
+    padding: 1.4rem 1.4rem 1.1rem;
+  }
+  h3 {
+    color: var(--paper);
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+  }
+  p {
+    max-width: 58ch;
+    margin: 0.8rem 0 0;
+    color: var(--mist);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    border-radius: 0.35rem;
+    background: var(--void);
+    padding: 0.35rem 0.6rem;
+    color: var(--mist);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+  .industry-panel-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    margin-top: 0.7rem;
+    color: var(--axis);
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  .industry-panel-reference {
+    margin-inline: 1.4rem;
+    border-top: 1px solid var(--line);
+    padding: 0.65rem 0;
+  }
+  .industry-panel-reference a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--axis);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 768px) {
+    .industry-showcase {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .industry-panel-copy {
+      padding: 1.75rem 1.75rem 1.1rem;
+    }
+    .industry-panel-reference {
+      margin-inline: 1.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .industry-panel-image img {
+      transition: none;
+    }
+    .industry-panel-main:is(:hover, :focus-visible) img {
+      transform: none;
+    }
+  }
+</style>

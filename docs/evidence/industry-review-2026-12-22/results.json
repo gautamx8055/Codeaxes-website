@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "width": 320,
+      "columns": "288px",
+      "initialIndustryPhotoRequests": 0,
+      "imagesLoaded": 4,
+      "overflow": false,
+      "accessibleLinks": 9,
+      "axeViolations": 0
+    },
+    {
+      "width": 390,
+      "columns": "358px",
+      "initialIndustryPhotoRequests": 0,
+      "imagesLoaded": 4,
+      "overflow": false,
+      "accessibleLinks": 9,
+      "axeViolations": 0
+    },
+    {
+      "width": 768,
+      "columns": "336px 336px",
+      "initialIndustryPhotoRequests": 0,
+      "imagesLoaded": 4,
+      "overflow": false,
+      "accessibleLinks": 9,
+      "axeViolations": 0
+    },
+    {
+      "width": 1217,
+      "columns": "560px 560px",
+      "initialIndustryPhotoRequests": 0,
+      "imagesLoaded": 4,
+      "overflow": false,
+      "accessibleLinks": 9,
+      "axeViolations": 0
+    },
+    {
+      "width": 1440,
+      "columns": "560px 560px",
+      "initialIndustryPhotoRequests": 0,
+      "imagesLoaded": 4,
+      "overflow": false,
+      "accessibleLinks": 9,
+      "axeViolations": 0
+    }
+  ]
+}
