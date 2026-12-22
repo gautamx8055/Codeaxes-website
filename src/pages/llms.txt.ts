@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
     '# Codeaxes',
     '> Enterprise software engineering, AI, cybersecurity, digital transformation, and connected product development.',
     '',
-    `Contact: ${site.email}. Phone: ${site.phone}.`,
+    `Contact: ${site.email}.`,
     'Project scope, regulatory requirements, delivery capacity, and technology choices are confirmed during discovery. Technology listings do not establish vendor partnership or certification status.',
     '', '## Company and enquiries',
     `- [About Codeaxes](${absoluteUrl('/about')})`,

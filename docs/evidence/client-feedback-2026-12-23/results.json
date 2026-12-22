@@ -1,0 +1,767 @@
+{
+  "date": "2026-12-23",
+  "environment": "Local production build with headless Chromium; mocked lead delivery only",
+  "headers": 111,
+  "layout": [
+    {
+      "route": "/services/artificial-intelligence",
+      "width": 320,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "width": 390,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "width": 768,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "width": 960,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "width": 1217,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "width": 1440,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "width": 320,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "width": 390,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "width": 768,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "width": 960,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "width": 1217,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "width": 1440,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services/generative-ai-llm-engineering/rag-development",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "width": 320,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "width": 390,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "width": 768,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "width": 960,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "width": 1217,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "width": 1440,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries/healthcare-life-sciences",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/about/technologies/nextjs",
+      "width": 320,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies/nextjs",
+      "width": 390,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies/nextjs",
+      "width": 768,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies/nextjs",
+      "width": 960,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies/nextjs",
+      "width": 1217,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies/nextjs",
+      "width": 1440,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies/nextjs",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/services",
+      "width": 320,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services",
+      "width": 390,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services",
+      "width": 768,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services",
+      "width": 960,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services",
+      "width": 1217,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/services",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/about/industries",
+      "width": 320,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries",
+      "width": 390,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries",
+      "width": 768,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries",
+      "width": 960,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries",
+      "width": 1217,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries",
+      "width": 1440,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/industries",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/about/technologies",
+      "width": 320,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies",
+      "width": 390,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies",
+      "width": 768,
+      "overflow": false,
+      "beside": false,
+      "stacked": true,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies",
+      "width": 960,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies",
+      "width": 1217,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies",
+      "width": 1440,
+      "overflow": false,
+      "beside": true,
+      "stacked": false,
+      "duplicateIds": [],
+      "h1": 1,
+      "video": {
+        "src": "http://127.0.0.1:4324/media/engineering-signal.mp4",
+        "paused": false,
+        "error": null
+      },
+      "phoneLinks": 0
+    },
+    {
+      "route": "/about/technologies",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/about",
+      "violations": [],
+      "note": "Audit after scroll-reveal animation settled."
+    }
+  ],
+  "timing": {
+    "results": [
+      "Timed popup stays closed through 9,999 ms, opens after 10 seconds, preselects service, focuses form, supports Escape and does not reopen on the same page.",
+      "Desktop Contact Us navigates to the contact page with the form visible; no timed popup duplicates the contact form.",
+      "Mobile Contact Us navigates to the contact page.",
+      "Timed popup defers while typing, preserves sidebar input, and preselects the current industry.",
+      "Explicit enquiry popup still works and prevents a second timed popup.",
+      "Timed popup does not stack over the booking dialog.",
+      "Catalogue search typing defers the timed popup.",
+      "A successful lead stops the pending automatic popup.",
+      "Without JavaScript, contact navigation, native POST form and the still background remain available."
+    ],
+    "liveSubmissions": 0
+  },
+  "video": {
+    "results": [
+      "Muted inline loop plays; pause/resume control works; offscreen video pauses and resumes on return.",
+      "reduced-motion: no automatic video download; explicit Play works.",
+      "data-saver: no automatic video download; explicit Play works."
+    ],
+    "aboutAudit": []
+  },
+  "forms": {
+    "results": [
+      {
+        "route": "/services/artificial-intelligence",
+        "field": "service",
+        "value": "artificial-intelligence",
+        "validated": true,
+        "providerFailurePreserved": true,
+        "duplicatePrevented": true,
+        "successReset": true
+      },
+      {
+        "route": "/about/industries/healthcare-life-sciences",
+        "field": "industry",
+        "value": "healthcare-life-sciences",
+        "validated": true,
+        "providerFailurePreserved": true,
+        "duplicatePrevented": true,
+        "successReset": true
+      },
+      {
+        "route": "/services/generative-ai-llm-engineering/rag-development",
+        "field": "service",
+        "value": "generative-ai-llm-engineering",
+        "validated": true,
+        "providerFailurePreserved": true,
+        "duplicatePrevented": true,
+        "successReset": true
+      },
+      {
+        "route": "/about/technologies/nextjs",
+        "field": "technology",
+        "value": "Next.js",
+        "validated": true,
+        "providerFailurePreserved": true,
+        "duplicatePrevented": true,
+        "successReset": true
+      }
+    ],
+    "mockRequests": 8,
+    "liveSubmissions": 0
+  },
+  "lighthouse": {
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.8\u00a0s",
+      "largest-contentful-paint": "2.3\u00a0s",
+      "total-blocking-time": "10\u00a0ms",
+      "cumulative-layout-shift": "0"
+    }
+  },
+  "checks": [
+    "astro check: 190 files, no errors/warnings/hints",
+    "production build",
+    "111 headers: native forms, deferred video, unique IDs and one H1",
+    "no old company email or published telephone in built pages, including career applications",
+    "six engagement explanations visible on About and How We Work",
+    "49,884 internal links across 186 pages",
+    "header behavior",
+    "shared Formspree error/success/retry/native fallback",
+    "request safety",
+    "Vercel deployment build: static technology/industry/child-service pages, video asset, API routing and function startup"
+  ]
+}

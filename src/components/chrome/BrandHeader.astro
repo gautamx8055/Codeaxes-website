@@ -30,7 +30,7 @@ const active = (href: string) => href === currentHref;
       ) : <a href={item.href} class:list={['bh-nav-link', active(item.href) && 'is-current']} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
     <div class="bh-actions">
-      <a href={contactHref} class="bh-contact bh-desktop-contact" data-consultation-open={brand === 'codeaxes' || undefined} data-consultation-source="Header contact" aria-haspopup={brand === 'codeaxes' ? 'dialog' : undefined} aria-controls={brand === 'codeaxes' ? 'consultation-dialog' : undefined}><span>Contact Us</span></a>
+      <a href={contactHref} class="bh-contact bh-desktop-contact"><span>Contact Us</span></a>
       <a href={partner.href} class="bh-partner bh-desktop-partner" aria-label={partner.name}>
         <slot name="partner-mark" />
         <span>{partner.name}</span>
@@ -76,7 +76,7 @@ const active = (href: string) => href === currentHref;
           </div>}
         </div>
       ))}
-      <a href={contactHref} class="bh-contact bh-mobile-contact" data-consultation-open={brand === 'codeaxes' || undefined} data-consultation-source="Mobile header contact" aria-haspopup={brand === 'codeaxes' ? 'dialog' : undefined} aria-controls={brand === 'codeaxes' ? 'consultation-dialog' : undefined}><span>Contact Us</span></a>
+      <a href={contactHref} class="bh-contact bh-mobile-contact"><span>Contact Us</span></a>
       <a href={partner.href} class="bh-mobile-partner"><slot name="partner-label">{partner.name}</slot><span aria-hidden="true">↗</span></a>
     </nav>
   </div>

@@ -10,7 +10,6 @@ export function organizationGraph() {
     url: kxAbsolute("/"),
     description: site.defaultDescription,
     email: site.email,
-    telephone: site.phone,
     address: { '@type': 'PostalAddress', streetAddress: site.address.line1, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postal, addressCountry: site.address.countryCode },
     slogan: site.tagline,
     logo: kxAbsolute("/favicon.svg"),

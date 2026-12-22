@@ -1,8 +1,10 @@
 ---
 import ContactForm from './ContactForm.astro';
+type Props = { autoOpen?: boolean };
+const { autoOpen = false } = Astro.props;
 ---
 
-<dialog id="consultation-dialog" class="consultation-dialog" aria-labelledby="consultation-title" aria-describedby="consultation-description">
+<dialog id="consultation-dialog" class="consultation-dialog" aria-labelledby="consultation-title" aria-describedby="consultation-description" data-auto-enquiry={autoOpen || undefined}>
   <div class="consultation-header">
     <h2 id="consultation-title">Let’s discuss your project.</h2>
     <p id="consultation-description">Share the requirement. We’ll help you find a practical starting point.</p>

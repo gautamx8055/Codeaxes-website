@@ -64,7 +64,7 @@ const touchIcon = await getImage({ src: brandIcon, width: 180, height: 180, form
     <Header />
     <main id="main">{path !== '/' && path !== '/404' && <Breadcrumbs path={path} title={title} />}<slot /></main>
     <Footer />
-    <ConsultationDialog />
+    <ConsultationDialog autoOpen={index && !['/contact', '/book-consultation', '/booking/manage'].includes(path)} />
     <BookingDialog />
     <PrivacyChoices disableAnalytics={path === '/booking/manage'} />
     {path !== '/booking/manage' && <ChatWidget />}

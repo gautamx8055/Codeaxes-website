@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PageHero from '../../../components/ui/PageHero.astro';
+import EnquiryHero from '../../../components/ui/EnquiryHero.astro';
 import Section from '../../../components/ui/Section.astro';
-import Button from '../../../components/ui/Button.astro';
 import Accordion from '../../../components/ui/Accordion.astro';
 import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
 import CtaBand from '../../../components/ui/CtaBand.astro';
@@ -52,18 +51,7 @@ const schema = {
   path={path}
   jsonLd={[schema, faqSchema(faqs)]}
 >
-  <PageHero eyebrow={parent.name} title={item.name} body={item.summary} layout="rail">
-    <Button
-      slot="actions"
-      href={`/contact?service=${parent.slug}`}
-      data-consultation-requirement={`I’d like to discuss ${item.name.toLowerCase()}. `}
-    >
-      Discuss {item.name.toLowerCase()}
-    </Button>
-    <Button slot="actions" href={`/services/${parent.slug}`} variant="secondary">
-      Explore {parent.name}
-    </Button>
-  </PageHero>
+  <EnquiryHero kind="service" title={item.name} summary={item.summary} category={parent.name} service={parent.slug} slug={`${parent.slug}-${item.slug}`} secondary={{ href: `/services/${parent.slug}`, label: `Explore ${parent.name}` }} />
   <Section title="Start with the operating problem." tone="muted" kicker={item.challenge}>
     <div class="grid gap-8 md:grid-cols-2">
       <div>

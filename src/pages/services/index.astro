@@ -3,19 +3,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/ui/Section.astro';
 import ServiceCard from '../../components/ui/ServiceCard.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
-import PageHero from '../../components/ui/PageHero.astro';
+import EnquiryHero from '../../components/ui/EnquiryHero.astro';
 import CatalogueFilter from '../../components/ui/CatalogueFilter.astro';
-import Button from '../../components/ui/Button.astro';
 import { serviceGroups, getServicesByGroup } from '../../data/services';
 import { catalogueCounts } from '../../data/catalogue';
 import { site } from '../../data/site';
 ---
 
 <BaseLayout title="Services" description="Explore Codeaxes services across AI First, Product Engineering, Enterprise, Experience Design, Digital Engineering, and Advanced Engineering." path="/services">
-  <PageHero eyebrow="Services" title="Engineering across every axis." body={`${catalogueCounts.services} services. ${catalogueCounts.groups} connected disciplines. From intelligent software and enterprise platforms to the systems that connect the physical world.`} layout="rail">
-    <Button slot="actions" href="/contact">Book consultation</Button>
-    <Button slot="actions" href="/about/industries" variant="secondary">Explore industry solutions</Button>
-  </PageHero>
+  <EnquiryHero kind="service" category="Engineering services" title="Engineering across every axis." summary={`${catalogueCounts.services} services across ${catalogueCounts.groups} connected disciplines. From intelligent software and enterprise platforms to the systems that connect the physical world.`} secondary={{ href: '#ai-first', label: 'Explore our services' }} />
   <nav class="catalogue-jump" aria-label="Service groups">
     {serviceGroups.map((group, index) => <a href={`#${group.id}`}><span>{String(index + 1).padStart(2, '0')}</span>{group.name}</a>)}
   </nav>

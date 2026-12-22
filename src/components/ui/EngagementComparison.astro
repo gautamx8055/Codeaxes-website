@@ -1,72 +1,106 @@
 ---
-import { engagementModels } from '../../data/engagement-models';
+import { engagementModels } from "../../data/engagement-models";
 ---
 
 <div class="engagement-comparison">
   {engagementModels.map((model) => (
-    <details>
-      <summary>{model.name}</summary>
-      <div>
-        <p>{model.fit}</p>
+    <article class="engagement-model">
+      <header>
+        <h3>{model.name}</h3>
+        <p class="engagement-fit">
+          <strong>When it fits</strong>
+          {model.fit}
+        </p>
+      </header>
+      <div class="engagement-explanation">
+        <p>{model.overview}</p>
         <dl>
-          <dt>Team and collaboration</dt>
-          <dd>{model.team}</dd>
-          <dt>Commercial basis</dt>
-          <dd>{model.billing}</dd>
-          <dt>Responsibilities</dt>
-          <dd>{model.responsibility}</dd>
+          <div class="engagement-team">
+            <dt>Team and collaboration</dt>
+            <dd>{model.team}</dd>
+          </div>
+          <div>
+            <dt>Commercial basis</dt>
+            <dd>{model.billing}</dd>
+          </div>
+          <div>
+            <dt>Responsibilities</dt>
+            <dd>{model.responsibility}</dd>
+          </div>
         </dl>
       </div>
-    </details>
+    </article>
   ))}
 </div>
 <style>
   .engagement-comparison {
     display: grid;
-    gap: 1rem;
   }
-  details {
+  .engagement-model {
+    display: grid;
+    gap: 1.5rem;
     min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: 0.8rem;
-    background: var(--ink);
-  }
-  summary {
-    padding: 1.2rem;
-    color: var(--paper);
-    font-size: 1.15rem;
-    font-weight: 550;
-    cursor: pointer;
-  }
-  summary:focus-visible {
-    outline: 2px solid var(--axis);
-    outline-offset: 3px;
-  }
-  details > div {
     border-top: 1px solid var(--line);
-    padding: 1.2rem;
+    padding-block: 2rem;
+  }
+  .engagement-model:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    max-width: 20ch;
+    color: var(--paper);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.3;
+  }
+  .engagement-fit {
+    max-width: 34ch;
+    margin-top: 1.25rem;
     color: var(--mist);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1.8;
   }
-  p {
-    max-width: 65ch;
+  .engagement-fit strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--axis);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .engagement-explanation > p {
+    max-width: 72ch;
+    color: var(--paper);
+    font-size: 1rem;
+    line-height: 1.9;
   }
   dl {
-    margin-top: 1.25rem;
+    display: grid;
+    gap: 1.25rem 2rem;
+    margin-top: 1.75rem;
   }
   dt {
-    margin-top: 1rem;
     color: var(--paper);
-    font-weight: 550;
+    font-size: 0.88rem;
+    font-weight: 600;
   }
   dd {
-    margin-top: 0.3rem;
+    margin: 0.45rem 0 0;
+    color: var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.8;
   }
   @media (min-width: 760px) {
-    .engagement-comparison {
+    .engagement-model {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      gap: 3rem;
+      padding-block: 2.5rem;
+    }
+    dl {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
+    }
+    .engagement-team {
+      grid-column: 1 / -1;
     }
   }
 </style>

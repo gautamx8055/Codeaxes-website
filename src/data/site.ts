@@ -8,8 +8,7 @@ export const site = {
   tagline: 'Enterprise engineering. Intelligent systems.',
   url: siteUrl,
   locale: 'en_IN',
-  email: 'codeaxesonly@gmail.com',
-  phone: '+91 98991 24215',
+  email: 'gautam@codeaxes.com',
   address: {
     line1: 'No. 1 & 2, A1 Block',
     city: 'Kundanahalli',
@@ -46,7 +45,6 @@ export const organizationJsonLd = {
   url: site.url,
   description: site.tagline,
   email: site.email,
-  telephone: site.phone,
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.line1,

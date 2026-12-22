@@ -4,13 +4,12 @@ import ServiceOfferings from '../../components/ui/ServiceOfferings.astro';
 import ServiceBlueprint from '../../components/ui/ServiceBlueprint.astro';
 import ServiceSpecifics from '../../components/ui/ServiceSpecifics.astro';
 import blueprints from '../../data/service-blueprints.json';
-import PageHero from '../../components/ui/PageHero.astro';
+import EnquiryHero from '../../components/ui/EnquiryHero.astro';
 import Section from '../../components/ui/Section.astro';
 import Accordion from '../../components/ui/Accordion.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import Button from '../../components/ui/Button.astro';
 import ServiceCard from '../../components/ui/ServiceCard.astro';
-import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
 import TechnologyLogo from '../../components/ui/TechnologyLogo.astro';
 import CaseStudyCard from '../../components/ui/CaseStudyCard.astro';
 import { getService, services, serviceGroups, getServicesByGroup } from '../../data/services';
@@ -68,11 +67,7 @@ const jsonLd = {
 ---
 
 <BaseLayout title={service.name} description={service.summary} path={`/services/${service.slug}`} jsonLd={[jsonLd, faqSchema(faqs)]}>
-  <PageHero eyebrow={group.name} title={service.name} body={service.summary}>
-    <ServiceVisual kind={service.visual} />
-    <Button slot="actions" href={`/contact?service=${service.slug}`}>Discuss your project</Button>
-    <Button slot="actions" href={`/services#${group.id}`} variant="secondary">Explore {group.name}</Button>
-  </PageHero>
+  <EnquiryHero kind="service" title={service.name} summary={service.summary} category={group.name} service={service.slug} slug={service.slug} secondary={{ href: '#service-offerings', label: 'Explore the service' }} />
   <nav class="mx-auto flex max-w-6xl flex-wrap justify-center gap-3 px-5 pb-8" aria-label="Service page sections">{[['Our services','#service-offerings'],['Architecture and approach','#service-architecture'],['Project consultation',`/contact?service=${service.slug}`]].map(([label,href])=><a class="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-axis" href={withBase(href)}>{label}</a>)}</nav>
   {service.groupId === 'advanced-engineering' && <p class="mx-auto max-w-6xl border-y border-line px-5 py-6 text-sm leading-relaxed text-mist">Specialist engineering scope: feasibility, team capability, equipment, operating constraints, and assurance requirements must be reviewed before delivery is committed. Technology listings are not evidence of certification or a vendor partnership.</p>}
   <ServiceOfferings service={service} useCase={note.useCases[0]} />

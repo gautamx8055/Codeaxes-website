@@ -14,7 +14,6 @@ import { site } from '../data/site';
       <p class="contact-description">Tell us what needs to change. We’ll start with your users, systems, and business constraints.</p>
       <div class="contact-direct">
         <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>
       </div>
       <ol class="contact-next">
         <li><strong>Share the requirement.</strong><span>Describe the product, workflow, or operational challenge.</span></li>
@@ -50,5 +49,5 @@ import { site } from '../data/site';
   .contact-form-panel { min-width: 0; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--ink); padding: 1.5rem; scroll-margin-top: 7rem; }
   .contact-form-panel h2 { margin-bottom: 1.5rem; font-size: 1.4rem; font-weight: 550; letter-spacing: -0.035em; }
   @media (min-width: 960px) { .contact-hero { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 4rem; padding: 4rem 2rem 6rem; } .contact-form-panel { padding: 2rem; } .contact-intro { position: sticky; top: 8rem; } }
-  @media (max-width: 599px) { .contact-hero { padding-top: 2rem; gap: 2rem; } .contact-next, .contact-direct { display: none; } .contact-intro h1 { font-size: 2.3rem; max-width: 17ch; } .contact-description { margin-top: 1rem; font-size: 0.95rem; } .contact-form-panel { padding: 1.15rem; } }
+  @media (max-width: 599px) { .contact-hero { padding-top: 2rem; gap: 2rem; } .contact-next { display: none; } .contact-intro h1 { font-size: 2.3rem; max-width: 17ch; } .contact-description { margin-top: 1rem; font-size: 0.95rem; } .contact-form-panel { padding: 1.15rem; } }
 </style>

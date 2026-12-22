@@ -119,7 +119,7 @@ Content-Type: application/json
   "responsibilities": ["Ship production features", "Review architecture and quality gates"],
   "requirements": ["Shipped multi-tenant or regulated software", "Clear written communication"],
   "compensation": "Competitive, role-dependent",
-  "applyEmail": "codeaxesonly@gmail.com",
+  "applyEmail": "gautam@codeaxes.com",
   "status": "open"
 }
 ```

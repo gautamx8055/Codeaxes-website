@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/ui/PageHero.astro';
+import EnquiryHero from '../../components/ui/EnquiryHero.astro';
 import Section from '../../components/ui/Section.astro';
 import CtaBand from '../../components/ui/CtaBand.astro';
 import CatalogueFilter from '../../components/ui/CatalogueFilter.astro';
@@ -11,8 +11,8 @@ import { withBase } from '../../lib/seo';
 ---
 
 <BaseLayout title="Industry software development solutions" description={`Explore software, AI, and digital engineering applications across ${catalogueCounts.industries} industries, with sector-specific workflows, integrations, and delivery approaches.`} path="/about/industries">
-  <PageHero eyebrow="Industry solutions" title="Built for the world you operate in." body={`${catalogueCounts.industries} industries. Connected engineering practices. Explore the systems, platforms, and intelligent operations we can help you develop.`} layout="rail" />
-  <nav class="catalogue-jump" aria-label="Industry directory">
+  <EnquiryHero kind="industry" category="Industry solutions" title="Built for the world you operate in." summary={`Explore software, platforms and intelligent operations across ${catalogueCounts.industries} industries, shaped around the systems and workflows your team relies on.`} secondary={{ href: '#industry-directory', label: 'Explore industry solutions' }} />
+  <nav id="industry-directory" class="catalogue-jump" aria-label="Industry directory">
     {industries.map((industry) => <a href={`#${industry.slug}`}>{industry.name}</a>)}
     <a href="#cross-industry-practices">Cross-industry practices</a>
   </nav>

@@ -8,8 +8,6 @@ export const site = {
   url: ORIGIN,
   locale: "en",
   email: codeaxesSite.email,
-  phone: codeaxesSite.phone,
-  phoneHref: `tel:${codeaxesSite.phone.replace(/[^\d+]/g, "")}`,
   address: codeaxesSite.address,
   hours: codeaxesSite.hours,
   codeaxes: {

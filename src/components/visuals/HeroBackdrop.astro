@@ -1,0 +1,93 @@
+---
+import { Image } from "astro:assets";
+import poster from "../../assets/technology-hero/engineering-signal.webp";
+import { withBase } from "../../lib/seo";
+---
+
+<div class="hero-backdrop" data-hero-backdrop>
+  <div class="hero-backdrop-media" aria-hidden="true">
+    <Image
+      src={poster}
+      alt=""
+      width={1280}
+      height={720}
+      widths={[640, 1280]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <video
+      data-hero-video
+      data-src={withBase("/media/engineering-signal.mp4")}
+      preload="none"
+      muted
+      loop
+      playsinline
+      tabindex="-1"
+    ></video>
+  </div>
+  <button class="hero-video-toggle" type="button" data-hero-video-toggle hidden>
+    Play background video
+  </button>
+</div>
+<script>
+  import { initHeroVideos } from "./hero-video";
+  initHeroVideos();
+</script>
+<style>
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero-backdrop-media,
+  .hero-backdrop-media::after {
+    position: absolute;
+    inset: 0;
+  }
+  .hero-backdrop-media::after {
+    content: "";
+    background: linear-gradient(
+      90deg,
+      rgb(4 19 35 / 65%),
+      rgb(6 24 42 / 32%) 58%,
+      rgb(6 24 42 / 15%)
+    );
+  }
+  .hero-backdrop-media :is(img, video) {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  video {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  video.is-playing {
+    opacity: 1;
+  }
+  .hero-video-toggle {
+    position: absolute;
+    bottom: 1rem;
+    left: max(1rem, calc((100% - 76rem) / 2));
+    z-index: 1;
+    min-height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 0.45rem;
+    padding: 0.5rem 0.75rem;
+    color: #fff;
+    background: #102b49;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .hero-video-toggle[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    video {
+      transition: none;
+    }
+  }
+</style>
