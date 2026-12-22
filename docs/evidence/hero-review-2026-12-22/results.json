@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "width": 320,
+      "heading": {
+        "lines": 2,
+        "width": 288,
+        "font": "34.4px"
+      },
+      "positioning": {
+        "lines": 2,
+        "width": 288,
+        "font": "16px"
+      },
+      "description": {
+        "lines": 2,
+        "width": 288,
+        "font": "15.2px"
+      },
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "heading": {
+        "lines": 2,
+        "width": 358,
+        "font": "37.44px"
+      },
+      "positioning": {
+        "lines": 2,
+        "width": 358,
+        "font": "16px"
+      },
+      "description": {
+        "lines": 2,
+        "width": 358,
+        "font": "15.2px"
+      },
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "heading": {
+        "lines": 1,
+        "width": 704,
+        "font": "41.6px"
+      },
+      "positioning": {
+        "lines": 1,
+        "width": 704,
+        "font": "16px"
+      },
+      "description": {
+        "lines": 1,
+        "width": 704,
+        "font": "16px"
+      },
+      "overflow": false
+    },
+    {
+      "width": 960,
+      "heading": {
+        "lines": 1,
+        "width": 896,
+        "font": "46.08px"
+      },
+      "positioning": {
+        "lines": 1,
+        "width": 896,
+        "font": "16px"
+      },
+      "description": {
+        "lines": 1,
+        "width": 896,
+        "font": "16px"
+      },
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "heading": {
+        "lines": 1,
+        "width": 960,
+        "font": "49.152px"
+      },
+      "positioning": {
+        "lines": 1,
+        "width": 960,
+        "font": "16px"
+      },
+      "description": {
+        "lines": 1,
+        "width": 960,
+        "font": "16px"
+      },
+      "overflow": false
+    },
+    {
+      "width": 1217,
+      "heading": {
+        "lines": 1,
+        "width": 1153,
+        "font": "58.416px"
+      },
+      "positioning": {
+        "lines": 1,
+        "width": 1153,
+        "font": "16px"
+      },
+      "description": {
+        "lines": 1,
+        "width": 1153,
+        "font": "16px"
+      },
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "heading": {
+        "lines": 1,
+        "width": 1248,
+        "font": "69.12px"
+      },
+      "positioning": {
+        "lines": 1,
+        "width": 1248,
+        "font": "18.72px"
+      },
+      "description": {
+        "lines": 1,
+        "width": 1248,
+        "font": "16px"
+      },
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "heading": {
+        "lines": 1,
+        "width": 1248,
+        "font": "80px"
+      },
+      "positioning": {
+        "lines": 1,
+        "width": 1248,
+        "font": "19px"
+      },
+      "description": {
+        "lines": 1,
+        "width": 1248,
+        "font": "16px"
+      },
+      "overflow": false
+    }
+  ],
+  "initialState": "revealing",
+  "bookingPopup": true,
+  "textZoom": true,
+  "axeViolations": 0
+}

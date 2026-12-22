@@ -3,18 +3,19 @@ import { site } from '../../data/site';
 import Button from '../ui/Button.astro';
 
 const heading = 'Build what the next decade runs on.';
-const positioning = 'Enterprise software engineering, AI, cybersecurity, and digital transformation for the systems your business runs on.';
+const positioning = 'Enterprise software, AI and secure digital platforms.';
 ---
 
 <section class="hero-sequence" data-hero-sequence aria-label="Introduction">
   <div class="hero-stage mission-hero" data-hero data-hero-stage>
     <div class="hero-content" data-hero-content>
       <p class="hero-tagline kicker" data-hero-step="tagline">{site.tagline}</p>
-      <div class="hero-primary" data-hero-heading><h1 class="hero-heading headline-beam font-display">{heading}</h1><p class="hero-positioning">{positioning}</p></div>
-      <div class="hero-primary-reserve" aria-hidden="true"><p class="hero-heading">{heading}</p><p class="hero-positioning">{positioning}</p></div>
-      <p class="hero-description" data-hero-step="description">
-        From discovery and architecture to integration, delivery, and ongoing operations. One connected engineering team.
-      </p>
+      <div class="hero-primary" data-hero-heading><h1 class="hero-heading headline-beam font-display">{heading}</h1></div>
+      <div class="hero-primary-reserve" aria-hidden="true"><p class="hero-heading">{heading}</p></div>
+      <div class="hero-support" data-hero-step="description">
+        <p class="hero-positioning">{positioning}</p>
+        <p class="hero-description">From discovery to delivery, one connected engineering team.</p>
+      </div>
       <div class="hero-actions" data-hero-step="actions">
         <Button href={site.cta.primary.href} class="w-full sm:w-auto">{site.cta.primary.label}</Button>
         <Button href={site.cta.secondary.href} variant="secondary" class="w-full sm:w-auto">{site.cta.secondary.label}</Button>
@@ -34,7 +35,7 @@ const positioning = 'Enterprise software engineering, AI, cybersecurity, and dig
 </script>
 
 <style>
-  .hero-sequence { position: relative; }
+  .hero-sequence { --hero-content-width: 78rem; position: relative; }
 
   .hero-stage {
     --hero-gutter: 1rem;
@@ -45,7 +46,7 @@ const positioning = 'Enterprise software engineering, AI, cybersecurity, and dig
   }
 
   .hero-content {
-    width: min(100%, 64rem);
+    width: min(100%, var(--hero-content-width));
     margin-inline: auto;
     text-align: center;
   }
@@ -61,20 +62,20 @@ const positioning = 'Enterprise software engineering, AI, cybersecurity, and dig
     padding-bottom: 0.14em;
     font-family: var(--font-display);
     color: var(--paper);
-    font-size: clamp(2.7rem, 6.2vw, 5.5rem);
+    font-size: clamp(2.6rem, 4.8vw, 5rem);
     font-weight: 500;
     letter-spacing: -0.05em;
-    line-height: 1.2;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
   .hero-primary { transform: translate3d(0, var(--hero-heading-shift, 0px), 0); }
-  .hero-positioning { max-width: 48rem; margin: 1.2rem auto 0; color: var(--mist); font-size: clamp(1rem, 1.65vw, 1.2rem); line-height: 1.65; text-wrap: balance; }
+  .hero-support { margin-top: 1.5rem; }
+  .hero-positioning { margin: 0; color: var(--mist); font-size: clamp(1rem, 1.3vw, 1.1875rem); line-height: 1.65; text-wrap: balance; }
   .hero-primary-reserve { display: none; }
 
   .hero-description {
-    max-width: 36rem;
-    margin: 1.5rem auto 0;
+    margin: 0.5rem auto 0;
     color: var(--mist);
     font-size: 1rem;
     line-height: 1.7;
@@ -110,14 +111,15 @@ const positioning = 'Enterprise software engineering, AI, cybersecurity, and dig
   @media (min-width: 640px) {
     .hero-stage { --hero-gutter: 2rem; }
     .hero-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
-    .hero-description { font-size: 1.125rem; }
+    .hero-description { font-size: 1rem; }
   }
 
   @media (max-width: 479px) {
     .hero-stage { padding-top: calc(var(--brand-header-height) + 1rem); padding-bottom: 2rem; }
     .hero-tagline { margin-bottom: 1rem; font-size: 0.65rem; }
-    .hero-heading { font-size: clamp(2.4rem, 10.8vw, 2.85rem); }
-    .hero-description { margin-top: 1.25rem; font-size: 0.95rem; line-height: 1.65; }
+    .hero-heading { font-size: clamp(2.15rem, 9.6vw, 2.6rem); }
+    .hero-support { margin-top: 1.25rem; }
+    .hero-description { font-size: 0.95rem; line-height: 1.65; }
     .hero-actions { margin-top: 1.5rem; }
   }
 </style>
@@ -172,7 +174,7 @@ const positioning = 'Enterprise software engineering, AI, cybersecurity, and dig
 
   html[data-hero-intro='pending'] [data-hero-content] { position: static; }
 
-  /* Reserve the heading and description together before scroll setup arrives. */
+  /* Reserve the same headline size before scroll setup arrives. */
   html[data-hero-intro='pending'] .hero-primary-reserve {
     display: block;
     visibility: hidden;
@@ -182,7 +184,7 @@ const positioning = 'Enterprise software engineering, AI, cybersecurity, and dig
     position: absolute;
     top: 50%;
     left: 50%;
-    width: min(calc(100% - var(--hero-gutter) - var(--hero-gutter)), 64rem);
+    width: min(calc(100% - var(--hero-gutter) - var(--hero-gutter)), var(--hero-content-width));
     transform: translate(-50%, -50%);
   }
 
