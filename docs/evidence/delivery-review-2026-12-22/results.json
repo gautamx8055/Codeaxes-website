@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "width": 320,
+      "oneDeliverySection": true,
+      "tabs": 7,
+      "keyboard": true,
+      "nextPrevious": true,
+      "reducedMotion": true,
+      "logos": 10,
+      "logoProjectLinks": 0,
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "oneDeliverySection": true,
+      "tabs": 7,
+      "keyboard": true,
+      "nextPrevious": true,
+      "reducedMotion": true,
+      "logos": 10,
+      "logoProjectLinks": 0,
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "oneDeliverySection": true,
+      "tabs": 7,
+      "keyboard": true,
+      "nextPrevious": true,
+      "reducedMotion": true,
+      "logos": 10,
+      "logoProjectLinks": 0,
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "width": 1217,
+      "oneDeliverySection": true,
+      "tabs": 7,
+      "keyboard": true,
+      "nextPrevious": true,
+      "reducedMotion": true,
+      "logos": 10,
+      "logoProjectLinks": 0,
+      "axeViolations": 0,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "oneDeliverySection": true,
+      "tabs": 7,
+      "keyboard": true,
+      "nextPrevious": true,
+      "reducedMotion": true,
+      "logos": 10,
+      "logoProjectLinks": 0,
+      "axeViolations": 0,
+      "overflow": false
+    }
+  ],
+  "entryAndSelectionAnimation": true,
+  "rapidSelection": true,
+  "noJavaScriptStages": 7
+}

@@ -1,358 +1,405 @@
 ---
-import { deliveryProcess } from '../../data/process';
-
-const glyphs = [
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 8v8l8 5 8-5V8l-8-5z"/><path d="M12 12 4 8"/><path d="m12 12 8-4"/><path d="M12 12v9"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7M17.5 14v7"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M8 20V9l4-3 4 3v11"/><path d="M10 13h4"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11 4 16l5 5"/><path d="M4 16h10a6 6 0 0 0 0-12H9"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19h14"/><path d="M7 19 12 5l5 14"/><path d="M9.2 13h5.6"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 1 0 7.1-7.95"/><path d="M12 8v4l3 2"/></svg>',
-];
+import { deliveryProcess, deliveryStageDetails } from '../../data/process';
+import { withBase } from '../../lib/seo';
 ---
 
-<div class="process-board">
-  <ol class="process-track" aria-hidden="true">
-    {
-      deliveryProcess.map((step, index) => (
-        <li>
-          <span>{String(index + 1).padStart(2, '0')}</span>
-          {step.title}
-        </li>
-      ))
-    }
-  </ol>
-
-  <ol class="process-spine" data-reveal-stagger aria-label="Delivery process">
-    {
-      deliveryProcess.map((step, index) => {
-        const next = deliveryProcess[index + 1];
-        return (
-          <li class="process-station">
-            <div class="process-rail">
-              <div class="process-node">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-              </div>
-            </div>
-            <article class="process-card">
-              <div class="process-card-head">
-                <span class="process-glyph" set:html={glyphs[index]} />
-                <p class="process-step">Step {String(index + 1).padStart(2, '0')} of {String(deliveryProcess.length).padStart(2, '0')}</p>
-              </div>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-              {next ? (
-                <p class="process-next">
-                  Next <span>{next.title}</span>
-                </p>
-              ) : (
-                <p class="process-next is-last">Sequence complete</p>
-              )}
-            </article>
-          </li>
-        );
-      })
-    }
-  </ol>
+<div class="delivery-journey" data-delivery-journey>
+  <div class="journey-tabs" data-journey-tabs aria-label="Delivery stages" hidden>
+    {deliveryProcess.map((step, index) => (
+      <button
+        type="button"
+        id={`delivery-tab-${step.id}`}
+        data-journey-tab
+        aria-controls={`delivery-panel-${step.id}`}
+      >
+        <span class="journey-step-number" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span>{step.title}</span>
+      </button>
+    ))}
+  </div>
+  <div class="journey-meter" data-journey-meter aria-hidden="true" hidden>
+    <span></span>
+  </div>
+  <div class="journey-panels">
+    {deliveryProcess.map((step, index) => (
+      <article
+        class="journey-panel"
+        id={`delivery-panel-${step.id}`}
+        data-journey-panel
+        aria-labelledby={`delivery-title-${step.id}`}
+      >
+        <div class="journey-story">
+          <p class="journey-stage">
+            Stage {String(index + 1).padStart(2, '0')} of {String(deliveryProcess.length).padStart(2, '0')}
+          </p>
+          <h3 id={`delivery-title-${step.id}`}>{step.title}</h3>
+          <p class="journey-description">{step.body}</p>
+          <div class="journey-collaboration">
+            <h4>Working with your team</h4>
+            <p>{deliveryStageDetails[step.id].collaboration}</p>
+          </div>
+        </div>
+        <div class="journey-outputs">
+          <h4>What this stage produces</h4>
+          <ul>
+            {deliveryStageDetails[step.id].outputs.map((output) => (
+              <li>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 4 4 10-10" />
+                </svg>
+                <span>{output}</span>
+              </li>
+            ))}
+          </ul>
+          <p>Outputs and acceptance criteria are agreed for your project.</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="journey-controls" data-journey-controls hidden>
+    <p data-journey-counter>Stage 1 of {deliveryProcess.length}</p>
+    <div>
+      <button type="button" data-journey-prev aria-label="Previous delivery stage">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M20 12H5m6-6-6 6 6 6" />
+        </svg>
+        Previous
+      </button>
+      <button type="button" data-journey-next aria-label="Next delivery stage">
+        Next stage
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M4 12h15m-6-6 6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="journey-engagement" id="engagement">
+    <div>
+      <h3>A working model that fits.</h3>
+      <p>
+        Fixed-scope projects, hourly engineering or a dedicated team. Scope, timing and support are agreed
+        during discovery.
+      </p>
+    </div>
+    <a href={withBase('/about/how-we-work#engagement-models')}>
+      Compare engagement models
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M4 12h15m-6-6 6 6-6 6" />
+      </svg>
+    </a>
+  </div>
 </div>
-
+<script>
+  import { initDeliveryJourney } from './delivery-journey';
+  document.querySelectorAll<HTMLElement>('[data-delivery-journey]').forEach(initDeliveryJourney);
+</script>
 <style>
-  .process-board {
-    position: relative;
+  .delivery-journey {
+    --journey-progress: 0.142857;
+    min-width: 0;
   }
-
-  .process-track {
+  .delivery-journey [hidden] {
+    display: none !important;
+  }
+  .journey-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    padding-bottom: 1.15rem;
-    margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--color-line);
+    gap: 0.65rem;
+    overflow-x: auto;
+    padding: 0.3rem 0.2rem 1rem;
+    scrollbar-width: thin;
+    scroll-padding-inline: 0.2rem;
   }
-
-  .process-track li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+  .journey-tabs button {
+    display: flex;
     flex: 0 0 auto;
-    padding: 0.45rem 0.8rem 0.45rem 0.45rem;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--color-ink) 88%, transparent);
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-paper);
-  }
-
-  .process-track li span {
-    display: grid;
-    place-items: center;
-    width: 1.7rem;
-    height: 1.7rem;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--color-axis) 16%, transparent);
-    color: var(--color-axis);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-  }
-
-  .process-track li:nth-child(2) span,
-  .process-track li:nth-child(5) span { color: var(--color-signal); background: color-mix(in oklab, var(--color-signal) 16%, transparent); }
-  .process-track li:nth-child(3) span,
-  .process-track li:nth-child(6) span { color: var(--color-pulse); background: color-mix(in oklab, var(--color-pulse) 16%, transparent); }
-
-  .process-spine {
-    --rail: 3.1rem;
-    position: relative;
-    display: grid;
-    gap: 1.15rem;
-  }
-
-  .process-spine::before {
-    content: '';
-    position: absolute;
-    left: calc(var(--rail) / 2);
-    top: 1.7rem;
-    bottom: 1.7rem;
-    width: 2px;
-    margin-left: -1px;
-    background: linear-gradient(180deg, var(--color-axis), var(--color-signal), var(--color-pulse));
-    opacity: 0.9;
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-
-  .process-spine.is-inview::before {
-    transform: scaleY(1);
-  }
-
-  .process-station {
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--rail) minmax(0, 1fr);
-    gap: 1rem;
-    align-items: start;
-  }
-
-  .process-rail {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    width: var(--rail);
-    place-items: center;
-    place-self: center;
-  }
-
-  .process-node {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    width: var(--rail);
-    height: var(--rail);
-    place-items: center;
-    border-radius: 999px;
-    border: 1px solid color-mix(in oklab, var(--color-axis) 50%, var(--color-line));
-    background: var(--color-ink);
-    box-shadow: 0 0 0 6px var(--color-void), 0 0 22px color-mix(in oklab, var(--color-axis) 22%, transparent);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-axis);
-  }
-
-  .process-card {
-    border: 1px solid var(--color-line);
-    border-radius: 1.2rem;
-    background:
-      linear-gradient(180deg, color-mix(in oklab, var(--color-axis) 8%, transparent), transparent 38%),
-      color-mix(in oklab, var(--color-ink) 92%, transparent);
-    padding: 1.05rem 1.15rem 1.1rem;
-    transition:
-      border-color 0.35s ease,
-      transform 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-
-  .process-station:hover .process-card {
-    border-color: color-mix(in oklab, var(--color-axis) 48%, var(--color-line));
-    box-shadow: var(--shadow-glow);
-    transform: translateY(-2px);
-  }
-
-  .process-card-head {
-    display: flex;
+    min-height: 4.75rem;
     align-items: center;
     gap: 0.65rem;
-    margin-bottom: 0.45rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--ink);
+    color: var(--mist);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition:
+      background-color 180ms,
+      border-color 180ms,
+      color 180ms;
   }
-
-  .process-glyph {
+  .journey-step-number {
     display: grid;
-    width: 1.7rem;
-    height: 1.7rem;
+    width: 1.85rem;
+    height: 1.85rem;
+    flex-shrink: 0;
     place-items: center;
-    color: var(--color-axis);
-  }
-
-  .process-glyph :global(svg) {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-
-  .process-step {
-    margin: 0;
-    font-family: var(--font-display);
+    border: 1px solid var(--line);
+    border-radius: 50%;
     font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-axis);
+    font-variant-numeric: tabular-nums;
   }
-
-  .process-card h3 {
+  .journey-tabs button[aria-selected='true'] {
+    border-color: var(--axis);
+    background: var(--axis);
+    color: white;
+  }
+  .journey-tabs button[aria-selected='true'] .journey-step-number {
+    border-color: rgb(255 255 255 / 50%);
+  }
+  .journey-tabs button[data-complete] .journey-step-number {
+    border-color: var(--signal);
+    background: #edf6ef;
+    color: var(--signal);
+  }
+  .journey-tabs button:hover {
+    border-color: var(--axis);
+  }
+  .journey-meter {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--line);
+    margin-bottom: 1.5rem;
+  }
+  .journey-meter span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--axis);
+    transform: scaleX(var(--journey-progress));
+    transform-origin: left;
+    transition: transform 320ms ease;
+  }
+  .journey-panels {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .journey-panel {
+    display: grid;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--ink);
+  }
+  .journey-story {
+    padding: 1.5rem;
+  }
+  .journey-stage {
     margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--color-paper);
+    color: var(--axis);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
   }
-
-  @media (min-width: 640px) {
-    .process-card h3 {
-      font-size: 1.7rem;
-    }
+  .journey-story h3 {
+    margin: 0.7rem 0 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
   }
-
-  .process-card > p {
-    margin: 0.5rem 0 0;
-    color: var(--color-mist);
+  .journey-description {
+    max-width: 52ch;
+    margin: 1rem 0 0;
+    color: var(--mist);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  .journey-collaboration {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  h4 {
     font-size: 0.95rem;
-    line-height: 1.55;
-  }
-
-  .process-next {
-    margin: 0.85rem 0 0;
-    font-family: var(--font-display);
-    font-size: 0.74rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-mist);
+    letter-spacing: -0.01em;
   }
-
-  .process-next span {
-    color: var(--color-paper);
+  .journey-collaboration p {
+    margin: 0.4rem 0 0;
+    color: var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.75;
   }
-
-  .process-next.is-last {
-    color: var(--color-signal);
+  .journey-outputs {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #173b65;
+    color: white;
+    padding: 1.5rem;
   }
-
-  .process-station:nth-child(2) .process-node,
-  .process-station:nth-child(5) .process-node,
-  .process-station:nth-child(2) .process-step,
-  .process-station:nth-child(5) .process-step,
-  .process-station:nth-child(2) .process-glyph,
-  .process-station:nth-child(5) .process-glyph {
-    color: var(--color-signal);
+  .journey-outputs h4 {
+    font-size: 1.1rem;
   }
-
-  .process-station:nth-child(2) .process-node,
-  .process-station:nth-child(5) .process-node {
-    border-color: color-mix(in oklab, var(--color-signal) 55%, var(--color-line));
-    box-shadow: 0 0 0 6px var(--color-void), 0 0 22px color-mix(in oklab, var(--color-signal) 20%, transparent);
+  .journey-outputs ul {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
   }
-
-  .process-station:nth-child(3) .process-node,
-  .process-station:nth-child(6) .process-node,
-  .process-station:nth-child(3) .process-step,
-  .process-station:nth-child(6) .process-step,
-  .process-station:nth-child(3) .process-glyph,
-  .process-station:nth-child(6) .process-glyph {
-    color: var(--color-pulse);
+  .journey-outputs li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 1.05rem;
+    line-height: 1.6;
   }
-
-  .process-station:nth-child(3) .process-node,
-  .process-station:nth-child(6) .process-node {
-    border-color: color-mix(in oklab, var(--color-pulse) 55%, var(--color-line));
-    box-shadow: 0 0 0 6px var(--color-void), 0 0 22px color-mix(in oklab, var(--color-pulse) 20%, transparent);
+  .journey-outputs svg {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    color: #c1e2d1;
   }
-
-  .process-station:nth-child(2) .process-card,
-  .process-station:nth-child(5) .process-card {
-    background:
-      linear-gradient(180deg, color-mix(in oklab, var(--color-signal) 8%, transparent), transparent 38%),
-      color-mix(in oklab, var(--color-ink) 92%, transparent);
+  .journey-outputs > p {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(255 255 255 / 25%);
+    color: #d0deed;
+    font-size: 0.83rem;
+    line-height: 1.7;
   }
-
-  .process-station:nth-child(3) .process-card,
-  .process-station:nth-child(6) .process-card {
-    background:
-      linear-gradient(180deg, color-mix(in oklab, var(--color-pulse) 8%, transparent), transparent 38%),
-      color-mix(in oklab, var(--color-ink) 92%, transparent);
+  .journey-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-top: 1rem;
   }
-
-  @media (min-width: 900px) {
-    .process-track {
-      justify-content: flex-start;
+  .journey-controls > p {
+    color: var(--mist);
+    font-size: 0.85rem;
+  }
+  .journey-controls > div {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .journey-controls button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .journey-controls button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .journey-controls button:not(:disabled):hover {
+    border-color: var(--axis);
+    color: var(--axis);
+  }
+  .journey-engagement {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 7rem;
+  }
+  .journey-engagement h3 {
+    font-size: 1.25rem;
+    font-weight: 550;
+    letter-spacing: -0.03em;
+  }
+  .journey-engagement p {
+    max-width: 66ch;
+    margin: 0.6rem 0 0;
+    color: var(--mist);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+  .journey-engagement a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    color: var(--axis);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (min-width: 760px) {
+    .journey-panel {
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 23rem;
     }
-
-    .process-spine {
-      --rail: 3.45rem;
-      gap: 0.4rem;
+    .journey-story,
+    .journey-outputs {
+      padding: 2rem;
     }
-
-    .process-spine::before {
-      left: 50%;
-      margin-left: -1px;
-    }
-
-    .process-station {
-      grid-template-columns: minmax(0, 1fr) var(--rail) minmax(0, 1fr);
-      align-items: center;
-      justify-items: stretch;
-      gap: 1.35rem;
-    }
-
-    .process-rail {
-      grid-column: 2;
-      grid-row: 1;
-      width: var(--rail);
-      height: var(--rail);
-      place-self: center;
-    }
-
-    .process-station:nth-child(odd) .process-card {
-      grid-column: 1;
-      grid-row: 1;
-      text-align: right;
-    }
-
-    .process-station:nth-child(even) .process-card {
-      grid-column: 3;
-      grid-row: 1;
-    }
-
-    .process-station:nth-child(odd) .process-card-head {
-      justify-content: flex-end;
+    .journey-engagement {
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
     }
   }
-
+  @media (min-width: 1050px) {
+    .journey-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    .journey-tabs button {
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.9rem 0.5rem;
+      gap: 0.55rem;
+    }
+  }
+  @media (max-width: 359px) {
+    .journey-controls {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .process-spine::before,
-    .process-station:hover .process-card {
-      transform: none;
+    .journey-tabs button,
+    .journey-meter span {
+      transition: none;
     }
   }
 </style>

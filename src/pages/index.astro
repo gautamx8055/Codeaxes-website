@@ -20,7 +20,6 @@ import CoverFace from '../components/ui/CoverFace.astro';
 import AffiliationStrip from '../components/ui/AffiliationStrip.astro';
 import ClientLogoStrip from '../components/ui/ClientLogoStrip.astro';
 import ProcessTimeline from '../components/ui/ProcessTimeline.astro';
-import EngagementOverview from '../components/ui/EngagementOverview.astro';
 import CaseStudyCard from '../components/ui/CaseStudyCard.astro';
 import ComplianceBand from '../components/ui/ComplianceBand.astro';
 import IndustryShowcase from '../components/ui/IndustryShowcase.astro';
@@ -106,12 +105,8 @@ import TechnologyLogo from '../components/ui/TechnologyLogo.astro';
   <ComplianceBand />
   <div class="mx-auto flex max-w-6xl flex-wrap gap-6 px-6 py-6"><a class="inline-flex min-h-11 items-center text-axis underline" href={withBase('/about/security-compliance')}>Security and compliance approach</a><a class="inline-flex min-h-11 items-center text-axis underline" href={withBase('/about/how-we-work')}>Delivery and engagement models</a></div>
 
-  <Section id="process" index="04" tone="muted" eyebrow="Delivery" title="Discover through scale." kicker="A real sequence. We do not skip Test to make a launch date look pretty." split>
+  <Section id="process" tone="muted" eyebrow="How we work" title="A clear path to delivery." kicker="Explore each stage, the outputs it produces and how we work with your team.">
     <ProcessTimeline />
-  </Section>
-
-  <Section id="engagement" index="05" tone="ink" eyebrow="Working together" title="Clear terms. A team built around the work." kicker="Choose a commercial model, understand the phases, and agree on support before the first sprint." split>
-    <EngagementOverview />
   </Section>
 
   {clientLogos.length > 0 && <ClientLogoStrip clients={clientLogos} />}
