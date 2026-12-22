@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-23",
+  "environment": "Local production build served by Node adapter; Lighthouse mobile emulation",
+  "technologyRoutes": 42,
+  "layout": [
+    {
+      "route": "nextjs",
+      "width": 320,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "nextjs",
+      "width": 390,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "nextjs",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "nextjs",
+      "width": 960,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "nextjs",
+      "width": 1217,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "nextjs",
+      "width": 1440,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "nextjs",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "google-cloud",
+      "width": 320,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "google-cloud",
+      "width": 390,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "google-cloud",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "google-cloud",
+      "width": 960,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "google-cloud",
+      "width": 1217,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "google-cloud",
+      "width": 1440,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "google-cloud",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "react-native",
+      "width": 320,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "react-native",
+      "width": 390,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "react-native",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "react-native",
+      "width": 960,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "react-native",
+      "width": 1217,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "react-native",
+      "width": 1440,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "react-native",
+      "violations": [],
+      "pageErrors": []
+    },
+    {
+      "route": "catalogue",
+      "width": 320,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "catalogue",
+      "width": 390,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "catalogue",
+      "width": 768,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": false,
+      "stacked": true,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "catalogue",
+      "width": 960,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "catalogue",
+      "width": 1217,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "catalogue",
+      "width": 1440,
+      "overflow": false,
+      "h1": 1,
+      "duplicateIds": [],
+      "beside": true,
+      "stacked": false,
+      "imageLoaded": true,
+      "imageBytes": 47518
+    },
+    {
+      "route": "catalogue",
+      "violations": [],
+      "pageErrors": []
+    }
+  ],
+  "forms": {
+    "checked": [
+      "required fields, focus and consent",
+      "optional phone validation",
+      "technology/source/page context",
+      "server failure preserves input",
+      "provider field errors",
+      "duplicate pending prevention",
+      "success resets visible values and preserves technology",
+      "consultation modal retained",
+      "catalogue anchor",
+      "existing full contact form",
+      "native POST fallback without JavaScript"
+    ],
+    "mockRequests": 4,
+    "liveSubmissions": 0
+  },
+  "lighthouse": {
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.7\u00a0s",
+      "largest-contentful-paint": "2.3\u00a0s",
+      "total-blocking-time": "10\u00a0ms",
+      "cumulative-layout-shift": "0"
+    },
+    "lcpDiscovery": 1
+  },
+  "checks": [
+    "astro check: 185 files, 0 errors/warnings/hints",
+    "production build",
+    "catalogue: 49,813 links across 186 pages",
+    "header behavior",
+    "shared Formspree handling and native technology POST fallback",
+    "request safety",
+    "Vercel deployment build and packaged static pages/assets/function startup"
+  ]
+}

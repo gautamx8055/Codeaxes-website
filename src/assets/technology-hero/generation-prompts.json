@@ -1,0 +1,8 @@
+{
+  "created": "2026-12-22",
+  "tool": "Built-in image_gen",
+  "purpose": "Technology-page header background; illustrative workspace, not client imagery.",
+  "asset": "src/assets/technology-hero/engineering-workspace.webp",
+  "generationPrompt": "Use case: photorealistic-natural. Asset type: wide website header background for an enterprise software engineering technology catalogue. Create one original landscape image, 16:9 aspect ratio. Scene: an immaculate contemporary software-engineering workspace at dusk, an angled workstation with a wide monitor and keyboard in the middle-to-lower part of the frame, and softly out-of-focus server cabinets and glass architecture creating depth. Screen content should be abstract, defocused and entirely unreadable. Restrained deep navy, steel blue and teal lighting, realistic materials, cinematic but calm, premium editorial photography. Composition: dark uncluttered upper-left and centre-left areas so large white website headings can be placed over the image, subtle recognizable engineering details toward the lower third and far right. The image should work as a background behind a split layout with a white enquiry form on the right. No people, no logos, no text, no readable code, no charts with labels, no watermarks, no neon fantasy or floating holographic interfaces. This is illustrative technology imagery, not a client project photograph.",
+  "editPrompt": "Remove only the tiny white brand/lettering mark from the lower bezel of the large monitor. Make that bezel uniformly dark and unbranded. Preserve the entire scene, composition, colors, lighting, furniture, screen blur, server racks and all other details exactly. Do not add any text, logo or watermark."
+}

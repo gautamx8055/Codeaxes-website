@@ -4,119 +4,338 @@ import { industries } from '../../data/industries';
 import { site } from '../../data/site';
 import { withBase, absoluteUrl } from '../../lib/seo';
 import { FORMSPREE_ENDPOINT } from '../../lib/formspree';
-type Props = { prefix?: string; source?: string; consultation?: boolean };
-const { prefix = '', source = 'Contact page', consultation = false } = Astro.props;
-const fieldId = (name: string) => prefix ? `${prefix}-${name}` : name;
+type Props = {
+  prefix?: string;
+  source?: string;
+  consultation?: boolean;
+  variant?: 'full' | 'technology';
+  technology?: string;
+};
+const {
+  prefix = '',
+  source = 'Contact page',
+  consultation = false,
+  variant = 'full',
+  technology,
+} = Astro.props;
+const compact = variant === 'technology';
+const interest = technology || 'Technology selection';
+const fieldId = (name: string) => (prefix ? `${prefix}-${name}` : name);
 ---
 
-<form class="enquiry-form" data-contact-form data-consultation-form={consultation || undefined} data-fallback-email={site.email} action={FORMSPREE_ENDPOINT} method="POST">
+<form
+  class:list={['enquiry-form', compact && 'is-compact']}
+  data-contact-form
+  data-technology-enquiry={compact || undefined}
+  data-consultation-form={consultation || undefined}
+  data-fallback-email={site.email}
+  action={FORMSPREE_ENDPOINT}
+  method="POST"
+>
   <input type="hidden" name="brand" value="Codeaxes" />
-  <input type="hidden" name="form_type" value={consultation ? 'Consultation request' : 'Project enquiry'} />
-  <input type="hidden" name="subject" value={consultation ? 'Codeaxes consultation request' : 'Codeaxes project enquiry'} />
+  <input
+    type="hidden"
+    name="form_type"
+    value={compact ? 'Technology enquiry' : consultation ? 'Consultation request' : 'Project enquiry'}
+  />
+  <input
+    type="hidden"
+    name="subject"
+    value={
+      compact
+        ? `Codeaxes technology enquiry: ${interest}`
+        : consultation
+          ? 'Codeaxes consultation request'
+          : 'Codeaxes project enquiry'
+    }
+  />
   <input type="hidden" name="lead_source" value={source} />
   <input type="hidden" name="landing_page" value={absoluteUrl(Astro.url.pathname)} />
   <input type="hidden" name="page_path" value={Astro.url.pathname} />
+  {compact && (
+    <>
+      <input type="hidden" name="technology" value={interest} />
+      <input type="hidden" name="industry" value="not-sure" />
+      <input type="hidden" name="service" value="not-sure" />
+      <input type="hidden" name="timeline" value="exploring" />
+      <input type="hidden" name="budget" value="undecided" />
+    </>
+  )}
   <div class="enquiry-grid">
     <div class="enquiry-field">
       <label for={fieldId('name')}>Name</label>
-      <input id={fieldId('name')} name="name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Your full name" />
+      <input
+        id={fieldId('name')}
+        name="name"
+        autocomplete="name"
+        required
+        minlength="2"
+        maxlength="120"
+        placeholder="Your full name"
+      />
       <p class="enquiry-error" hidden data-error-for="name"></p>
     </div>
     <div class="enquiry-field">
       <label for={fieldId('email')}>Business email</label>
-      <input id={fieldId('email')} name="email" type="email" autocomplete="email" required maxlength="180" placeholder="you@company.com" />
+      <input
+        id={fieldId('email')}
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="180"
+        placeholder="you@company.com"
+      />
       <p class="enquiry-error" hidden data-error-for="email"></p>
     </div>
     <div class="enquiry-field">
       <label for={fieldId('company')}>Company</label>
-      <input id={fieldId('company')} name="company" autocomplete="organization" required minlength="2" maxlength="160" placeholder="Company name" />
+      <input
+        id={fieldId('company')}
+        name="company"
+        autocomplete="organization"
+        required
+        minlength="2"
+        maxlength="160"
+        placeholder="Company name"
+      />
       <p class="enquiry-error" hidden data-error-for="company"></p>
     </div>
     <div class="enquiry-field">
-      <label for={fieldId('phone')}>Phone <span>(optional)</span></label>
-      <input id={fieldId('phone')} name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Include country code" />
+      <label for={fieldId('phone')}>
+        Phone <span>(optional)</span>
+      </label>
+      <input
+        id={fieldId('phone')}
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        maxlength="40"
+        placeholder="Include country code"
+      />
       <p class="enquiry-error" hidden data-error-for="phone"></p>
     </div>
-    <div class="enquiry-field">
-      <label for={fieldId('industry')}>Industry</label>
-      <select id={fieldId('industry')} name="industry" required>
-        <option value="">Select an industry</option>
-        {industries.map((industry) => <option value={industry.slug}>{industry.name}</option>)}
-        <option value="not-sure">Other / not sure yet</option>
-      </select>
-      <p class="enquiry-error" hidden data-error-for="industry"></p>
-    </div>
-    <div class="enquiry-field">
-      <label for={fieldId('service')}>Service interest</label>
-      <select id={fieldId('service')} name="service" required>
-        <option value="">Select a service</option>
-        {serviceGroups.map((group) => <optgroup label={group.name}>{getServicesByGroup(group.id).map((service) => <option value={service.slug}>{service.name}</option>)}</optgroup>)}
-        <option value="not-sure">Not sure yet</option>
-      </select>
-      <p class="enquiry-error" hidden data-error-for="service"></p>
-    </div>
-    <div class="enquiry-field">
-      <label for={fieldId('budget')}>Estimated budget <span>(optional)</span></label>
-      <select id={fieldId('budget')} name="budget">
-        <option value="">Discuss during discovery</option>
-        <option value="under-50k">Under USD 50,000</option>
-        <option value="50-150k">USD 50,000–150,000</option>
-        <option value="150-400k">USD 150,000–400,000</option>
-        <option value="400k-plus">USD 400,000+</option>
-        <option value="undecided">To be scoped</option>
-      </select>
-      <p class="enquiry-error" hidden data-error-for="budget"></p>
-    </div>
-    <div class="enquiry-field">
-      <label for={fieldId('timeline')}>Project timeline</label>
-      <select id={fieldId('timeline')} name="timeline" required>
-        <option value="">Select timing</option>
-        <option value="asap">As soon as practical</option>
-        <option value="quarter">This quarter</option>
-        <option value="half">In the next six months</option>
-        <option value="exploring">Exploring</option>
-      </select>
-      <p class="enquiry-error" hidden data-error-for="timeline"></p>
-    </div>
+    {!compact && (
+      <>
+        <div class="enquiry-field">
+          <label for={fieldId('industry')}>Industry</label>
+          <select id={fieldId('industry')} name="industry" required>
+            <option value="">Select an industry</option>
+            {industries.map((industry) => (
+              <option value={industry.slug}>{industry.name}</option>
+            ))}
+            <option value="not-sure">Other / not sure yet</option>
+          </select>
+          <p class="enquiry-error" hidden data-error-for="industry"></p>
+        </div>
+        <div class="enquiry-field">
+          <label for={fieldId('service')}>Service interest</label>
+          <select id={fieldId('service')} name="service" required>
+            <option value="">Select a service</option>
+            {serviceGroups.map((group) => (
+              <optgroup label={group.name}>
+                {getServicesByGroup(group.id).map((service) => (
+                  <option value={service.slug}>{service.name}</option>
+                ))}
+              </optgroup>
+            ))}
+            <option value="not-sure">Not sure yet</option>
+          </select>
+          <p class="enquiry-error" hidden data-error-for="service"></p>
+        </div>
+        <div class="enquiry-field">
+          <label for={fieldId('budget')}>
+            Estimated budget <span>(optional)</span>
+          </label>
+          <select id={fieldId('budget')} name="budget">
+            <option value="">Discuss during discovery</option>
+            <option value="under-50k">Under USD 50,000</option>
+            <option value="50-150k">USD 50,000–150,000</option>
+            <option value="150-400k">USD 150,000–400,000</option>
+            <option value="400k-plus">USD 400,000+</option>
+            <option value="undecided">To be scoped</option>
+          </select>
+          <p class="enquiry-error" hidden data-error-for="budget"></p>
+        </div>
+        <div class="enquiry-field">
+          <label for={fieldId('timeline')}>Project timeline</label>
+          <select id={fieldId('timeline')} name="timeline" required>
+            <option value="">Select timing</option>
+            <option value="asap">As soon as practical</option>
+            <option value="quarter">This quarter</option>
+            <option value="half">In the next six months</option>
+            <option value="exploring">Exploring</option>
+          </select>
+          <p class="enquiry-error" hidden data-error-for="timeline"></p>
+        </div>
+      </>
+    )}
   </div>
   <div class="enquiry-field">
     <label for={fieldId('details')}>Project requirement</label>
-    <textarea id={fieldId('details')} name="details" required minlength="20" maxlength="4000" rows="4" placeholder="What would you like to build or improve?"></textarea>
+    <textarea
+      id={fieldId('details')}
+      name="details"
+      required
+      minlength="20"
+      maxlength="4000"
+      rows={compact ? 3 : 4}
+      placeholder={
+        compact && technology
+          ? `What would you like to build with ${technology}?`
+          : 'What would you like to build or improve?'
+      }
+    ></textarea>
     <p class="enquiry-error" hidden data-error-for="details"></p>
   </div>
   <div class="enquiry-consent">
     <input id={fieldId('consent')} name="enquiry_consent" type="checkbox" value="yes" required />
-    <label for={fieldId('consent')}>I agree that Codeaxes may use these details to respond to this enquiry. <a href={withBase('/privacy')}>Privacy notice</a>.</label>
+    <label for={fieldId('consent')}>
+      {compact
+        ? 'I agree that Codeaxes may contact me about this enquiry.'
+        : 'I agree that Codeaxes may use these details to respond to this enquiry.'}{' '}
+      <a href={withBase('/privacy')}>Privacy notice</a>.
+    </label>
   </div>
   <p class="enquiry-error" hidden data-error-for="enquiry_consent"></p>
-  <p class="enquiry-note">Please leave out passwords, payment details, and sensitive personal information.</p>
+  <p class="enquiry-note">
+    {compact
+      ? 'Share an outline, without passwords or sensitive data.'
+      : 'Please leave out passwords, payment details, and sensitive personal information.'}
+  </p>
   <input class="enquiry-trap" tabindex="-1" autocomplete="off" name="_gotcha" aria-hidden="true" />
-  <button type="submit" class:list={['btn-sheen enquiry-submit', consultation && 'consultation-submit']}>{consultation ? 'Request consultation' : 'Send enquiry'}</button>
-  <p class="enquiry-status" data-form-status data-consultation-status={consultation || undefined} role="status" aria-live="polite"></p>
+  <button type="submit" class:list={['btn-sheen enquiry-submit', consultation && 'consultation-submit']}>
+    {consultation ? 'Request consultation' : 'Send enquiry'}
+  </button>
+  <p
+    class="enquiry-status"
+    data-form-status
+    data-consultation-status={consultation || undefined}
+    role="status"
+    aria-live="polite"
+  ></p>
 </form>
 
 <script>
- import { initContactForms } from './contact-form';
- initContactForms();
+  import { initContactForms } from './contact-form';
+  initContactForms();
 </script>
 
 <style>
-  .enquiry-form { display: grid; min-width: 0; gap: 1.1rem; text-align: left; }
-  .enquiry-grid { display: grid; gap: 1rem; }
-  .enquiry-field { display: grid; min-width: 0; gap: 0.45rem; align-content: start; }
-  .enquiry-field label { color: var(--paper); font-size: 0.85rem; font-weight: 600; }
-  .enquiry-field label span { color: var(--mist); font-weight: 400; }
-  .enquiry-field :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 2.85rem; border: 1px solid var(--line); border-radius: 0.65rem; background: var(--void); color: var(--paper); padding: 0.7rem 0.8rem; font: inherit; font-size: 1rem; }
-  .enquiry-field textarea { resize: vertical; }
-  .enquiry-field [aria-invalid='true'] { border-color: var(--danger, #b42318); }
-  .enquiry-error { margin: 0; color: var(--danger, #b42318); font-size: 0.8rem; }
-  .enquiry-consent { display: flex; align-items: flex-start; gap: 0.7rem; }
-  .enquiry-consent input { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; flex: 0 0 auto; accent-color: var(--axis); }
-  .enquiry-consent label { color: var(--mist); font-size: 0.8rem; line-height: 1.7; cursor: pointer; }
-  .enquiry-consent a { color: var(--axis); text-decoration: underline; text-underline-offset: 3px; }
-  .enquiry-note, .enquiry-status { margin: 0; color: var(--mist); font-size: 0.8rem; line-height: 1.65; }
-  .enquiry-submit { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0.7rem 1.2rem; border-radius: 0.7rem; color: white; font-size: 0.95rem; font-weight: 550; cursor: pointer; }
-  .enquiry-submit:disabled { opacity: 0.6; cursor: wait; }
-  .enquiry-status:empty, .enquiry-trap { display: none; }
-  @media (min-width: 600px) { .enquiry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .enquiry-form {
+    display: grid;
+    min-width: 0;
+    gap: 1.1rem;
+    text-align: left;
+  }
+  .enquiry-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .enquiry-field {
+    display: grid;
+    min-width: 0;
+    gap: 0.45rem;
+    align-content: start;
+  }
+  .enquiry-field label {
+    color: var(--paper);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .enquiry-field label span {
+    color: var(--mist);
+    font-weight: 400;
+  }
+  .enquiry-field :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--void);
+    color: var(--paper);
+    padding: 0.7rem 0.8rem;
+    font: inherit;
+    font-size: 1rem;
+  }
+  .enquiry-field textarea {
+    resize: vertical;
+  }
+  .enquiry-field [aria-invalid='true'] {
+    border-color: var(--danger, #b42318);
+  }
+  .enquiry-error {
+    margin: 0;
+    color: var(--danger, #b42318);
+    font-size: 0.8rem;
+  }
+  .enquiry-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+  .enquiry-consent input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    flex: 0 0 auto;
+    accent-color: var(--axis);
+  }
+  .enquiry-consent label {
+    color: var(--mist);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    cursor: pointer;
+  }
+  .enquiry-consent a {
+    color: var(--axis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .enquiry-note,
+  .enquiry-status {
+    margin: 0;
+    color: var(--mist);
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+  .enquiry-submit {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.7rem;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .enquiry-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .enquiry-status:empty,
+  .enquiry-trap {
+    display: none;
+  }
+  .enquiry-form.is-compact {
+    gap: 0.8rem;
+  }
+  .is-compact .enquiry-grid {
+    gap: 0.8rem;
+  }
+  .is-compact .enquiry-consent label {
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  .is-compact .enquiry-note {
+    font-size: 0.75rem;
+  }
+  @media (min-width: 600px) {
+    .enquiry-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>

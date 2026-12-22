@@ -14,7 +14,7 @@ const filesystem = config.routes.findIndex((route) => route.handle === 'filesyst
 assert.ok(filesystem >= 0, 'Static pages must be served before the 404 fallback');
 assert.ok(config.routes.findIndex((route) => route.status === 404) > filesystem);
 
-for (const path of ['index.html', 'kuroaxe/index.html', 'contact/index.html', 'kuroaxe/contact/index.html', 'services/index.html', 'services/embedded-systems-firmware-engineering/index.html', 'kuroaxe/services/performance-marketing/index.html', 'careers/index.html', '404.html']) {
+for (const path of ['index.html', 'kuroaxe/index.html', 'contact/index.html', 'kuroaxe/contact/index.html', 'about/technologies/index.html', 'about/technologies/nextjs/index.html', 'services/index.html', 'services/embedded-systems-firmware-engineering/index.html', 'kuroaxe/services/performance-marketing/index.html', 'careers/index.html', '404.html']) {
   const html = await readFile(`${output}/static/${path}`, 'utf8');
   assert.match(html, /<!doctype html>/i, `Missing deployed page: ${path}`);
   assert.doesNotMatch(html, /(?:href|src)="\/client\//, 'Pages must not depend on the Node client subdirectory');

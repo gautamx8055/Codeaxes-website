@@ -6,10 +6,9 @@ import CaseStudyCard from '../../../components/ui/CaseStudyCard.astro';
 import {caseStudies} from '../../../data/case-studies';
 import {industries,industryCaseStudies} from '../../../data/industries';
 import {insights} from '../../../data/insights';
-import PageHero from '../../../components/ui/PageHero.astro';
+import TechnologyHero from '../../../components/ui/TechnologyHero.astro';
 import Section from '../../../components/ui/Section.astro';
 import CtaBand from '../../../components/ui/CtaBand.astro';
-import Button from '../../../components/ui/Button.astro';
 import { findTechnology, getTechnologiesByCategory, getTechnology, techCategories, technologies } from '../../../data/technologies';
 import { getService } from '../../../data/services';
 import { site } from '../../../data/site';
@@ -35,11 +34,7 @@ const relatedServices = tech.relatedServices.map((slug) => getService(slug)).fil
 ---
 
 <BaseLayout title={tech.name} description={tech.summary} path={`/about/technologies/${tech.slug}`} jsonLd={faqSchema(faqs)}>
-  <PageHero eyebrow={category?.name ?? tech.category} title={tech.name} body={tech.summary} layout="rail">
-    <TechnologyLogo slot="logo" name={tech.name} size="large" />
-    <Button slot="actions" href={site.cta.primary.href}>{site.cta.primary.label}</Button>
-    <Button slot="actions" href="/about/technologies" variant="secondary">All technologies</Button>
-  </PageHero>
+  <TechnologyHero title={tech.name} summary={tech.summary} category={category?.name ?? tech.category} technology={tech.name} slug={tech.slug} />
 
   <Section index="01" tone="muted" eyebrow="What it is" title="In production terms.">
     <div class="tech-copy">

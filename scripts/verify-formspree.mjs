@@ -89,10 +89,10 @@ assert.equal(rejected.form.resets, 1);
 assert.equal(rejected.status.textContent, 'Received.');
 
 // Confirm the built HTML has a functional native POST fallback on static hosts.
-for (const route of ['', 'contact', 'book-consultation', 'kuroaxe/contact']) {
+for (const route of ['', 'contact', 'book-consultation', 'kuroaxe/contact', 'about/technologies', 'about/technologies/nextjs']) {
   const html = await readFile(new URL(`../dist/client/${route}/index.html`, import.meta.url), 'utf8');
   const forms = (html.match(/<form\b[^>]*>[\s\S]*?<\/form>/g) ?? []).filter((form) => !form.includes('data-chat-form') && !form.includes('data-booking-form'));
-  assert.equal(forms.length, route === 'kuroaxe/contact' ? 1 : route === 'contact' ? 3 : route === 'book-consultation' ? 3 : 2, `Unexpected submission forms on ${route || '/'}`);
+  assert.equal(forms.length, route === 'kuroaxe/contact' ? 1 : route === 'contact' || route === 'book-consultation' || route.startsWith('about/technologies') ? 3 : 2, `Unexpected submission forms on ${route || '/'}`);
   for (const form of forms) {
     assert.match(form, /action="https:\/\/formspree.io\/f\/mgakoyol"/);
     assert.match(form, /method="POST"/);
@@ -100,6 +100,13 @@ for (const route of ['', 'contact', 'book-consultation', 'kuroaxe/contact']) {
     assert.match(form, /name="form_type"/);
     assert.match(form, /name="_gotcha"/);
     assert.doesNotMatch(form.match(/^<form[^>]*>/)[0], /novalidate/);
+  }
+  if (route.startsWith('about/technologies')) {
+    const enquiry = forms.filter((form) => form.includes('data-technology-enquiry'));
+    assert.equal(enquiry.length, 1, `Expected one technology enquiry on ${route}`);
+    assert.match(enquiry[0], /name="form_type" value="Technology enquiry"/);
+    assert.match(enquiry[0], new RegExp(`name="technology" value="${route.endsWith('nextjs') ? 'Next\\.js' : 'Technology selection'}"`));
+    assert.match(enquiry[0], /name="enquiry_consent"[^>]*required/);
   }
 }
 console.log('Passed: Formspree destination, all service selections, duplicate prevention, success/error/retry handling, and native POST fallbacks. No live submissions sent.');

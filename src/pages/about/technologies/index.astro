@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import PageHero from '../../../components/ui/PageHero.astro';
+import TechnologyHero from '../../../components/ui/TechnologyHero.astro';
 import Section from '../../../components/ui/Section.astro';
 import CatalogueFilter from '../../../components/ui/CatalogueFilter.astro';
 import TechnologyCategoryPanel from '../../../components/ui/TechnologyCategoryPanel.astro';
@@ -12,7 +12,7 @@ import { site } from '../../../data/site';
 import TechnologyLogo from '../../../components/ui/TechnologyLogo.astro';
 ---
 <BaseLayout title="Core technologies, specialist engineering and R&D" description="Explore Codeaxes’ technology catalogue by delivery context: core software platforms, specialist engineering tools, and emerging technology research topics." path="/about/technologies">
-  <PageHero eyebrow="Technology ecosystem" title="The right tools for the actual requirement." body="Core platforms, specialist engineering, and R&D are different kinds of work. Explore the catalogue with that distinction in view." layout="rail" />
+  <TechnologyHero category="Technology ecosystem" title="Choose your stack." summary="Explore software platforms, specialist engineering and emerging technologies. Choose the stack around your users, systems and operating needs." />
   <nav class="catalogue-jump" aria-label="Technology capability types">{technologyReadiness.map(tier => <a href={`#${tier.id}`}>{tier.title}</a>)}</nav>
   <CatalogueFilter label="Find a technology or platform" placeholder="Search Python, SAP, robotics, quantum…" />
   {technologyReadiness.map((tier, index) => <div data-catalogue-group><Section id={tier.id} title={tier.title} kicker={tier.description} tone={index % 2 === 0 ? 'muted' : 'ink'}><div class="catalogue-grid grid gap-5 md:grid-cols-2">{tier.categories.map(category => <TechnologyCategoryPanel category={category} readiness={tier.title} />)}</div></Section></div>)}
